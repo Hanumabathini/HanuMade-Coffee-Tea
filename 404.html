@@ -1,7 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<base href="/">
+<script>
+/* Base-path-safe URLs for the 404 page. GitHub Pages serves 404.html for missing URLs at any depth
+   (e.g. /HanuMade-Coffee-Tea/some/missing/), so plain relative URLs would break. On GitHub Pages
+   project sites the site root is "/<repo>/"; everywhere else (Cloudflare Pages, custom domain) it is "/".
+   Tag names/attributes are split across strings so the browser's preload scanner does not fetch
+   wrong relative URLs before this script runs. */
+(function(){
+  var root = '/';
+  if (/\.github\.io$/i.test(location.hostname)) {
+    var seg = location.pathname.split('/')[1];
+    if (seg) root = '/' + seg + '/';
+  }
+  window.HM_ROOT = root;
+  document.write('<ba' + 'se hr' + 'ef="' + root + '">');
+  document.write('<li' + 'nk rel="icon" type="image/svg+xml" hr' + 'ef="' + root + 'favicon.svg">');
+  document.write('<li' + 'nk rel="apple-touch-icon" hr' + 'ef="' + root + 'apple-touch-icon.png">');
+  document.write('<li' + 'nk rel="stylesheet" hr' + 'ef="' + root + 'assets/' + 'site.css">');
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
@@ -9,10 +27,9 @@
 <meta name="description" content="This page is not on the shelf.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="HanuMade Coffee &amp; Tea"><meta property="og:title" content="Page not found | HanuMade"><meta property="og:description" content="This page is not on the shelf.">
 <meta name="theme-color" content="#0F1219">
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+
 
 </head>
 <body>
@@ -198,7 +215,13 @@
 
 
 <script>window.HM={"page":"notfound","idx":false};</script>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script>
+(function(){
+  var root = window.HM_ROOT || '/';
+  document.write('<scr' + 'ipt sr' + 'c="' + root + 'assets/' + 'data.js"><\/scr' + 'ipt>');
+  document.write('<scr' + 'ipt sr' + 'c="' + root + 'assets/' + 'app.js"><\/scr' + 'ipt>');
+})();
+</script>
+
 </body>
 </html>

@@ -679,3 +679,7 @@ textarea.rv-input{min-height:96px;resize:vertical}
 .quiz-img img{height:auto;aspect-ratio:4/3}
 
 .pd-after{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}.pd-after h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:10px 0}.pd-after p{margin-bottom:18px}@media(max-width:760px){.pd-after{grid-template-columns:1fr}}
+
+/* Flight/spec lines: let long values wrap on small screens so the page never scrolls sideways */
+.pd-grid>*{min-width:0}.pd-brew .brew-line b,.pd-specs b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.pd-brew .brew-line{flex-wrap:wrap}.pd-brew .brew-line b{text-align:right}}
