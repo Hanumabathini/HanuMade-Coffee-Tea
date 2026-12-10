@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  HanuMade Coffee & Tea — MASTER LABEL (3 x 5 in, 900 x 1500 px, matches Temecula Coffee Roasters stock-label spec).
+  FIXED:    obsidian crest block, gold wordmark, "Reserve Collection · 2027" eyebrow, gold hairline frame,
+            type system (Cinzel / Cormorant Garamond / Montserrat), layout, bottom-30% net-weight zone.
+  VARIABLE: {{name1}} {{name2}} {{origin_line}} {{statement}} {{process}} {{roast}} {{altitude}} {{notes}}
+            {{netwt}} {{ingredients}} {{distributor}} (shown after "Distributed by") {{freshness}} {{accent}} {{accent_ink}} {{motif}}
+  Render with render_label.py (reads labels.json). Never type numbers here — they come from labels.json.
+  Compliance (per TCR labelling guide): no health/organic/all-natural claims, ingredients + distributor
+  address adjacent with no intervening material, net wt in oz AND g in the bottom 30%.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:900px;height:1500px;background:#EAE4D7;-webkit-font-smoothing:antialiased}
+.label{position:relative;width:900px;height:1500px;background:#EAE4D7;color:#0F1219;overflow:hidden;text-align:center}
+.top{position:absolute;left:0;top:0;width:900px;height:420px;background:#0F1219;color:#C5A059}
+.crest{position:absolute;left:340px;top:44px;width:220px;height:220px}
+.wordmark{position:absolute;left:0;right:0;top:272px;font:700 58px/1 'Cinzel',serif;letter-spacing:.2em;padding-left:.2em}
+.sub{position:absolute;left:0;right:0;top:344px;font:600 20px/1 'Montserrat',sans-serif;letter-spacing:.5em;padding-left:.5em;color:#E6CD8F}
+.eyebrow{position:absolute;left:0;right:0;top:382px;font:500 15px/1 'Montserrat',sans-serif;letter-spacing:.42em;padding-left:.42em;color:#A98843}
+.band{position:absolute;left:0;top:420px;width:900px;height:34px;background:{{accent}}}
+.frame{position:absolute;left:26px;top:476px;right:26px;bottom:26px;border:2px solid #C5A059}
+.motif{position:absolute;left:350px;top:500px;width:200px;height:110px;color:{{accent_ink}}}
+.motif svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.name{position:absolute;left:50px;right:50px;top:626px;font:600 62px/1.08 'Cinzel',serif;letter-spacing:.06em;text-transform:uppercase}
+.origin{position:absolute;left:50px;right:50px;top:772px;font:italic 600 36px/1.1 'Cormorant Garamond',serif;color:#5b4a2c}
+.soi{position:absolute;left:50px;right:50px;top:836px;font:700 38px/1 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rule{position:absolute;left:300px;width:300px;height:2px;background:#C5A059}
+.attrs{position:absolute;left:60px;right:60px;top:930px;display:flex;justify-content:space-between}
+.attr{flex:1}
+.attr b{display:block;font:600 14px/1 'Montserrat',sans-serif;letter-spacing:.3em;color:#8a6d33;margin-bottom:10px;text-transform:uppercase}
+.attr span{font:600 30px/1.1 'Cormorant Garamond',serif}
+.notes{position:absolute;left:50px;right:50px;top:1034px}
+.notes b{display:block;font:600 14px/1 'Montserrat',sans-serif;letter-spacing:.3em;color:#8a6d33;margin-bottom:8px;text-transform:uppercase}
+.notes span{font:italic 600 40px/1.1 'Cormorant Garamond',serif}
+/* ---- bottom 30% of the panel: net weight zone ---- */
+.netwt{position:absolute;left:50px;right:50px;top:1150px;font:700 40px/1 'Montserrat',sans-serif;letter-spacing:.04em}
+.fresh{position:absolute;left:70px;right:70px;top:1222px;font:italic 500 24px/1.25 'Cormorant Garamond',serif;color:#4a3f2a}
+.info{position:absolute;left:60px;right:60px;top:1290px;text-align:left;font:500 19px/1.4 'Montserrat',sans-serif;color:#0F1219}
+.info b{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+</style></head><body>
+<div class="label">
+  <div class="top">
+    <svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 L42 13 V35 L24 45 L6 35 V13 Z" stroke="#C5A059" stroke-width="1.4"/>
+      <path d="M15 15 V33 M33 15 V33 M15 24 H33" stroke="#C5A059" stroke-width="2.4"/>
+      <path d="M24 8 C22 11 22 13 24 15 C26 13 26 11 24 8 Z" fill="#C5A059"/>
+      <path d="M10 20 C13 19 15 20 16 22 M38 20 C35 19 33 20 32 22" stroke="#C5A059" stroke-width="1.2"/>
+    </svg>
+    <div class="wordmark">HANUMADE</div>
+    <div class="sub">COFFEE &amp; TEA</div>
+    <div class="eyebrow">RESERVE COLLECTION · 2027</div>
+  </div>
+  <div class="band"></div>
+  <div class="frame"></div>
+  <div class="motif">{{motif}}</div>
+  <div class="name">{{name1}}<br>{{name2}}</div>
+  <div class="origin">{{origin_line}}</div>
+  <div class="soi">{{statement}}</div>
+  <div class="attrs">
+    <div class="attr"><b>Process</b><span>{{process}}</span></div>
+    <div class="attr"><b>Roast</b><span>{{roast}}</span></div>
+    <div class="attr"><b>Altitude</b><span>{{altitude}}</span></div>
+  </div>
+  <div class="notes"><b>Tasting notes</b><span>{{notes}}</span></div>
+  <div class="netwt">Net Wt {{netwt}}</div>
+  <div class="fresh">{{freshness}}</div>
+  <div class="info"><b>Ingredients:</b> {{ingredients}}<br><b>Distributed by</b> {{distributor}}</div>
+</div>
+</body></html>

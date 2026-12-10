@@ -1,0 +1,16 @@
+{
+  "_note": "One entry per product. Only fill fields from supplier (TCR) data or existing site data; leave a value as [pending] rather than inventing it.",
+  "andean-lot-peru": {
+    "name1": "Andean Lot", "name2": "Peru",
+    "origin_line": "Single Origin · Amazonas, Peru",
+    "statement": "Whole Bean Coffee",
+    "process": "Washed", "roast": "Medium", "altitude": "1,600–1,800 m",
+    "notes": "Chocolate · Lemon · Herbal",
+    "netwt": "12 oz (340g)",
+    "ingredients": "Coffee",
+    "distributor": "HanuMade Coffee &amp; Tea, [physical address pending]",
+    "freshness": "Small batch roasted throughout the week for peak flavor and consistency.",
+    "accent": "#6E2233", "accent_ink": "#6E2233",
+    "motif": "motifs/terraces-citrus.svg"
+  }
+}
