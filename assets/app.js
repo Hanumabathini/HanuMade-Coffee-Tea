@@ -35,9 +35,9 @@ function cardHTML(p){
   }).join('');
   var gi=sel.g||0;
   var dots=p.gallery.map(function(g,i){ return '<span class="cdot'+(i===gi?' on':'')+'" data-dot="'+i+'" data-pid="'+p.id+'" role="button" aria-label="Show image '+(i+1)+' of '+p.short+'">'+(i+1)+'</span>'; }).join('');
-  return '<article class="card" data-card="'+p.id+'">'
+  return '<article class="card" data-card="'+p.id+'" style="--pc:'+PCOLORS[p.id].hex+'">'
     + '<a class="card-photo" href="'+PURL(p.id)+'"><img src="'+p.gallery[gi]+'" alt="'+altFor(p,p.gallery[gi])+'" loading="lazy" style="object-position:'+posFor(p.id)+'">'+(p.gallery.length>1?'<span class="card-dots">'+dots+'</span>':'')+'</a>'
-    + '<div class="card-body"><p class="card-tag">'+p.tag+'</p>'
+    + '<div class="card-body"><p class="card-tag">'+p.tag+'</p><p class="pc-chip"><i></i>'+PCOLORS[p.id].name+'</p>'
     + '<h3><a href="'+PURL(p.id)+'">'+p.name+'</a></h3>'
     + '<p class="card-note">'+p.note+'</p>'
     + '<p class="card-size">'+p.size+'</p>'
@@ -131,7 +131,7 @@ function renderProduct(id, keepScroll){
     + (p.gallery.length>1?'<button class="g-arrow g-prev" data-pd="gprev" aria-label="Previous image">‹</button><button class="g-arrow g-next" data-pd="gnext" aria-label="Next image">›</button><span class="g-count">'+(pdSel.g+1)+' / '+p.gallery.length+'</span>':'')+'</div>'
     + '<div class="pd-thumbs"'+(p.gallery.length>1?'':' hidden')+'>'+p.gallery.map(function(g,i){ return '<button class="pd-thumb'+(i===pdSel.g?' active':'')+'" data-pd="gthumb" data-val="'+i+'" aria-label="View image '+(i+1)+' — '+capFor(g,i)+'"><img src="'+g+'" alt="" loading="lazy"></button>'; }).join('')+'</div>'
     + '<p class="pd-cap">'+capFor(p.gallery[pdSel.g],pdSel.g)+' · '+p.short+'</p></div>'
-    + '<div class="pd-info"><p class="card-tag">'+p.tag+'</p><h1>'+p.name+'</h1>'
+    + '<div class="pd-info" style="--pc:'+PCOLORS[p.id].hex+'"><p class="card-tag">'+p.tag+'</p><h1>'+p.name+'</h1><p class="pc-chip pc-lg"><i></i>Bag colour · '+PCOLORS[p.id].name+'</p>'
     + '<p class="pd-note">'+p.note+'</p>'
     + (p.aroma ? '<div class="aroma-lead"><p class="al-head">'+(p.house==='coffee'?'Aroma First':'Aroma, Quietly')+'</p>'
       + '<div><b>Open</b><span>'+p.aroma.open+'</span></div>'

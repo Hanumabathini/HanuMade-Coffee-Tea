@@ -34,6 +34,8 @@ const dataTxt = script.slice(dataIdx, stateIdx);
 const ctx = {}; vm.createContext(ctx); vm.runInContext(dataTxt + ';this.PRODUCTS=PRODUCTS;this.ORIGINS=ORIGINS;this.BREWS=BREWS;this.IMGDESC=IMGDESC;', ctx);
 const PRODUCTS = ctx.PRODUCTS, ORIGINS = ctx.ORIGINS, BREWS = ctx.BREWS;
 
+const PCOLORS = JSON.parse(fs.readFileSync(path.join(__dirname,'pcolors.json'),'utf8'));
+PRODUCTS.forEach(p=>{ if(!PCOLORS[p.id]) throw new Error('no colour '+p.id); });
 const PATHS = {
   velvet: 'coffee/no-01-velvet-reserve/', noir: 'coffee/no-02-noir-espresso/', caramel: 'coffee/no-03-caramel-vanilla/',
   decaf: 'coffee/no-04-midnight-decaf/', coldbrew: 'coffee/no-05-cold-brew-reserve/', yirgacheffe: 'coffee/sovereign-lot-yirgacheffe/',
@@ -139,7 +141,7 @@ const homeV = viewTxt.home;
 const wrapSec = s => '<section>' + s + '</section>';
 const houseSecs = ['<section class="story-band">', '<section class="label-sec">', '<section class="proc-sec">'].map(m => section(homeV, m)).join('\n');
 page({ path: 'the-house/', kind: 'house', nav: 'home', dock: 'home', title: 'The House — Story, Process & the Label | HanuMade', desc: 'How HanuMade is blended, roasted in small batches in the USA and labeled, from roaster to door.',
-  body: '<div class="view active"><div class="wrap" style="padding-bottom:20px"><div class="page-head">' + crumb([['Home', ''], ['The House']]) + '<p class="eyebrow" style="margin-top:22px">The House</p><h1>A Coffee House First</h1><p class="lede">How the coffee is chosen, roasted, packed and labeled before it reaches your door.</p></div></div>' + fixLinks(houseSecs) + '</div>' });
+  body: '<div class="view active"><div class="wrap" style="padding-bottom:20px"><div class="page-head">' + crumb([['Home', ''], ['The House']]) + '<p class="eyebrow" style="margin-top:22px">The House</p><h1>A Coffee House First</h1><p class="lede">How the coffee is chosen, roasted, packed and labeled before it reaches your door.</p></div></div>' + fixLinks(houseSecs) + '<div class="wrap" style="padding-bottom:84px"><p class="eyebrow">One colour per bag</p><h2>The 2027 Bag Colours</h2><p class="lede">Every coffee, tea and the gift flight has its own bag colour, drawn from the 2027 palette. No two are alike.</p><div class="ckey">' + PRODUCTS.map(p => '<a style="--pc:' + PCOLORS[p.id].hex + '" href="' + U(PATHS[p.id]) + '"><i></i><div><b>' + p.short + '</b><span>' + PCOLORS[p.id].name + ' · ' + PCOLORS[p.id].hex + '</span></div></a>').join('') + '</div></div></div>' });
 page({ path: 'faq/', kind: 'faq', nav: 'home', dock: 'home', title: 'Questions — Shipping, Freshness, Subscriptions | HanuMade', desc: 'Answers on US shipping, freshness, grinds, the Ritual Club and returns.',
   body: '<div class="view active"><div class="wrap" style="padding-bottom:20px"><div class="page-head">' + crumb([['Home', ''], ['Questions']]) + '<p class="eyebrow" style="margin-top:22px">Questions</p><h1>Before You Order</h1></div></div>' + fixLinks(section(homeV, '<section class="faq-sec">')) + '</div>' });
 // 404
@@ -157,6 +159,9 @@ rep('<a href="#/home">Home</a> &nbsp;/&nbsp; <a href="#/\'+(p.house===\'coffee\'
 rep("if(!p) { location.hash='#/coffee'; return; }", "if(!p) return;");
 rep('href="\'+o.target+\'"', 'href="\'+L(o.target)+\'"');
 rep('renderBest(); renderCoffee(); renderTea();\n  if(pdSel.id)', 'renderBest(); renderCoffee(); renderTea(); renderExtra();\n  if(pdSel.id)');
+rep("return '<article class=\"card\" data-card=\"'+p.id+'\">'", "return '<article class=\"card\" data-card=\"'+p.id+'\" style=\"--pc:'+PCOLORS[p.id].hex+'\">'");
+rep("+ '<div class=\"card-body\"><p class=\"card-tag\">'+p.tag+'</p>'", "+ '<div class=\"card-body\"><p class=\"card-tag\">'+p.tag+'</p><p class=\"pc-chip\"><i></i>'+PCOLORS[p.id].name+'</p>'");
+rep("'<div class=\"pd-info\"><p class=\"card-tag\">'+p.tag+'</p><h1>'+p.name+'</h1>'", "'<div class=\"pd-info\" style=\"--pc:'+PCOLORS[p.id].hex+'\"><p class=\"card-tag\">'+p.tag+'</p><h1>'+p.name+'</h1><p class=\"pc-chip pc-lg\"><i></i>Bag colour · '+PCOLORS[p.id].name+'</p>'");
 rep('var cardSel = {};', 'loadCart(); var cardSel = {};');
 rep('function renderCart(){', 'function renderCart(){ saveCart();');
 // router block -> small helpers
@@ -218,13 +223,13 @@ const BREW_PRODUCTS = {
   espresso: ['velvet', 'noir', 'decaf', 'malabar'], pourover: ['yirgacheffe', 'huila', 'peru', 'caramel'],
   instant: ['coldbrew', 'instant'], tea: ['chai', 'earlgrey', 'matcha', 'chamomile']
 };
-const dataJs = dataTxt + '\nvar PATHS=' + JSON.stringify(PATHS) + ';\nvar BREWPATH=' + JSON.stringify(BREWPATH) + ';\nvar BREW_PRODUCTS=' + JSON.stringify(BREW_PRODUCTS) + ';\n';
+const dataJs = dataTxt + '\nvar PCOLORS='+JSON.stringify(PCOLORS)+';' + '\nvar PATHS=' + JSON.stringify(PATHS) + ';\nvar BREWPATH=' + JSON.stringify(BREWPATH) + ';\nvar BREW_PRODUCTS=' + JSON.stringify(BREW_PRODUCTS) + ';\n';
 
 /* ---------- write ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(SRC, 'img'), path.join(OUT, 'img'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'assets/site.css'), css + '\n.pd-after{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}.pd-after h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:10px 0}.pd-after p{margin-bottom:18px}@media(max-width:760px){.pd-after{grid-template-columns:1fr}}\n');
+fs.writeFileSync(path.join(OUT, 'assets/site.css'), css + '\n.card{border-top:4px solid var(--pc,var(--gold))}.pc-chip{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);font-weight:600}.pc-chip i{width:14px;height:14px;border-radius:50%;background:var(--pc,var(--gold));border:1px solid rgba(15,18,25,.25);flex:none}.pc-lg{font-size:11.5px;margin:6px 0 14px}.pd-info h1{border-left:4px solid var(--pc,var(--gold));padding-left:14px}.ckey{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:26px}.ckey a{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line)}.ckey i{width:34px;height:34px;border-radius:50%;background:var(--pc);border:1px solid rgba(15,18,25,.25);flex:none}.ckey b{display:block;font-size:12.5px}.ckey span{font-size:11px;letter-spacing:.1em;color:var(--gold-dim)}\n.pd-after{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}.pd-after h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:10px 0}.pd-after p{margin-bottom:18px}@media(max-width:760px){.pd-after{grid-template-columns:1fr}}\n');
 fs.writeFileSync(path.join(OUT, 'assets/data.js'), dataJs);
 fs.writeFileSync(path.join(OUT, 'assets/app.js'), pre + appJs);
 for (const p of PAGES) {
