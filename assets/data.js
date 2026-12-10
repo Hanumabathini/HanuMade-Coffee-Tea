@@ -42,9 +42,6 @@ var PRODUCTS = [
  {id:'chamomile', name:'Midnight Chamomile Reserve', short:'Midnight Chamomile Reserve', tag:'Caffeine-Free Chamomile-Ginger Blend · Global Blends', note:'Chamomile blossom, ginger root, lemon myrtle — honeyed calm', price:17, origin:'blends', house:'tea', img:'img/c-chamomile.webp', imgAlt:'HanuMade Midnight Chamomile Reserve hero — WARM CREAM pouch with honey-gold accents, gold crest and cream label panel reading Reserve Collection, Midnight Chamomile Reserve, Herbal Tea, Chamomile Ginger & Lemon Myrtle, Caffeine-Free, Net Wt 3 oz (85g), soft honeyed night-garden light with chamomile blossoms, ginger and honey dipper', size:'Loose Leaf · Net Wt. 3 oz (85 g) · Caffeine-Free', formats:['Loose-Leaf'],
   story:['An evening blend of chamomile blossom, ginger root and lemon myrtle. The ginger is measured to warm without heat; the lemon myrtle lifts the honeyed floral calm that plain chamomile can leave flat.','Caffeine-free by nature, not by processing. This is the last cup of the day at the roastery, taken after the final roast cools.'],
   brew:[['Leaf','2.5 g per 12 oz'],['Water','212°F / 100°C'],['Steep','5–10 min · covered'],['Serve','Straight · honey optional']]},
- {id:'flight', name:'The Global Tasting Flight', short:'The Global Tasting Flight', tag:'3 × 4 oz Curated Coffee & Tea Trio · Global Blends', note:'Velvet Reserve, Sovereign Lot, and Velvet Masala Chai', price:34, origin:'blends', house:'tea', img:'img/h02-navy-flight.webp', imgAlt:'HanuMade Global Tasting Flight hero — open MIDNIGHT NAVY gift box with gold crest and HanuMade Coffee & Tea inside the lid, holding three pouches in BLACK (Velvet Reserve), ROYAL BLUE (Sovereign Lot) and BURGUNDY (Velvet Masala Chai), generous gift-like light on dark oak with beans, jasmine and cardamom', size:'3 × 4 oz · Coffee & Tea Trio', formats:['3-Pack Flight'],
-  story:['The house in miniature: No. 01 Velvet Reserve for the chocolate depth, Sovereign Lot Yirgacheffe for the florals, and Velvet Masala Chai for the spice — three 4 oz portions, each roasted or blended in small batches.','Begin with the flight if you are new to the house; give it when you are not.'],
-  brew:[['Contents','Velvet Reserve · Sovereign Lot · Chai'],['Portions','3 × 4 oz'],['Brew Specs','On this page'],['Roast','Small-batch']]}
 ];
 var GALLERY = {
  velvet:['img/x-espresso-cup.webp'],
@@ -61,7 +58,6 @@ var GALLERY = {
  earlgrey:[],
  matcha:['img/x-matcha-bowl.webp'],
  chamomile:[],
- flight:[]
 };
 var GALLERY_CAPS = ['The Product','In the Brew','Up Close','From Origin','The Ritual'];
 var IMGCAP = {'img/x-iced-coffee.webp':'Over Ice','img/x-espresso-cup.webp':'The Espresso','img/x-espresso-glass.webp':'The Espresso','img/x-matcha-bowl.webp':'The Matcha'};
@@ -109,7 +105,6 @@ var AROMA = {
  caramel:{open:'Warm caramel and vanilla bean, sweet from the first breath', brew:'Toasted sugar rising in the steam, vanilla soft beneath', pour:'A round, sweet cup that finishes clean', top:'Vanilla Bean', heart:'Warm Caramel', base:'Toasted Sugar', bars:[['Warm Caramel',90],['Vanilla Bean',80],['Toasted Sugar',55]]},
  coldbrew:{open:'Dark chocolate and brown sugar, deep and cool', brew:'Cocoa and molasses sweetness, no heat to hide behind', pour:'Smooth and chocolatey, even poured over ice', top:'Brown Sugar', heart:'Dark Chocolate', base:'Smooth Cocoa', bars:[['Dark Chocolate',90],['Brown Sugar',75],['Smooth Cocoa',60]]},
  peru:{open:'Rich chocolate with a bright lemon lift, clean from the first breath', brew:'A soft herbal note rising through the steam', pour:'Smooth body, chocolate carrying the finish', top:'Lemon', heart:'Chocolate', base:'Gentle Herbal', bars:[['Chocolate',80],['Lemon',55],['Herbal',40]]},
- flight:{open:'Three rooms of the house in one breath — chocolate, jasmine, spice', brew:'Each cup steaming its own signature', pour:'A tasting that moves from depth, to floral, to spice', top:'Jasmine & Spice', heart:'Dark Chocolate', base:'Velvety Crema', bars:[['Dark Chocolate',85],['Warm Spice',75],['Jasmine',70]]}
 };
 var RMETA = {}, REVIEWS = {};
 PRODUCTS.forEach(function(p){ p.gallery=[p.img].concat(GALLERY[p.id]||[]); p.aroma=AROMA[p.id]; });
@@ -184,6 +179,6 @@ var BREWS = {
 };
 
 
-var PATHS={"velvet":"coffee/no-01-velvet-reserve/","noir":"coffee/no-02-noir-espresso/","caramel":"coffee/no-03-caramel-vanilla/","decaf":"coffee/no-04-midnight-decaf/","coldbrew":"coffee/no-05-cold-brew-reserve/","yirgacheffe":"coffee/sovereign-lot-yirgacheffe/","huila":"coffee/high-altitude-reserve-huila/","peru":"coffee/andean-lot-peru/","malabar":"coffee/monsooned-malabar-heritage-lot/","instant":"coffee/obsidian-instant-reserve/","chai":"tea/velvet-masala-chai/","earlgrey":"tea/imperial-earl-grey/","matcha":"tea/ceremonial-uji-matcha/","chamomile":"tea/midnight-chamomile-reserve/","flight":"gifts/global-tasting-flight/"};
+var PATHS={"velvet":"coffee/no-01-velvet-reserve/","noir":"coffee/no-02-noir-espresso/","caramel":"coffee/no-03-caramel-vanilla/","decaf":"coffee/no-04-midnight-decaf/","coldbrew":"coffee/no-05-cold-brew-reserve/","yirgacheffe":"coffee/sovereign-lot-yirgacheffe/","huila":"coffee/high-altitude-reserve-huila/","peru":"coffee/andean-lot-peru/","malabar":"coffee/monsooned-malabar-heritage-lot/","instant":"coffee/obsidian-instant-reserve/","chai":"tea/velvet-masala-chai/","earlgrey":"tea/imperial-earl-grey/","matcha":"tea/ceremonial-uji-matcha/","chamomile":"tea/midnight-chamomile-reserve/"};
 var BREWPATH={"espresso":"brewing/espresso-and-moka/","pourover":"brewing/pour-over/","instant":"brewing/instant-and-cold/","tea":"brewing/tea-and-matcha/"};
 var BREW_PRODUCTS={"espresso":["velvet","noir","decaf","malabar"],"pourover":["yirgacheffe","huila","peru","caramel"],"instant":["coldbrew","instant"],"tea":["chai","earlgrey","matcha","chamomile"]};

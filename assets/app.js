@@ -478,9 +478,8 @@ function toast(html){
 /* Init */
 function renderExtra(){
   var P=HM.page, grid;
-  if(P==='gifts'){ $('giftGrid').innerHTML=PRODUCTS.filter(function(p){return p.id==='flight'}).map(cardHTML).join(''); }
   if(P==='product'){
-    var cur=byId(HM.product), same=PRODUCTS.filter(function(p){return p.id!==cur.id && (p.house===cur.house || cur.id==='flight')});
+    var cur=byId(HM.product), same=PRODUCTS.filter(function(p){return p.id!==cur.id && (p.house===cur.house)});
     var rest=PRODUCTS.filter(function(p){return p.id!==cur.id && same.indexOf(p)<0});
     same=same.concat(rest).slice(0,3);
     $('relatedGrid').innerHTML=same.map(cardHTML).join('');
