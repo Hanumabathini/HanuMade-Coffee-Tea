@@ -683,3 +683,8 @@ textarea.rv-input{min-height:96px;resize:vertical}
 /* Flight/spec lines: let long values wrap on small screens so the page never scrolls sideways */
 .pd-grid>*{min-width:0}.pd-brew .brew-line b,.pd-specs b{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:760px){.pd-brew .brew-line{flex-wrap:wrap}.pd-brew .brew-line b{text-align:right}}
+
+/* ---- Arch H master logo (concept 2): header lockup via CSS, markup unchanged ---- */
+header .brand{background:url("hanumade-lockup-coffee-tea-on-light.svg") left center/contain no-repeat;height:46px;aspect-ratio:535.31/85.29}
+header .brand > .crest,header .brand > .brand-name{display:none}
+@media(max-width:760px){header .brand{height:32px}}
