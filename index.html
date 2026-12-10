@@ -1112,20 +1112,22 @@ var PRODUCTS = [
   brew:[['Contents','Velvet Reserve · Sovereign Lot · Chai'],['Portions','3 × 4 oz'],['Brew Specs','On this page'],['Roast','Small-batch']]}
 ];
 var GALLERY = {
- velvet:['img/p18.webp','img/p19.webp','img/p20.webp','img/p21.webp'],
- noir:['img/p22.webp','img/p23.webp','img/p24.webp','img/p25.webp'],
+ velvet:['img/p18.webp','img/p19.webp','img/p20.webp'],
+ noir:['img/p23.webp','img/p24.webp'],
  decaf:['img/p26.webp','img/p27.webp','img/p28.webp','img/p29.webp'],
- yirgacheffe:['img/p30.webp','img/p31.webp','img/p32.webp','img/p33.webp'],
- huila:['img/p34.webp','img/p35.webp','img/p36.webp','img/p37.webp'],
- malabar:['img/p38.webp','img/p39.webp','img/p40.webp','img/p41.webp'],
+ yirgacheffe:['img/p31.webp','img/p32.webp'],
+ huila:['img/p35.webp'],
+ malabar:['img/p39.webp','img/p40.webp','img/p41.webp'],
  instant:['img/p42.webp','img/p43.webp','img/p44.webp','img/p45.webp'],
- chai:['img/p46.webp','img/p47.webp','img/p48.webp','img/p49.webp'],
+ chai:['img/p47.webp'],
  earlgrey:['img/p50.webp','img/p51.webp','img/p52.webp','img/p53.webp'],
  matcha:['img/p54.webp','img/p55.webp','img/p56.webp','img/p57.webp'],
- chamomile:['img/p58.webp','img/p59.webp','img/p60.webp','img/p61.webp'],
+ chamomile:['img/p58.webp','img/p59.webp','img/p60.webp'],
  flight:['img/p62.webp','img/p63.webp','img/p64.webp','img/p65.webp']
 };
 var GALLERY_CAPS = ['The Product','In the Brew','Up Close','From Origin','The Ritual'];
+var IMGCAP = {'img/p18.webp':'The Pour','img/p19.webp':'Up Close','img/p20.webp':'Up Close','img/p23.webp':'Up Close','img/p24.webp':'In the Roastery','img/p31.webp':'Up Close','img/p32.webp':'From Origin','img/p35.webp':'Up Close','img/p39.webp':'Up Close','img/p40.webp':'From Origin','img/p41.webp':'The Ritual','img/p47.webp':'Up Close','img/p58.webp':'In the Brew','img/p59.webp':'Up Close','img/p60.webp':'From Origin'};
+function capFor(src,i){ return i===0?GALLERY_CAPS[0]:(IMGCAP[src]||GALLERY_CAPS[i]||''); }
 var AROMA = {
  velvet:{open:'Warm dark chocolate and toasted hazelnut, the moment the bag opens', brew:'Cocoa deepening in the steam, a whisper of vanilla beneath', pour:'Velvety crema carrying the hazelnut all the way to the last sip', top:'Toasted Hazelnut', heart:'Dark Chocolate', base:'Velvety Crema', bars:[['Dark Chocolate',90],['Toasted Hazelnut',80],['Warm Vanilla',55]]},
  noir:{open:'Bittersweet cocoa and caramelised sugar — dark and dense', brew:'Smoked caramel rising, the cocoa turning almost fudge-like', pour:'Dense crema, cocoa lingering long after the cup is empty', top:'Caramelised Sugar', heart:'Bittersweet Cocoa', base:'Dense Crema', bars:[['Bittersweet Cocoa',95],['Caramelised Sugar',80],['Smoked Caramel',60]]},
@@ -1323,8 +1325,8 @@ function renderProduct(id, keepScroll){
     + '<div class="pd-grid"><div class="pd-photo"><div class="pd-main"><img id="pdMainImg" src="'+p.gallery[pdSel.g]+'" alt="'+p.imgAlt+'" style="object-position:'+posFor(p.id)+'">'
     + '<button class="g-arrow g-prev" data-pd="gprev" aria-label="Previous image">‹</button><button class="g-arrow g-next" data-pd="gnext" aria-label="Next image">›</button>'
     + '<span class="g-count">'+(pdSel.g+1)+' / '+p.gallery.length+'</span></div>'
-    + '<div class="pd-thumbs">'+p.gallery.map(function(g,i){ return '<button class="pd-thumb'+(i===pdSel.g?' active':'')+'" data-pd="gthumb" data-val="'+i+'" aria-label="View image '+(i+1)+' — '+GALLERY_CAPS[i]+'"><img src="'+g+'" alt="" loading="lazy"></button>'; }).join('')+'</div>'
-    + '<p class="pd-cap">'+GALLERY_CAPS[pdSel.g]+' · '+p.short+'</p></div>'
+    + '<div class="pd-thumbs">'+p.gallery.map(function(g,i){ return '<button class="pd-thumb'+(i===pdSel.g?' active':'')+'" data-pd="gthumb" data-val="'+i+'" aria-label="View image '+(i+1)+' — '+capFor(g,i)+'"><img src="'+g+'" alt="" loading="lazy"></button>'; }).join('')+'</div>'
+    + '<p class="pd-cap">'+capFor(p.gallery[pdSel.g],pdSel.g)+' · '+p.short+'</p></div>'
     + '<div class="pd-info"><p class="card-tag">'+p.tag+'</p><h1>'+p.name+'</h1>'
     + '<p class="pd-note">'+p.note+'</p>'
     + (p.aroma ? '<div class="aroma-lead"><p class="al-head">'+(p.house==='coffee'?'Aroma First':'Aroma, Quietly')+'</p>'
