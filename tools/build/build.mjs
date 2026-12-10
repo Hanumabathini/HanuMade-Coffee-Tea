@@ -7,33 +7,46 @@ const root = path.resolve(here, '..');
 const dist = path.join(root, 'dist');
 const pub = path.join(root, 'pub');
 
-/* ---------- data (sample content: names, notes, prices to be confirmed) ---------- */
-const DATA = {
-  order: ['velvet-reserve','sovereign-lot','masala-chai','earl-grey','ceremonial-matcha'],
-  cadences: ['Every 2 weeks','Every 4 weeks','Every 6 weeks'],
-  clubRate: 0.15, freeShip: 45, flatShip: 6.95,
-  tiers: [{min:65,rate:.15},{min:95,rate:.20}],
-  products: {
-    'velvet-reserve': {id:'velvet-reserve', name:'Velvet Reserve', cat:'coffee', kind:'Medium roast blend', notes:['Dark chocolate','Toasted almond','Brown sugar'], formats:['Whole bean','Drip grind'], sizes:[{id:'12',label:'12 oz',net:'12 oz (340 g)',price:22},{id:'32',label:'2 lb',net:'2 lb (907 g)',price:62}], img:'img/coffee.jpg',
-      blurb:'The everyday cup, made richer. Round, low in acidity and sweet enough to drink without milk.', brew:['18 g coffee to 300 g water','94 °C, medium grind','About three minutes with a paper filter']},
-    'sovereign-lot': {id:'sovereign-lot', name:'Sovereign Lot', cat:'coffee', kind:'Light roast single origin', notes:['Jasmine','Peach','Honey'], formats:['Whole bean','Drip grind'], sizes:[{id:'12',label:'12 oz',net:'12 oz (340 g)',price:26},{id:'32',label:'2 lb',net:'2 lb (907 g)',price:72}], img:'img/hero.jpg',
-      blurb:'A bright, floral single origin for the slow morning. Brewed clean, it stays light and sweet.', brew:['20 g coffee to 320 g water','95 °C, medium-fine grind','Two and a half to three minutes pour over']},
-    'masala-chai': {id:'masala-chai', name:'Masala Chai', cat:'tea', kind:'Spiced black tea', notes:['Cardamom','Ginger','Clove'], formats:['Loose leaf'], sizes:[{id:'3',label:'3 oz',net:'3 oz (85 g)',price:16}], img:'img/tea.jpg',
-      blurb:'Black tea with warm spice, built to stand up to milk. Simmered or steeped, it tastes like a kitchen at home.', brew:['One heaped teaspoon per cup','Simmer in water and milk, or steep in boiling water','Four to five minutes']},
-    'earl-grey': {id:'earl-grey', name:'Earl Grey', cat:'tea', kind:'Bergamot black tea', notes:['Bergamot','Citrus peel','Malt'], formats:['Loose leaf'], sizes:[{id:'3',label:'3 oz',net:'3 oz (85 g)',price:15}], img:'img/tea.jpg',
-      blurb:'Classic black tea scented with bergamot. Clean, fragrant, and good at any hour.', brew:['One teaspoon per 8 oz','95 °C water','Three to four minutes']},
-    'ceremonial-matcha': {id:'ceremonial-matcha', name:'Ceremonial Matcha', cat:'tea', kind:'Ceremonial grade matcha', notes:['Sweet grass','Cream','Umami'], formats:['Powder'], sizes:[{id:'1',label:'1 oz',net:'1 oz (28 g)',price:24}], img:'img/matcha.jpg',
-      blurb:'Stone-ground green tea powder, vivid and smooth. Whisked with water, it needs nothing added.', brew:['Two grams (one scoop) to 70 ml water','80 °C, sifted first','Whisk in a zigzag until a fine foam forms']}
-  }
-};
+/* ---------- data: names, prices, origins, descriptors and net weights from the HanuMade label spec book.
+   Tasting notes, blurbs and brew guides are sample copy to confirm. ---------- */
+const coffeeSize = {id:'12',label:'12 oz',net:'Net Wt 12 oz (340g)'};
+const mk = (o) => Object.assign({formats:['Whole bean'], notesTitle:'Cupping notes'}, o);
+const LIST = [
+ mk({id:'velvet-reserve', name:'Velvet Reserve', house:'Coffee House', cat:'coffee', kind:'Global Blends · Medium roast blend', ident:'Whole Bean Coffee', notes:['Milk chocolate','Toasted almond','Brown sugar'], price:22, img:'img/coffee.jpg',
+   blurb:'The everyday cup, made richer. Round, sweet and easy to drink without milk.', brew:['18 g coffee to 300 g water','94 °C, medium grind','About three minutes with a paper filter']}),
+ mk({id:'noir-espresso', name:'Noir Espresso', house:'Coffee House', cat:'coffee', kind:'Global Blends · Dark roast espresso blend', ident:'Whole Bean Coffee', notes:['Dark cocoa','Molasses','Smoke'], price:22, img:'img/noir.jpg',
+   blurb:'A dark roast espresso blend, built for crema and for milk. Deep and syrupy with a clean finish.', brew:['18 g in, 36 g out','About 28 seconds','Fine grind, 93 °C']}),
+ mk({id:'midnight-decaf', name:'Midnight Decaf', house:'Coffee House', cat:'coffee', kind:'Colombia · Swiss Water Process decaf', ident:'Decaffeinated Whole Bean Coffee', notes:['Caramel','Red apple','Cocoa'], price:23, img:'img/decaf.jpg',
+   blurb:'Colombian coffee, decaffeinated with the Swiss Water Process, so the evening cup keeps its flavor.', brew:['18 g coffee to 300 g water','94 °C, medium grind','About three minutes with a paper filter']}),
+ mk({id:'sovereign-lot-yirgacheffe', name:'Sovereign Lot Yirgacheffe', house:'Coffee House', cat:'coffee', kind:'Ethiopia · Yirgacheffe, single origin', ident:'Whole Bean Coffee', notes:['Jasmine','Peach','Honey'], price:25, img:'img/hero.jpg',
+   blurb:'A bright, floral single origin from Yirgacheffe, Ethiopia. Brewed clean, it stays light and sweet.', brew:['20 g coffee to 320 g water','95 °C, medium-fine grind','Two and a half to three minutes pour over']}),
+ mk({id:'high-altitude-reserve-huila', name:'High-Altitude Reserve Huila', house:'Coffee House', cat:'coffee', kind:'Colombia · Single origin', ident:'Whole Bean Coffee', notes:['Red apple','Caramel','Cocoa nib'], price:24, img:'img/club.jpg',
+   blurb:'Grown high in Huila, Colombia. Red fruit, caramel and a clean, sweet cup.', brew:['18 g coffee to 300 g water','94 °C, medium grind','About three minutes with a paper filter']}),
+ mk({id:'monsooned-malabar-heritage-lot', name:'Monsooned Malabar Heritage Lot', house:'Coffee House', cat:'coffee', kind:'India · Single origin, monsooned', ident:'Whole Bean Coffee', notes:['Heavy body','Spice','Dark chocolate'], cupping:'Heavy body, low acidity, spice and dark chocolate.', price:25, img:'img/coffee.jpg',
+   blurb:'A heritage lot from India, monsooned in the coastal winds. Heavy, spiced and deeply sweet.', brew:['18 g coffee to 300 g water','93 °C, medium-coarse grind','Three to four minutes in a press']}),
+ mk({id:'obsidian-instant-reserve', name:'Obsidian Instant Reserve', house:'Coffee House', cat:'coffee', kind:'Global Blends · Micro-ground instant', ident:'Instant Coffee', notes:['Cocoa','Caramel','Toasted grain'], price:21, img:'img/decaf.jpg', formats:['Instant'], soon:true, club:false,
+   blurb:'Micro-ground instant coffee with the depth of a brewed cup. Stir it into hot water.', brew:['Stir into hot water to taste','Or into cold milk over ice','Net weight to be confirmed']}),
+ mk({id:'velvet-masala-chai', name:'Velvet Masala Chai', house:'Tea House', cat:'tea', kind:'India · Loose-leaf black tea and whole spices', ident:'Loose Leaf Black Tea', notes:['Ginger','Cardamom','Cinnamon'], notesTitle:'Tasting notes', price:18, img:'img/aqua.jpg', formats:['Loose leaf'],
+   blurb:'Black tea with whole spices, built to stand up to milk. Simmered or steeped, it tastes like a kitchen at home.', brew:['One heaped teaspoon per cup','Simmer in water and milk, or steep in boiling water','Four to five minutes']}),
+ mk({id:'imperial-earl-grey', name:'Imperial Earl Grey', house:'Tea House', cat:'tea', kind:'Global Blends · Loose-leaf black tea and bergamot', ident:'Loose Leaf Black Tea', notes:['Bergamot','Citrus peel','Malt'], notesTitle:'Tasting notes', price:18, img:'img/tea.jpg', formats:['Loose leaf'],
+   blurb:'Classic black tea scented with bergamot. Clean, fragrant and good at any hour.', brew:['One teaspoon per 8 oz','95 °C water','Three to four minutes']}),
+ mk({id:'ceremonial-uji-matcha', name:'Ceremonial Uji Matcha', house:'Tea House', cat:'tea', kind:'Japan · Stone-ground green tea', ident:'Green Tea', notes:['Sweet grass','Cream','Umami'], notesTitle:'Tasting notes', price:26, img:'img/matcha.jpg', formats:['Powder'], size:{id:'1',label:'1 oz',net:'Net Wt 1 oz (28g)'},
+   blurb:'Stone-ground green tea from Uji, Japan. Whisked with water, it needs nothing added.', brew:['Two grams (one scoop) to 70 ml water','80 °C, sifted first','Whisk in a zigzag until a fine foam forms']}),
+ mk({id:'midnight-chamomile-reserve', name:'Midnight Chamomile Reserve', house:'Tea House', cat:'tea', kind:'Global Blends · Caffeine-free chamomile ginger', ident:'Herbal Tea', notes:['Chamomile','Ginger','Lemon myrtle'], notesTitle:'Tasting notes', price:17, img:'img/tea.jpg', formats:['Loose leaf'],
+   blurb:'Chamomile and ginger with lemon myrtle. Caffeine-free, soft and a little warming.', brew:['One teaspoon per 8 oz','95 °C water','Five minutes']}),
+ mk({id:'global-tasting-flight', name:'The Global Tasting Flight', house:'Gifts', cat:'gift', kind:'Global Blends · Three 4 oz packs', ident:'Ground Coffee + Tea', notes:['Coffee','Coffee','Tea'], notesTitle:'In the flight', price:34, img:'img/aqua.jpg', formats:['Trio'], club:false, size:{id:'3x4',label:'3 × 4 oz',net:'Net Wt 12 oz (340g)'},
+   blurb:'Three 4 oz packs of coffee and tea, curated to taste the range and sent as one gift.', brew:['Each pack carries its own brew guide','Three 4 oz packs','Net 12 oz (340g) in all']})
+];
+const DATA = { order: LIST.map(p=>p.id), cadences:['Every 2 weeks','Every 4 weeks','Every 6 weeks'], clubRate:0.15, freeShip:45, flatShip:6.95, tiers:[{min:65,rate:.15},{min:95,rate:.20}], products:{} };
+for (const p of LIST) { const {price,size,...rest} = p; const s = {...(size || (p.cat==='tea' ? {id:'3',label:'3 oz',net:'Net Wt 3 oz (85g)'} : coffeeSize))}; if (p.id==='obsidian-instant-reserve') s.net='Net Wt to be confirmed'; DATA.products[p.id] = {...rest, sizes:[{...s, price}]}; }
 const P = DATA.products;
 const usd = n => '$' + (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
 const from = p => usd(p.sizes[0].price);
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap';
 const NAV = [['shop.html','Shop'],['gifts.html','Gifts'],['club.html','Reserve Club'],['craft.html','Craft'],['shipping.html','Shipping']];
+const FRESH = 'Small batch roasted throughout the week for peak flavor and consistency.';
 
-/* ---------- shared pieces ---------- */
 const header = cur => `<a class="skip" href="#main">Skip to content</a>
 <header class="top in">
   <a class="mark" href="index.html" aria-label="HanuMade home">HANUMADE</a>
@@ -48,13 +61,13 @@ const header = cur => `<a class="skip" href="#main">Skip to content</a>
 
 const footer = `<footer class="foot">
   <div class="in foot-cols">
-    <div><p class="lead">Coffee and tea, packed to order and shipped across the United States.</p></div>
-    <div><h4>Shop</h4><ul><li><a href="shop.html">All products</a></li><li><a href="product-velvet-reserve.html">Velvet Reserve</a></li><li><a href="product-sovereign-lot.html">Sovereign Lot</a></li><li><a href="product-ceremonial-matcha.html">Ceremonial Matcha</a></li></ul></div>
-    <div><h4>Discover</h4><ul><li><a href="club.html">Reserve Club</a></li><li><a href="gifts.html">Gifts</a></li><li><a href="craft.html">Craft and brewing</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="shipping.html">Shipping</a></li><li><a href="cart.html">Your bag</a></li><li>hello@hanumadecoffee.com</li></ul></div>
+    <div><p class="lead">Coffee and tea for the 2027 Reserve Collection, shipped across the United States.</p></div>
+    <div><h4>Coffee House</h4><ul>${LIST.filter(p=>p.house==='Coffee House').slice(0,5).map(p=>`<li><a href="product-${p.id}.html">${p.name}</a></li>`).join('')}<li><a href="shop.html#coffee">All seven</a></li></ul></div>
+    <div><h4>Tea House</h4><ul>${LIST.filter(p=>p.house==='Tea House').map(p=>`<li><a href="product-${p.id}.html">${p.name}</a></li>`).join('')}<li><a href="product-global-tasting-flight.html">The Global Tasting Flight</a></li></ul></div>
+    <div><h4>HanuMade</h4><ul><li><a href="club.html">Reserve Club</a></li><li><a href="craft.html">Craft and brewing</a></li><li><a href="shipping.html">Shipping</a></li><li><a href="cart.html">Your bag</a></li><li>hello@hanumadecoffee.com</li></ul></div>
   </div>
   <div class="in"><p class="giant" aria-hidden="true">HanuMade</p></div>
-  <div class="legal in"><span>© 2026 HanuMade Coffee and Tea. Shipping within the United States only.</span><span>Packaging shown is concept artwork. Prices and copy are samples.</span></div>
+  <div class="legal in"><span>© 2027 HanuMade Coffee &amp; Tea. Shipping within the United States only.</span><span>Packaging shown is concept artwork. Prices and descriptions are samples.</span></div>
 </footer>`;
 
 const head = (title, desc) => `<title>${title}</title>
@@ -71,17 +84,18 @@ const page = (file, title, desc, body, {fragment=false}={}) => {
   return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${head(title, desc)}\n</head>\n<body>\n${rest}\n</body>\n</html>\n`;
 };
 
-const rv = (n=0) => `class="rv" style="--d:${n}"`;
 const item = (p, i=0) => `<div class="item rv" style="--d:${i}">
   <h3 class="h3"><a href="product-${p.id}.html">${p.name}</a></h3>
-  <div class="buy"><span class="price">${p.cat==='coffee'?'from ':''}${from(p)}</span><button class="add" type="button" data-add="${p.id}" aria-label="Add ${p.name} to bag">Add</button></div>
-  <p class="notes">${p.notes.join(' · ')}</p>
+  <div class="buy"><span class="price">${from(p)}</span>${p.soon?'<button class="add" type="button" disabled>Soon</button>':`<button class="add" type="button" data-add="${p.id}" aria-label="Add ${p.name} to bag">Add</button>`}</div>
+  <p class="notes">${p.kind.split(' · ')[0]} · ${p.notes.join(', ')}</p>
 </div>`;
+const items = (ids) => ids.map((id,i)=>item(P[id],i+1)).join('');
+const house = h => LIST.filter(p=>p.house===h).map(p=>p.id);
 
-const builder = (pid, {withProducts=true}={}) => `<div class="make in" data-builder="${pid}">
+const builder = (pid) => `<div class="make in" data-builder="${pid}">
   <div class="label" data-label role="img" aria-label="Preview of the bag label"></div>
   <div class="ctl">
-    ${withProducts?`<div class="grp"><p>Choose a product</p><div class="opts" data-products></div></div>`:''}
+    <div class="grp"><p>Choose a product</p><div class="opts" data-products></div></div>
     <div class="grp"><p>Format</p><div class="opts" data-formats></div></div>
     <div class="grp"><p>Size</p><div class="opts" data-sizes></div></div>
     <div class="est" data-est></div>
@@ -96,20 +110,20 @@ const home = () => `
 <section class="hero">
   <div class="hero-copy">
     <h1 class="d1 rv">Roasted for richness.</h1>
-    <p class="lead rv" style="--d:1">Coffee and tea, packed to order and shipped across the United States.</p>
+    <p class="lead rv" style="--d:1">The 2027 Reserve Collection. Seven coffees, four teas and a tasting flight, shipped across the United States.</p>
     <div class="hero-actions rv" style="--d:2"><a class="btn" href="shop.html">Shop the collection</a><a class="btn alt" href="#label">Read the label</a></div>
   </div>
-  <div class="hero-pic"><img src="img/hero.jpg" alt="Two dark bags of HanuMade coffee on black marble" width="1800" height="1200"></div>
+  <div class="hero-pic"><img src="img/hero.jpg" alt="HanuMade coffee bags and tea tins in lapis blue beside a gift box" width="1800" height="1350"></div>
 </section>
 
 <section class="sec f-cream" aria-labelledby="fresh">
   <div class="in state">
     <div>
-      <h2 class="h2 rv" id="fresh">Fresh is a date, not a claim.</h2>
-      <p class="lead rv" style="--d:1;margin-top:32px">Every coffee is roasted after you order it, so what reaches your door is days old, not months.</p>
+      <h2 class="h2 rv" id="fresh">Small batches, all week long.</h2>
+      <p class="lead rv" style="--d:1;margin-top:32px">${FRESH}</p>
     </div>
     <ul>
-      <li class="rv"><strong>3 business days</strong><span>Minimum from your order to the roaster.</span></li>
+      <li class="rv"><strong>3 to 5 days</strong><span>Business days from your order to shipping.</span></li>
       <li class="rv" style="--d:1"><strong>${usd(DATA.freeShip)}</strong><span>Free shipping across the United States.</span></li>
       <li class="rv" style="--d:2"><strong>15%</strong><span>Off every Reserve Club delivery, with free shipping.</span></li>
     </ul>
@@ -117,39 +131,50 @@ const home = () => `
 </section>
 
 <section class="band f-obs2" aria-labelledby="coffee">
-  <div class="band-pic"><img src="img/coffee.jpg" alt="Coffee bags on warm wood with scattered beans" loading="lazy" width="1800" height="1200"></div>
+  <div class="band-pic"><img src="img/coffee.jpg" alt="Dark HanuMade coffee bags beside a brown gift box and an espresso" loading="lazy" width="1800" height="1350"></div>
   <div class="band-copy">
-    <h2 class="h2 rv" id="coffee">Two coffees, done properly.</h2>
-    <p class="txt rv" style="--d:1">One for every morning, one for the slow ones. Whole bean or ground for your brewer.</p>
-    <div class="items">${item(P['velvet-reserve'],1)}${item(P['sovereign-lot'],2)}</div>
+    <h2 class="h2 rv" id="coffee">The Coffee House.</h2>
+    <p class="txt rv" style="--d:1">Blends for every morning, single origins for the slow ones, and a decaf for the evening.</p>
+    <div class="items">${items(['velvet-reserve','noir-espresso','midnight-decaf','sovereign-lot-yirgacheffe'])}</div>
+    <a class="link rv" style="--d:5" href="shop.html#coffee">All seven coffees <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="band rev f-lapis" aria-labelledby="tea">
-  <div class="band-pic"><img src="img/tea.jpg" alt="Earl Grey tin and Masala Chai pouch on a teal ground" loading="lazy" width="1800" height="1200"></div>
+  <div class="band-pic"><img src="img/tea.jpg" alt="HanuMade tea tin and pouches in steel blue" loading="lazy" width="1800" height="1350"></div>
   <div class="band-copy">
-    <h2 class="h2 rv" id="tea">Tea, loose and unhurried.</h2>
-    <p class="txt rv" style="--d:1">Spiced, scented and classic, packed in three ounce pouches and tins.</p>
-    <div class="items">${item(P['masala-chai'],1)}${item(P['earl-grey'],2)}</div>
+    <h2 class="h2 rv" id="tea">The Tea House.</h2>
+    <p class="txt rv" style="--d:1">Spiced, scented and herbal, in three ounce packs.</p>
+    <div class="items">${items(['velvet-masala-chai','imperial-earl-grey','midnight-chamomile-reserve'])}</div>
+    <a class="link rv" style="--d:5" href="shop.html#tea">All the teas <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<section class="band f-cream" aria-labelledby="matcha">
-  <div class="band-pic"><img src="img/matcha.jpg" alt="Tin of ceremonial matcha on travertine" loading="lazy" width="1800" height="1200"></div>
+<section class="band f-cream f-aqua" aria-labelledby="matcha">
+  <div class="band-pic"><img src="img/matcha.jpg" alt="HanuMade ceremonial matcha tin with a bowl of matcha" loading="lazy" width="1800" height="1350"></div>
   <div class="band-copy">
-    <h2 class="h2 rv" id="matcha">One matcha. Ceremonial.</h2>
-    <p class="txt rv" style="--d:1">Stone-ground and vivid. Whisk it with water and nothing else.</p>
-    <div class="items">${item(P['ceremonial-matcha'],1)}</div>
+    <h2 class="h2 rv" id="matcha">Ceremonial Uji Matcha.</h2>
+    <p class="txt rv" style="--d:1">Stone-ground green tea from Uji, Japan. Whisk it with water and nothing else.</p>
+    <div class="items">${items(['ceremonial-uji-matcha'])}</div>
   </div>
 </section>
 
 <section class="sec f-obs" id="label" aria-labelledby="lbl">
   <div class="in" style="margin-bottom:clamp(40px,6vw,88px)">
     <h2 class="h2 rv" id="lbl">Read the label before you buy.</h2>
-    <p class="lead rv" style="--d:1;margin-top:28px">Choose a product and see the bag you will hold, with its roast day and ship window.</p>
+    <p class="lead rv" style="--d:1;margin-top:28px">Choose any of the twelve and see the front of the bag, with its name, statement of identity and net weight.</p>
   </div>
   ${builder('velvet-reserve')}
   <noscript><p class="in sm">Turn on JavaScript to preview the label. Every product is also on its own page.</p></noscript>
+</section>
+
+<section class="band rev f-obs3" aria-labelledby="flight">
+  <div class="band-pic"><img src="img/aqua.jpg" alt="Open cream gift box with tea packs beside an iced coffee" loading="lazy" width="1800" height="1350"></div>
+  <div class="band-copy">
+    <h2 class="h2 rv" id="flight">Taste the range, or give it.</h2>
+    <p class="txt rv" style="--d:1">Three 4 oz packs of coffee and tea, curated into one gift.</p>
+    <div class="items">${items(['global-tasting-flight'])}</div>
+  </div>
 </section>
 
 <section class="club f-clay" aria-labelledby="club">
@@ -159,16 +184,16 @@ const home = () => `
     <ul class="rv" style="--d:2"><li>15% off every delivery</li><li>Free shipping on every delivery</li><li>Choose every two, four or six weeks</li></ul>
     <div class="rv" style="--d:3"><a class="btn" href="club.html">Build your delivery</a></div>
   </div>
-  <div class="club-pic"><img src="img/club-box.jpg" alt="Open navy gift box lined in purple with bags and tins" loading="lazy" width="1800" height="1200"></div>
+  <div class="club-pic"><img src="img/club.jpg" alt="Navy gift box opened to show HanuMade coffee bags and a note" loading="lazy" width="1800" height="1350"></div>
 </section>
 
 <section class="sec f-cream" aria-labelledby="path">
   <div class="in steps-wrap">
     <h2 class="h2 rv" id="path">From order to your door.</h2>
     <ol class="steps">
-      <li class="rv"><h3>Order</h3><p>Choose your coffee, tea or matcha and check out.</p></li>
-      <li class="rv" style="--d:1"><h3>Roast</h3><p>Coffee is roasted to order, which takes at least three business days.</p></li>
-      <li class="rv" style="--d:2"><h3>Ship</h3><p>Your order leaves three to five business days after you place it.</p></li>
+      <li class="rv"><h3>Order</h3><p>Choose your coffee, tea or flight and check out.</p></li>
+      <li class="rv" style="--d:1"><h3>Roast and pack</h3><p>${FRESH}</p></li>
+      <li class="rv" style="--d:2"><h3>Ship</h3><p>Orders ship within three to five business days.</p></li>
       <li class="rv" style="--d:3"><h3>Enjoy</h3><p>It arrives one to five days later, anywhere in the United States.</p></li>
     </ol>
   </div>
@@ -178,10 +203,11 @@ const home = () => `
   <div class="in faq">
     <div><h2 class="h2 rv" id="faq">Questions, answered.</h2></div>
     <div>
-      <details class="rv"><summary>When will my order arrive?</summary><p>Coffee is roasted to order, which takes at least three business days. Your order ships three to five business days after you place it and usually arrives one to five days later.</p></details>
+      <details class="rv"><summary>When will my order arrive?</summary><p>Orders ship within three to five business days and usually arrive one to five days after that.</p></details>
       <details class="rv" style="--d:1"><summary>Do you ship outside the United States?</summary><p>Not yet. We ship within the United States only.</p></details>
-      <details class="rv" style="--d:2"><summary>What does the Reserve Club include?</summary><p>A repeat delivery of the coffee or tea you pick, at 15% off with free shipping. You choose how often it arrives.</p></details>
-      <details class="rv" style="--d:3"><summary>How should I store coffee?</summary><p>Keep it sealed, away from light and heat. Whole bean keeps its flavor longer than ground, so grind just before you brew.</p></details>
+      <details class="rv" style="--d:2"><summary>Is the coffee whole bean or ground?</summary><p>Every coffee launches as whole bean. Grind it just before you brew.</p></details>
+      <details class="rv" style="--d:3"><summary>What does the Reserve Club include?</summary><p>A repeat delivery of the coffee or tea you pick, at 15% off with free shipping. You choose how often it arrives.</p></details>
+      <details class="rv" style="--d:4"><summary>How should I store coffee?</summary><p>Keep it sealed, away from light and heat, and grind just before you brew.</p></details>
     </div>
   </div>
 </section>`;
@@ -190,31 +216,31 @@ const home = () => `
 const shop = () => `
 <section class="f-obs"><div class="in head">
   <h1 class="d1 rv">The collection.</h1>
-  <p class="lead rv" style="--d:1">Two coffees, two teas and one matcha. Small on purpose.</p>
+  <p class="lead rv" style="--d:1">Seven coffees, four teas and a tasting flight. The 2027 Reserve Collection.</p>
 </div></section>
-<div class="rows">
-${DATA.order.map((id,i) => { const p = P[id]; const f = i%2 ? 'f-obs2' : 'f-obs3';
-  return `<section class="row ${f}" aria-labelledby="r-${id}">
-  <div class="row-pic"><img src="${p.img}" alt="${p.name} packaging" loading="${i?'lazy':'eager'}" width="1800" height="1200"></div>
-  <div class="row-copy">
-    <div class="tags rv">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
-    <h2 class="h2 rv" id="r-${id}" style="--d:1">${p.name}</h2>
-    <p class="txt rv" style="--d:2">${p.blurb}</p>
-    <div class="row-actions rv" style="--d:3"><span class="price">${p.cat==='coffee'?'from ':''}${from(p)}</span><a class="btn" href="product-${id}.html">View</a><button class="add" type="button" data-add="${id}">Add</button></div>
-  </div>
-</section>`; }).join('\n')}
-</div>`;
+<section class="band f-obs2" id="coffee" aria-labelledby="sc">
+  <div class="band-pic"><img src="img/coffee.jpg" alt="Dark HanuMade coffee bags beside a brown gift box" width="1800" height="1350"></div>
+  <div class="band-copy"><h2 class="h2 rv" id="sc">The Coffee House.</h2><p class="txt rv" style="--d:1">${FRESH}</p><div class="items">${items(house('Coffee House'))}</div></div>
+</section>
+<section class="band rev f-lapis" id="tea" aria-labelledby="st">
+  <div class="band-pic"><img src="img/tea.jpg" alt="HanuMade tea tin and pouches in steel blue" loading="lazy" width="1800" height="1350"></div>
+  <div class="band-copy"><h2 class="h2 rv" id="st">The Tea House.</h2><p class="txt rv" style="--d:1">Loose-leaf teas and a ceremonial matcha, packed for shipping.</p><div class="items">${items(house('Tea House'))}</div></div>
+</section>
+<section class="band f-cream f-aqua" id="gifts" aria-labelledby="sg">
+  <div class="band-pic"><img src="img/aqua.jpg" alt="Open cream gift box with tea packs" loading="lazy" width="1800" height="1350"></div>
+  <div class="band-copy"><h2 class="h2 rv" id="sg">For giving.</h2><p class="txt rv" style="--d:1">Three 4 oz packs of coffee and tea in one gift.</p><div class="items">${items(['global-tasting-flight'])}</div></div>
+</section>`;
 
 /* ---------- product ---------- */
-const product = id => { const p = P[id]; const others = DATA.order.filter(x=>x!==id).slice(0,2);
-  const tea = p.cat==='tea';
+const product = id => { const p = P[id]; const same = LIST.filter(x=>x.house===p.house && x.id!==id); const others = (same.length>1?same:LIST.filter(x=>x.id!==id)).slice(0,2);
+  const coffee = p.cat==='coffee';
   return `
 <div data-builder="${id}">
 <section class="pdp f-obs">
-  <div class="pdp-pic"><img src="${p.img}" alt="${p.name} packaging" width="1800" height="1200"></div>
+  <div class="pdp-pic"><img src="${p.img}" alt="${p.name} packaging, concept artwork" width="1800" height="1350"></div>
   <div class="pdp-copy ctl">
     <div class="tags">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
-    <h1 class="d1" style="font-size:clamp(2.8rem,5.4vw,6rem)">${p.name}</h1>
+    <h1 class="d1" style="font-size:clamp(2.6rem,4.6vw,5.2rem)">${p.name}</h1>
     <p class="lead">${p.blurb}</p>
     <div class="grp"><p>Format</p><div class="opts" data-formats></div></div>
     <div class="grp"><p>Size</p><div class="opts" data-sizes></div></div>
@@ -227,44 +253,45 @@ const product = id => { const p = P[id]; const others = DATA.order.filter(x=>x!=
 <section class="sec f-obs2" aria-labelledby="onbag">
   <div class="in make">
     <div class="label" data-label role="img" aria-label="Preview of the bag label"></div>
-    <div><h2 class="h2 rv" id="onbag">The label on your bag.</h2><p class="lead rv" style="--d:1;margin-top:28px">${tea?'Packed to order, with its net weight on the front.':'Roasted to order, with its roast day on the front.'}</p></div>
+    <div><h2 class="h2 rv" id="onbag">The front of your bag.</h2><p class="lead rv" style="--d:1;margin-top:28px">${p.kind}.</p></div>
   </div>
 </section>
 </div>
 <section class="sec f-cream" aria-labelledby="detail">
-  <div class="in"><h2 class="h2 rv" id="detail" style="margin-bottom:clamp(40px,5vw,72px)">${tea?'In the cup.':'In the cup.'}</h2>
+  <div class="in"><h2 class="h2 rv" id="detail" style="margin-bottom:clamp(40px,5vw,72px)">In the cup.</h2>
   <div class="cols3">
-    <div class="rv"><h3 class="h3">Tasting notes</h3><p>${p.notes.join(', ')}.</p></div>
+    <div class="rv"><h3 class="h3">${p.notesTitle}</h3><p>${p.cupping || p.notes.join(', ') + '.'}</p></div>
     <div class="rv" style="--d:1"><h3 class="h3">How to brew</h3><ul>${p.brew.map(b=>`<li>${b}</li>`).join('')}</ul></div>
-    <div class="rv" style="--d:2"><h3 class="h3">Shipping</h3><p>${tea?'Packed to order.':'Roasted to order.'} Ships three to five business days after you order, within the United States. Free over ${usd(DATA.freeShip)}.</p></div>
+    <div class="rv" style="--d:2"><h3 class="h3">Shipping</h3><p>${coffee?FRESH+' ':''}Ships within three to five business days, within the United States. Free over ${usd(DATA.freeShip)}.</p></div>
   </div></div>
 </section>
 <section class="sec f-obs" aria-labelledby="pairs">
-  <div class="in"><h2 class="h2 rv" id="pairs" style="margin-bottom:clamp(40px,5vw,72px)">Pairs well with.</h2>
-  <div class="pair">${others.map(o=>`<a class="rv" href="product-${o}.html"><img src="${P[o].img}" alt="" loading="lazy"><div><h3 class="h3">${P[o].name}</h3><span class="sm">${P[o].notes.join(' · ')}</span><span class="link">View <span aria-hidden="true">→</span></span></div></a>`).join('')}</div></div>
+  <div class="in"><h2 class="h2 rv" id="pairs" style="margin-bottom:clamp(40px,5vw,72px)">Also in the ${p.house==='Gifts'?'collection':p.house}.</h2>
+  <div class="pair">${others.map(o=>`<a class="rv" href="product-${o.id}.html"><img src="${o.img}" alt="" loading="lazy"><div><h3 class="h3">${o.name}</h3><span class="sm">${o.kind}</span><span class="link">View <span aria-hidden="true">→</span></span></div></a>`).join('')}</div></div>
 </section>`; };
 
 /* ---------- gifts ---------- */
 const gifts = () => `
 <section class="f-obs"><div class="in head">
-  <h1 class="d1 rv">Gifts, in a box.</h1>
-  <p class="lead rv" style="--d:1">Gift boxes are in development. They go on sale once we have confirmed how they are packed and shipped.</p>
+  <h1 class="d1 rv">Gifts, curated.</h1>
+  <p class="lead rv" style="--d:1">One box that tastes the whole range.</p>
 </div></section>
-<section class="row f-obs2" aria-labelledby="g1">
-  <div class="row-pic"><img src="img/gifts.jpg" alt="Gift box with coffee and tea in window light" width="1800" height="1200"></div>
-  <div class="row-copy">
-    <h2 class="h2 rv" id="g1">Three boxes we are building.</h2>
-    <p class="txt rv" style="--d:1">These are concepts, not products you can buy yet. Until then, any coffee or tea in the shop can be sent to a friend by adding their address at checkout.</p>
-    <div class="row-actions rv" style="--d:2"><a class="btn" href="shop.html">Shop the collection</a></div>
+<section class="band f-obs2" aria-labelledby="g1">
+  <div class="band-pic"><img src="img/aqua.jpg" alt="Open cream gift box with tea packs beside an iced coffee" width="1800" height="1350"></div>
+  <div class="band-copy">
+    <h2 class="h2 rv" id="g1">The Global Tasting Flight.</h2>
+    <p class="txt rv" style="--d:1">Three 4 oz packs of coffee and tea, curated to taste the range and sent as one gift. Add the recipient's address at checkout.</p>
+    <div class="items">${items(['global-tasting-flight'])}</div>
+    <a class="link rv" style="--d:3" href="product-global-tasting-flight.html">See the flight <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <section class="sec f-cream" aria-labelledby="g2">
-  <div class="in"><h2 class="h2 rv" id="g2" style="margin-bottom:clamp(40px,5vw,72px)">What is coming.</h2>
+  <div class="in"><h2 class="h2 rv" id="g2" style="margin-bottom:clamp(40px,5vw,72px)">Or send a favorite.</h2>
   <div class="cols3">
-    <div class="rv"><h3 class="h3">The Coffee Box</h3><p>Velvet Reserve and Sovereign Lot together, for the person who brews every day.</p></div>
-    <div class="rv" style="--d:1"><h3 class="h3">The Tea Box</h3><p>Masala Chai, Earl Grey and Ceremonial Matcha, for the person who sips slowly.</p></div>
-    <div class="rv" style="--d:2"><h3 class="h3">The Reserve Box</h3><p>One coffee, one tea and the matcha, in a single box.</p></div>
-  </div></div>
+    <div class="rv"><h3 class="h3">A coffee</h3><p>Velvet Reserve, Noir Espresso or Midnight Decaf, shipped straight to them.</p></div>
+    <div class="rv" style="--d:1"><h3 class="h3">A tea</h3><p>Velvet Masala Chai, Imperial Earl Grey or Midnight Chamomile Reserve.</p></div>
+    <div class="rv" style="--d:2"><h3 class="h3">A matcha</h3><p>Ceremonial Uji Matcha, stone-ground in Japan.</p></div>
+  </div><div style="margin-top:56px"><a class="btn" href="shop.html">Shop the collection</a></div></div>
 </section>`;
 
 /* ---------- club ---------- */
@@ -284,7 +311,7 @@ const club = () => `
       <div class="est" data-cout></div>
       <div><button class="btn" type="button" data-cadd>Add to bag</button></div>
     </div>
-    <div class="band-pic" style="min-height:0;aspect-ratio:4/5"><img src="img/club-box.jpg" alt="Open navy gift box lined in purple with bags and tins" loading="lazy" width="1800" height="1200"></div>
+    <div class="band-pic" style="min-height:0;aspect-ratio:4/5"><img src="img/club.jpg" alt="Navy gift box opened to show HanuMade coffee bags" loading="lazy" width="1800" height="1350"></div>
   </div>
 </section>
 <section class="sec f-cream" aria-labelledby="inc">
@@ -300,18 +327,16 @@ const club = () => `
 const craft = () => `
 <section class="f-obs"><div class="in head">
   <h1 class="d1 rv">How it is made.</h1>
-  <p class="lead rv" style="--d:1">Roasted to order, packed by hand, brewed your way.</p>
+  <p class="lead rv" style="--d:1">Small batches, packed with care, brewed your way.</p>
 </div></section>
-<div class="rows">
-<section class="row f-obs3" aria-labelledby="c1">
-  <div class="row-pic"><img src="img/coffee.jpg" alt="Coffee bags and beans on wood" width="1800" height="1200"></div>
-  <div class="row-copy"><h2 class="h2 rv" id="c1">Coffee, roasted after you order.</h2><p class="txt rv" style="--d:1">We do not keep roasted coffee on a shelf. Your order goes to the roaster, is roasted at least three business days before it ships, and is packed the same way.</p></div>
+<section class="band f-obs2" aria-labelledby="c1">
+  <div class="band-pic"><img src="img/noir.jpg" alt="Dark HanuMade coffee bags and espresso" width="1800" height="1350"></div>
+  <div class="band-copy"><h2 class="h2 rv" id="c1">Coffee, in small batches.</h2><p class="txt rv" style="--d:1">${FRESH} Every coffee launches as whole bean, so you grind it when you brew.</p></div>
 </section>
-<section class="row f-obs2" aria-labelledby="c2">
-  <div class="row-pic"><img src="img/tea.jpg" alt="Tea tin and pouch" loading="lazy" width="1800" height="1200"></div>
-  <div class="row-copy"><h2 class="h2 rv" id="c2">Tea, packed to order.</h2><p class="txt rv" style="--d:1">Masala Chai, Earl Grey and more come in three ounce packs. Matcha comes in a one ounce tin.</p></div>
+<section class="band rev f-lapis" aria-labelledby="c2">
+  <div class="band-pic"><img src="img/tea.jpg" alt="HanuMade tea tin and pouches" loading="lazy" width="1800" height="1350"></div>
+  <div class="band-copy"><h2 class="h2 rv" id="c2">Tea, packed for you.</h2><p class="txt rv" style="--d:1">Velvet Masala Chai, Imperial Earl Grey and Midnight Chamomile Reserve come in three ounce packs. The Ceremonial Uji Matcha comes in a one ounce pouch.</p></div>
 </section>
-</div>
 <section class="sec f-cream" aria-labelledby="c3">
   <div class="in"><h2 class="h2 rv" id="c3" style="margin-bottom:clamp(40px,5vw,72px)">Brew it well.</h2>
   <div class="cols3">
@@ -330,7 +355,7 @@ const shipping = () => `
 <section class="sec f-cream" aria-labelledby="s1">
   <div class="in"><h2 class="h2 rv" id="s1" style="margin-bottom:clamp(40px,5vw,72px)">What to expect.</h2>
   <div class="cols3">
-    <div class="rv"><h3 class="h3">Roast and pack</h3><p>Coffee is roasted to order, at least three business days. Your order ships three to five business days after you place it.</p></div>
+    <div class="rv"><h3 class="h3">Roast and pack</h3><p>${FRESH} Orders ship within three to five business days.</p></div>
     <div class="rv" style="--d:1"><h3 class="h3">On the way</h3><p>Orders travel by USPS or UPS and usually arrive one to five days after they ship.</p></div>
     <div class="rv" style="--d:2"><h3 class="h3">What it costs</h3><p>Shipping is free over ${usd(DATA.freeShip)}. Below that, it is ${usd(DATA.flatShip)}. Reserve Club deliveries always ship free.</p></div>
   </div></div>
@@ -352,15 +377,15 @@ const cart = () => `
 
 /* ---------- write ---------- */
 const pages = {
-  'index.html': ['HanuMade Coffee','Premium coffee, tea and matcha, roasted to order and shipped across the United States.', home()],
-  'shop.html': ['The Collection','Shop HanuMade coffee, tea and ceremonial matcha.', shop()],
-  'gifts.html': ['Gifts','HanuMade gift boxes, in development.', gifts()],
+  'index.html': ['HanuMade Coffee','Premium coffee, tea and matcha from the 2027 Reserve Collection, shipped across the United States.', home()],
+  'shop.html': ['The Collection','Shop the HanuMade Coffee House, Tea House and tasting flight.', shop()],
+  'gifts.html': ['Gifts','The Global Tasting Flight from HanuMade, three 4 oz packs of coffee and tea.', gifts()],
   'club.html': ['Reserve Club','Subscribe to HanuMade coffee and tea for 15% off and free shipping.', club()],
-  'craft.html': ['Craft and Brewing','How HanuMade coffee and tea is roasted, packed and brewed.', craft()],
-  'shipping.html': ['Shipping','HanuMade ships within the United States. Roast, ship and delivery times.', shipping()],
+  'craft.html': ['Craft and Brewing','How HanuMade coffee and tea is made and brewed.', craft()],
+  'shipping.html': ['Shipping','HanuMade ships within the United States. Ship and delivery times.', shipping()],
   'cart.html': ['Your Bag','Review your HanuMade order.', cart()]
 };
-for (const id of DATA.order) pages[`product-${id}.html`] = [P[id].name, `${P[id].name}: ${P[id].kind}. ${P[id].notes.join(', ')}.`, product(id)];
+for (const p of LIST) pages[`product-${p.id}.html`] = [p.name, `${p.name}: ${p.kind}. ${p.notes.join(', ')}.`, product(p.id)];
 
 for (const d of [dist, pub]) { fs.mkdirSync(path.join(d,'css'),{recursive:true}); fs.mkdirSync(path.join(d,'js'),{recursive:true}); }
 for (const [file,[t,desc,body]] of Object.entries(pages)) {
@@ -372,5 +397,6 @@ for (const d of [dist, pub]) {
   fs.copyFileSync(path.join(here,'site.js'), path.join(d,'js/site.js'));
   fs.writeFileSync(path.join(d,'js/data.js'), 'window.HM_DATA=' + JSON.stringify(DATA) + ';');
 }
-if (!fs.existsSync(path.join(pub,'img'))) fs.cpSync(path.join(dist,'img'), path.join(pub,'img'), {recursive:true});
+fs.rmSync(path.join(pub,'img'),{recursive:true,force:true}); fs.cpSync(path.join(dist,'img'), path.join(pub,'img'), {recursive:true});
+for (const f of fs.readdirSync(dist)) if (f.startsWith('product-') && !pages[f]) { fs.rmSync(path.join(dist,f)); fs.rmSync(path.join(pub,f),{force:true}); }
 console.log('built', Object.keys(pages).length, 'pages');

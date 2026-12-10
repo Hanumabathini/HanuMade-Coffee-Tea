@@ -48,6 +48,7 @@ paintCount();
 $$('[data-add]').forEach(function(b){
   b.addEventListener('click', function(){
     var p = D.products[b.getAttribute('data-add')], s = p.sizes[0], f = p.formats[0];
+    if(p.soon) return;
     addLine({key:p.id+'|'+f+'|'+s.id, pid:p.id, name:p.name, fmt:f, size:s.label, price:s.price, qty:1, img:p.img});
     b.textContent = 'Added'; setTimeout(function(){ b.textContent = 'Add'; }, 1400);
   });
@@ -55,21 +56,22 @@ $$('[data-add]').forEach(function(b){
 
 /* the label: the product page, read as the thing you will hold */
 function labelHTML(p, f, s){
-  var w = shipWindow();
   return '<div class="brand">HANUMADE</div>'+
-    '<div><div class="nm">'+p.name+'</div></div>'+
-    '<div><div class="kind">'+p.kind+' · '+f+'</div><div class="nts">'+p.notes.join(' · ')+'</div></div>'+
-    '<div class="meta"><div><b>Net wt.</b>'+s.net+'</div><div><b>Roast day</b>'+(p.cat==='coffee'?fmt(w.roast):'Packed to order')+'</div></div>';
+    '<div><div class="nm">'+p.name+'</div><div class="kind">'+p.kind+'</div></div>'+
+    '<div class="ident">'+p.ident+'</div>'+
+    '<div class="meta">'+s.net+'</div>';
 }
 function builder(root, opts){
   var st = {pid: opts.pid, fi:0, si:0, q:1};
   var elLabel = $('[data-label]', root), elP = $('[data-products]', root), elF = $('[data-formats]', root), elS = $('[data-sizes]', root),
       elE = $('[data-est]', root), elPrice = $('[data-price]', root), elAdd = $('[data-addbtn]', root), elQ = $('[data-qty]', root);
   function cur(){ return D.products[st.pid]; }
-  function paintOpts(el, list, idx, label, onpick){
+  function paintOpts(el, list, idx, label, onpick, grouped){
     if(!el) return;
     el.innerHTML = '';
+    var last = '';
     list.forEach(function(item,i){
+      if(grouped){ var h = D.products[item].house; if(h!==last){ last=h; var hh=doc.createElement('span'); hh.className='hh'; hh.textContent=h; el.appendChild(hh); } }
       var b = doc.createElement('button'); b.type='button'; b.className='opt'; b.textContent = label(item); b.setAttribute('aria-pressed', i===idx);
       b.addEventListener('click', function(){ onpick(i); });
       el.appendChild(b);
@@ -78,7 +80,7 @@ function builder(root, opts){
   function paint(swap){
     var p = cur(), f = p.formats[st.fi] || p.formats[0], s = p.sizes[st.si] || p.sizes[0];
     if(elP && !elP.children.length || (elP && elP.dataset.pid!==st.pid)){
-      paintOpts(elP, D.order, D.order.indexOf(st.pid), function(id){return D.products[id].name}, function(i){ st.pid=D.order[i]; st.fi=0; st.si=0; paint(true); });
+      paintOpts(elP, D.order, D.order.indexOf(st.pid), function(id){return D.products[id].name}, function(i){ st.pid=D.order[i]; st.fi=0; st.si=0; paint(true); }, true);
       elP.dataset.pid = st.pid;
     } else if(elP){ $$('button',elP).forEach(function(b,i){ b.setAttribute('aria-pressed', D.order[i]===st.pid); }); }
     paintOpts(elF, p.formats, st.fi, function(x){return x}, function(i){ st.fi=i; paint(); });
@@ -90,7 +92,8 @@ function builder(root, opts){
     }
     if(swap && elLabel){ elLabel.classList.add('swap'); setTimeout(show, 260); } else show();
     var w = shipWindow();
-    if(elE) elE.innerHTML = '<strong>Ships '+fmt(w.shipA)+' to '+fmt(w.shipB)+'</strong><span class="sm">'+(p.cat==='coffee'?'Roasted to order, at least three business days. ':'Packed to order. ')+'Usually delivered one to five days after it ships. Estimates, not promises.</span>';
+    if(elE) elE.innerHTML = p.soon ? '<strong>Coming soon</strong><span class="sm">This one is not on sale yet.</span>' : '<strong>Ships '+fmt(w.shipA)+' to '+fmt(w.shipB)+'</strong><span class="sm">'+(p.cat==='coffee'?'Small batch roasted throughout the week for peak flavor and consistency. ':'')+'Usually delivered one to five days after it ships. Estimates, not promises.</span>';
+    if(elAdd){ elAdd.disabled = !!p.soon; elAdd.textContent = p.soon ? 'Coming soon' : 'Add to bag'; }
     if(elPrice) elPrice.textContent = usd(s.price * st.q);
     if(elQ){ $('output',elQ).textContent = st.q; }
     var ttl = $('[data-title]', root); if(ttl && opts.swapTitle) ttl.textContent = p.name;
@@ -111,7 +114,7 @@ $$('[data-builder]').forEach(function(r){ builder(r, {pid:r.getAttribute('data-b
 /* reserve club */
 (function(){
   var r = $('[data-club]'); if(!r) return;
-  var ids = D.order, st = {pid: ids[0], fi:0, si:0, cad:'Every 4 weeks'};
+  var ids = D.order.filter(function(i){return D.products[i].club!==false}), st = {pid: ids[0], fi:0, si:0, cad:'Every 4 weeks'};
   var elP = $('[data-cp]', r), elF = $('[data-cf]', r), elS = $('[data-cs]', r), elC = $('[data-cc]', r), out = $('[data-cout]', r), add = $('[data-cadd]', r);
   function mk(el, list, idx, label, pick){ el.innerHTML=''; list.forEach(function(it,i){ var b=doc.createElement('button'); b.type='button'; b.className='opt'; b.textContent=label(it); b.setAttribute('aria-pressed', i===idx); b.addEventListener('click',function(){pick(i)}); el.appendChild(b); }); }
   function paint(){
