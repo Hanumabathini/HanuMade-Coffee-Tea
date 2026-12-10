@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="HanuMade">
 <meta name="application-name" content="HanuMade Coffee &amp; Tea">
 <title>HanuMade Coffee &amp; Tea — US Specialty Coffee, Roasted in the USA · The 2027 Reserve Collection</title>
-<meta name="description" content="HanuMade Coffee &amp; Tea — US specialty coffee for American coffee lovers. Seven small-batch coffees and a small tea house, roasted and blended in the USA and shipped within the USA. Free US shipping on orders $45+.">
+<meta name="description" content="HanuMade Coffee &amp; Tea — US specialty coffee for American coffee lovers. Ten small-batch coffees and a small tea house, roasted and blended in the USA and shipped within the USA. Free US shipping on orders $45+.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +23,7 @@
 <meta property="og:image" content="og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="HanuMade matte black coffee pouch beside a stoneware cup of espresso">
+<meta property="og:image:alt" content="HanuMade royal-blue coffee bags and tins beside a navy gift box">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HanuMade Coffee &amp; Tea">
 <meta name="twitter:description" content="US specialty coffee and a small tea house. Free US shipping on orders $45+.">
@@ -611,6 +611,105 @@ textarea.rv-input{min-height:96px;resize:vertical}
   .story-stats div{flex:1 1 40%}
 }
 [hidden]{display:none!important}
+
+/* ===== Premium sections (service bar, brew tiles, label, process, FAQ) ===== */
+.svc-bar{background:var(--ink);color:var(--cream);border-bottom:1px solid var(--line-light)}
+.svc-bar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.svc-bar div{padding:20px 22px;border-left:1px solid var(--line-light)}
+.svc-bar div:first-child{border-left:0;padding-left:0}
+.svc-bar b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.svc-bar span{display:block;margin-top:5px;font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(234,228,215,.82);line-height:1.35}
+.brew-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.brew-tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--ink)}
+.brew-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.brew-tile:hover img{transform:scale(1.05)}
+.brew-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,25,0) 45%,rgba(15,18,25,.88) 100%)}
+.brew-tile .bt-body{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1;color:var(--cream)}
+.brew-tile h3{font-size:16px;letter-spacing:.12em;color:var(--cream)}
+.brew-tile p{font-family:var(--serif);font-style:italic;font-size:16px;margin-top:6px;color:rgba(234,228,215,.85);line-height:1.35}
+.brew-tile .bt-go{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-light)}
+.label-sec{background:var(--travertine)}
+.label-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.label-card{background:var(--paper);border:1px solid rgba(15,18,25,.28);padding:34px 34px 26px;max-width:440px;box-shadow:var(--shadow-lift);position:relative}
+.label-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(169,136,67,.55);pointer-events:none}
+.label-card .lc-top{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);font-weight:600;text-align:center}
+.label-card h3{font-size:24px;letter-spacing:.07em;text-align:center;margin:14px 0 4px;line-height:1.25}
+.label-card .lc-id{text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;margin-top:8px}
+.label-card .lc-roast{text-align:center;font-family:var(--serif);font-style:italic;font-size:18px;color:#4c463a;margin-top:6px}
+.lc-meter{display:flex;justify-content:center;gap:5px;margin:12px 0}
+.lc-meter i{width:28px;height:3px;background:var(--line)}
+.lc-meter i.on{background:var(--gold-dim)}
+.label-card .lc-notes{text-align:center;font-family:var(--serif);font-size:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:6px 0 14px}
+.label-card .lc-foot{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.label-card .lc-fine{margin-top:12px;text-align:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#6d6657}
+.label-copy h2{font-size:clamp(25px,3vw,37px);letter-spacing:.08em;margin:14px 0 14px}
+.label-copy .lede{font-family:var(--serif);font-style:italic;font-size:20px;color:#4c463a;line-height:1.5;max-width:520px}
+.label-rows{margin-top:26px;border-top:1px solid var(--line)}
+.label-rows div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.label-rows b{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-dim);padding-top:3px}
+.label-rows span{font-family:var(--serif);font-size:18px;line-height:1.45;color:#2b2a26}
+.proc-sec{background:var(--ink);color:var(--cream)}
+.proc-sec .sec-head .serif-i{color:rgba(234,228,215,.75)}
+.proc-sec h2{color:var(--cream)}
+.proc-wrap{display:grid;grid-template-columns:1fr;gap:44px;margin-top:38px}
+.proc-wrap.has{grid-template-columns:1.1fr .9fr;align-items:center}
+.proc-img{display:none}
+.proc-wrap.has .proc-img{display:block;order:-1}
+.proc-img img{width:100%;height:auto;border:1px solid var(--line-light)}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-light)}
+.proc-wrap.has .proc-steps{grid-template-columns:1fr 1fr}
+.proc-steps div{padding:24px 22px 8px 0}
+.proc-steps .n{font-family:var(--display);font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.proc-steps h3{font-size:15px;letter-spacing:.1em;margin:12px 0 8px;color:var(--cream)}
+.proc-steps p{font-family:var(--serif);font-size:17px;line-height:1.5;color:rgba(234,228,215,.82)}
+.faq-sec{padding-top:84px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.faq-grid h2{font-size:clamp(25px,3vw,37px);letter-spacing:.08em;margin:14px 0 14px}
+.faq-grid .lede{font-family:var(--serif);font-style:italic;font-size:19px;color:#4c463a;line-height:1.5}
+.faq-list details{border-top:1px solid var(--line)}
+.faq-list details:last-child{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-family:var(--display);font-size:13.5px;letter-spacing:.1em;position:relative;min-height:48px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:22px;color:var(--gold-dim);transition:transform .25s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{font-family:var(--serif);font-size:18px;line-height:1.55;color:#2b2a26;padding:0 40px 22px 0}
+.card-roast{display:flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#6d6657;font-weight:600;margin:-6px 0 14px}
+.card-roast .rm i{display:inline-block;width:20px;height:3px;background:var(--line);margin-right:3px;vertical-align:middle}
+.card-roast .rm i.on{background:var(--gold-dim)}
+.card-feature{background:var(--ink);color:var(--cream);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;grid-column:span 2}
+.card-feature.s1{grid-column:span 1}
+.card-feature h3{font-size:24px;letter-spacing:.08em;color:var(--cream);min-height:0}
+.card-feature p{font-family:var(--serif);font-style:italic;font-size:19px;color:rgba(234,228,215,.82);line-height:1.5;max-width:420px}
+.card-feature .btn{align-self:flex-start;margin-top:8px}
+@media(max-width:1180px){
+  .card-feature{display:none}
+  .brew-tiles{grid-template-columns:repeat(2,1fr)}
+  .label-grid,.faq-grid{grid-template-columns:1fr;gap:44px}
+  .proc-wrap.has{grid-template-columns:1fr}
+  .proc-steps{grid-template-columns:1fr 1fr}
+  .svc-bar .wrap{grid-template-columns:1fr 1fr}
+  .svc-bar div:nth-child(3){border-left:0;padding-left:0}
+}
+@media(max-width:760px){
+  .svc-bar div{padding:16px 14px}
+  .brew-tiles{gap:10px}
+  .brew-tile .bt-body{padding:14px}
+  .brew-tile h3{font-size:13px}
+  .brew-tile p{font-size:14px;line-height:1.25}
+  .brew-tile .bt-go{display:none}
+  .label-rows div{grid-template-columns:1fr;gap:4px}
+  .proc-steps{grid-template-columns:1fr}
+  .label-card{padding:26px 22px 20px}
+  .label-card h3{font-size:20px}
+}
+
+/* show reference photos uncropped (4:3) */
+.card-photo{height:auto!important;aspect-ratio:4/3}
+.best-card .bc-img{height:auto;aspect-ratio:4/3}
+.brew-tile{aspect-ratio:4/3}
+.brew-img{height:auto!important;aspect-ratio:4/3;object-position:50% 50%}
+.story-grid img{height:auto!important;aspect-ratio:4/3}
+.quiz-img img{height:auto;aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -665,22 +764,31 @@ textarea.rv-input{min-height:96px;resize:vertical}
         <div class="hero-copy">
           <p class="eyebrow">HanuMade · The 2027 Reserve Collection</p>
           <h1>Roasted in the USA.<br><em>For American Coffee Lovers.</em></h1>
-          <p class="hero-sub">Walk in, and the room is already warm — dark chocolate and toasted hazelnut on the air, jasmine somewhere beneath. Seven US specialty coffees, roasted in small batches in the USA, with a small tea house kept alongside.</p>
+          <p class="hero-sub">Walk in, and the room is already warm — dark chocolate and toasted hazelnut on the air, jasmine somewhere beneath. Ten US specialty coffees, roasted in small batches in the USA, with a small tea house kept alongside.</p>
           <div class="hero-ctas">
             <a class="btn btn-gold" href="#/coffee">Shop the Coffees</a>
             <a class="btn btn-ghost" href="#/home" id="heroQuiz">Take the Taste Quiz</a>
           </div>
           <div class="hero-meta">
             <div><span>Small-Batch</span><p>Roasted all week</p></div>
-            <div><span>7 + 5</span><p>Coffees · Teas &amp; flight</p></div>
+            <div><span>10 + 5</span><p>Coffees · Teas &amp; flight</p></div>
             <div><span>USA</span><p>Roasted &amp; blended</p></div>
           </div>
         </div>
         <div class="hero-img">
-          <img fetchpriority="high" decoding="async" src="img/01-gift-box.webp" alt="Open HanuMade gift box with Velvet Reserve and Sovereign Lot coffee bags, a Velvet Masala Chai pouch and tin, a wax-sealed envelope and a brass scoop on dark slate">
+          <img fetchpriority="high" decoding="async" src="img/h08-royal.webp" alt="Royal-blue HanuMade coffee bags and tins beside a navy gift box with a gold ornamental lid">
           <span class="hero-caption">The Reserve Collection — Coffee, Tea &amp; Gift Box</span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="svc-bar">
+    <div class="wrap">
+      <div><b>Free US Shipping</b><span>On every order of $45 or more</span></div>
+      <div><b>Small Batch</b><span>Roasted throughout the week for peak flavor and consistency</span></div>
+      <div><b>Your Grind</b><span>Whole bean or ground, at checkout</span></div>
+      <div><b>Shipped in the USA</b><span>United States addresses only</span></div>
     </div>
   </div>
 
@@ -696,24 +804,71 @@ textarea.rv-input{min-height:96px;resize:vertical}
         <p class="serif-i">Four signatures, poured daily — begin here, then wander the full coffee room.</p>
       </div>
       <div class="best-grid" id="bestGrid"></div>
-      <div style="margin-top:30px;text-align:center"><a class="btn btn-line" href="#/coffee">View All Seven Coffees</a></div>
+      <div style="margin-top:30px;text-align:center"><a class="btn btn-line" href="#/coffee">View All Ten Coffees</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Shop by Brew</p>
+          <h2>Start with How You Drink It</h2>
+        </div>
+        <p class="serif-i">Four ways to the cup, each with the coffees we would reach for — and the numbers to brew them well.</p>
+      </div>
+      <div class="brew-tiles">
+        <a class="brew-tile" href="#/brewing" data-brewgo="espresso"><img loading="lazy" decoding="async" src="img/x-espresso-cup.webp" alt="A glass cup of espresso with golden crema beside a brass scoop"><span class="bt-body"><h3>Espresso</h3><p>Noir Espresso, Velvet Reserve</p><span class="bt-go">See the method →</span></span></a>
+        <a class="brew-tile" href="#/brewing" data-brewgo="pourover"><img loading="lazy" decoding="async" src="img/h05-rose.webp" alt="Dusty-rose HanuMade coffee bags and a tea tin beside a rose gift box"><span class="bt-body"><h3>Pour-Over</h3><p>Sovereign Lot, Andean Lot, Huila</p><span class="bt-go">See the method →</span></span></a>
+        <a class="brew-tile" href="#/brewing" data-brewgo="instant"><img loading="lazy" decoding="async" src="img/x-iced-coffee.webp" alt="Iced coffee in a glass beside cinnamon sticks and star anise"><span class="bt-body"><h3>Cold &amp; Iced</h3><p>Cold Brew Reserve, Obsidian Instant</p><span class="bt-go">See the method →</span></span></a>
+        <a class="brew-tile" href="#/brewing" data-brewgo="tea"><img loading="lazy" decoding="async" src="img/x-matcha-bowl.webp" alt="A bowl of ceremonial matcha beside a brass scoop"><span class="bt-body"><h3>Tea &amp; Matcha</h3><p>Masala Chai, Earl Grey, Uji Matcha</p><span class="bt-go">See the method →</span></span></a>
+      </div>
     </div>
   </section>
 
   <section class="story-band">
     <div class="wrap">
       <div class="story-grid">
-        <img loading="lazy" decoding="async" src="img/05-black-burgundy.webp" alt="HanuMade coffee and tea bags in black and burgundy before a gold-foil gift box">
+        <img loading="lazy" decoding="async" src="img/h10-olive.webp" alt="Olive-green HanuMade coffee bags in window light with coffee beans and a brass scoop">
         <div>
           <p class="eyebrow">The House</p>
           <h2>Coffee at the Centre, Tea at Its Side</h2>
-          <p>HanuMade began as a coffee house. We buy heirloom and high-altitude lots from Ethiopia, Colombia and India, blend them with restraint, and roast every bag in small batches in the USA, for peak flavor and consistency. Open a bag and the room fills with it — that aroma is the house standard, and it is checked before anything else.</p>
+          <p>HanuMade began as a coffee house. We buy heirloom and high-altitude lots from Ethiopia, Colombia, Peru and India, blend them with restraint, and roast every bag in small batches in the USA, for peak flavor and consistency. Open a bag and the room fills with it — that aroma is the house standard, and it is checked before anything else.</p>
           <p>The tea house is the second room of the same house: whole-leaf Assam chai, bergamot-bright Earl Grey, ceremonial Uji matcha and a quiet chamomile-ginger for the evening. Nothing else is sold here — no merchandise, no hardware. Only the bean and the leaf.</p>
           <div class="story-stats">
-            <div><b>4</b><span>Sourcing regions</span></div>
-            <div><b>12</b><span>Coffees &amp; teas</span></div>
+            <div><b>5</b><span>Sourcing regions</span></div>
+            <div><b>15</b><span>Coffees, teas &amp; flight</span></div>
             <div><b>0</b><span>Merchandise</span></div>
             <div><b>$45</b><span>Free US shipping</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="label-sec">
+    <div class="wrap">
+      <div class="label-grid">
+        <div class="label-card" role="img" aria-label="Sample HanuMade bag label for No. 01 Velvet Reserve: whole bean coffee, medium roast blend, net weight 12 ounces, ingredients coffee">
+          <p class="lc-top">Reserve Collection</p>
+          <h3>No. 01 · Velvet Reserve</h3>
+          <p class="lc-id">Whole Bean Coffee</p>
+          <p class="lc-roast">Medium Roast Blend</p>
+          <div class="lc-meter"><i class="on"></i><i class="on"></i><i></i></div>
+          <p class="lc-notes">Dark chocolate · toasted hazelnut · velvety crema</p>
+          <div class="lc-foot"><span>Net Wt. 12 oz (340 g)</span><span>Ingredients: Coffee</span></div>
+          <p class="lc-fine">Roasted in the USA</p>
+        </div>
+        <div class="label-copy">
+          <p class="eyebrow">Read the Label</p>
+          <h2>Everything on the Bag Is on the Page</h2>
+          <p class="lede">A bag should say plainly what is inside it. This is how to read ours — and where to find the same facts on every product page.</p>
+          <div class="label-rows">
+            <div><b>Name</b><span>Blends are numbered; single origins carry their lot and region.</span></div>
+            <div><b>Roast</b><span>A three-step scale from light-medium to dark. Decaf is marked as decaf.</span></div>
+            <div><b>Notes</b><span>The flavors we taste in the cup, in the order they arrive.</span></div>
+            <div><b>Net weight</b><span>12 oz (340 g) for coffee, 3 oz for loose-leaf tea, 1 oz for matcha.</span></div>
+            <div><b>Ingredients</b><span>Unflavored coffee lists one ingredient: Coffee. Flavored coffee lists its flavoring too.</span></div>
           </div>
         </div>
       </div>
@@ -723,7 +878,7 @@ textarea.rv-input{min-height:96px;resize:vertical}
   <section>
     <div class="wrap">
       <div class="teaser-grid">
-        <div class="teaser-img"><img loading="lazy" decoding="async" src="img/08-forest-green.webp" alt="Forest-green HanuMade coffee and tea bags beside a glass of espresso and a wax-sealed envelope"></div>
+        <div class="teaser-img"><img loading="lazy" decoding="async" src="img/h11-cream-aqua.webp" alt="Aqua and terracotta HanuMade pouches in a cream gift box beside an iced coffee"></div>
         <div class="teaser-copy">
           <p class="eyebrow" style="color:var(--gold)">Private Reserve Club</p>
           <h2>Your Coffee, Roasted on Schedule</h2>
@@ -740,6 +895,27 @@ textarea.rv-input{min-height:96px;resize:vertical}
   </section>
 
 
+  <section class="proc-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">From Roaster to Door</p>
+          <h2>How a HanuMade Bag Is Made</h2>
+        </div>
+        <p class="serif-i">Four steps, all inside the USA.</p>
+      </div>
+      <div class="proc-wrap" id="procWrap">
+        <div class="proc-img"><img src="img/roast-and-pack.webp" alt="Coffee roasting and hand-packing at the roastery" loading="lazy" onload="document.getElementById('procWrap').classList.add('has')" onerror="this.remove()"></div>
+        <div class="proc-steps">
+          <div><span class="n">I.</span><h3>Chosen</h3><p>We choose the lots, blends and leaf that make up the range — ten coffees, four teas and a tasting flight.</p></div>
+          <div><span class="n">II.</span><h3>Roasted</h3><p>Small batch roasted throughout the week for peak flavor and consistency.</p></div>
+          <div><span class="n">III.</span><h3>Sealed</h3><p>Packed into a HanuMade bag and sealed — whole bean, or ground to the grind you choose.</p></div>
+          <div><span class="n">IV.</span><h3>Shipped</h3><p>Shipped within the USA, free on every order of $45 or more.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="quiz-sec" id="quiz-anchor">
     <div class="wrap">
       <div class="quiz-grid">
@@ -747,11 +923,32 @@ textarea.rv-input{min-height:96px;resize:vertical}
           <p class="eyebrow" style="color:var(--gold)">The Taste Quiz</p>
           <h2>Thirty Seconds to Your Ritual</h2>
           <p class="lede">Three questions, answered honestly, and the house will pour its recommendation — chosen the way our blenders choose lots: by palate, not by trend.</p>
-          <div class="quiz-img"><img loading="lazy" decoding="async" src="img/03-slate-earl-grey.webp" alt="Slate-blue HanuMade bags and an Imperial Earl Grey tin before a slate gift box with a brass scoop"></div>
+          <div class="quiz-img"><img loading="lazy" decoding="async" src="img/h04-slate.webp" alt="Slate-blue HanuMade coffee bags and an Imperial Earl Grey tin beside an open gift box"></div>
         </div>
         <div class="quiz-panel">
           <div class="quiz-progress"><i id="qp1" class="done"></i><i id="qp2"></i><i id="qp3"></i></div>
           <div id="quizBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div>
+          <p class="eyebrow">Good to Know</p>
+          <h2>Questions, Answered Plainly</h2>
+          <p class="lede">Shipping, savings, freshness and the club — the things people ask before their first bag.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Where do you ship?</summary><p>HanuMade ships to United States addresses only. Non-US addresses cannot be accepted.</p></details>
+          <details><summary>When is shipping free?</summary><p>Shipping is free on every order of $45 or more. Orders below that ship at the rate shown at checkout.</p></details>
+          <details><summary>What savings are there on larger orders?</summary><p>Free US shipping at $45 or more, 15% off at $65 or more, and 20% off at $95 or more. The savings are applied automatically at checkout.</p></details>
+          <details><summary>How fresh is the coffee?</summary><p>Small batch roasted throughout the week for peak flavor and consistency, then shipped within the USA.</p></details>
+          <details><summary>Whole bean or ground?</summary><p>Most coffees come whole bean or ground; choose on the product card. Cold Brew Reserve is ground coarse for steeping, and the Obsidian Instant Reserve comes as single-serve tubes.</p></details>
+          <details><summary>What is in the bag?</summary><p>Unflavored coffees list one ingredient: Coffee. Caramel Vanilla is flavored, and its bag lists the flavoring as well.</p></details>
+          <details><summary>How does the Ritual Club work?</summary><p>Choose your coffee or tea and a delivery every two, three or four weeks. Members save 15% on every delivery and can skip or pause at any time.</p></details>
         </div>
       </div>
     </div>
@@ -764,14 +961,15 @@ textarea.rv-input{min-height:96px;resize:vertical}
     <div class="page-head">
       <p class="crumb"><a href="#/home">Home</a> &nbsp;/&nbsp; Coffee</p>
       <p class="eyebrow" style="margin-top:22px">The Coffee Room</p>
-      <h1>Seven Coffees. Nothing Else to Prove.</h1>
-      <p class="lede">Two signature blends, one Swiss Water decaf, three single origins and an instant reserve — each small batch roasted throughout the week for peak flavor and consistency.</p>
+      <h1>Ten Coffees. Nothing Else to Prove.</h1>
+      <p class="lede">Four house blends, one Swiss Water decaf, four single origins and an instant reserve — each small batch roasted throughout the week for peak flavor and consistency.</p>
     </div>
     <div class="filter-block">
       <div class="filter-row"><span class="filter-label">Origin</span>
         <button class="pill active" data-coffee-origin="all">All Origins</button>
         <button class="pill" data-coffee-origin="ethiopia">Ethiopia</button>
         <button class="pill" data-coffee-origin="colombia">Colombia</button>
+        <button class="pill" data-coffee-origin="peru">Peru</button>
         <button class="pill" data-coffee-origin="india">India</button>
         <button class="pill" data-coffee-origin="blends">Global Blends</button>
       </div>
@@ -786,6 +984,7 @@ textarea.rv-input{min-height:96px;resize:vertical}
         <button class="pill" data-coffee-format="Whole Bean">Whole Bean</button>
         <button class="pill" data-coffee-format="Ground">Ground</button>
         <button class="pill" data-coffee-format="Instant">Instant</button>
+        <button class="pill" data-coffee-format="Coarse Grind">Cold Brew Grind</button>
       </div>
     </div>
     <p class="result-count" id="coffeeCount"></p>
@@ -846,7 +1045,7 @@ textarea.rv-input{min-height:96px;resize:vertical}
       <p class="lede">Your coffee or tea, roasted and blended in the USA, on a rhythm you set.</p>
     </div>
     <div class="club-hero">
-      <div class="ch-img"><img loading="lazy" decoding="async" src="img/09-plum-espresso.webp" alt="Plum HanuMade bags and a gold-lidded tea tin beside a glass of espresso and a plum gift box on walnut"></div>
+      <div class="ch-img"><img loading="lazy" decoding="async" src="img/h01-aubergine.webp" alt="Aubergine HanuMade coffee bags and a Velvet Masala Chai tin beside a gift box and a glass of espresso"></div>
       <div class="ch-copy">
         <p class="eyebrow">Membership</p>
         <h2>Your Coffee, On Your Calendar</h2>
@@ -1076,61 +1275,98 @@ textarea.rv-input{min-height:96px;resize:vertical}
 <script>
 /* ================= DATA ================= */
 var PRODUCTS = [
- {id:'velvet', name:'No. 01 · Velvet Reserve', short:'No. 01 · Velvet Reserve', tag:'Medium Roast Blend · Global Blends', note:'Dark chocolate, toasted hazelnut, velvety crema', price:22, origin:'blends', roast:'medium', house:'coffee', img:'img/08-forest-green.webp', imgAlt:'HanuMade Velvet Reserve hero — matte BLACK pouch with gold crest and cream label panel reading Reserve Collection, No. 01 Velvet Reserve, Whole Bean Coffee, Medium Roast Blend, Net Wt 12 oz (340g), warm golden light on charcoal slate with beans, hazelnut chocolate, brass spoon and steam', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
+ {id:'velvet', name:'No. 01 · Velvet Reserve', short:'No. 01 · Velvet Reserve', tag:'Medium Roast Blend · Global Blends', note:'Dark chocolate, toasted hazelnut, velvety crema', price:22, origin:'blends', roast:'medium', house:'coffee', img:'img/h03-forest.webp', imgAlt:'HanuMade Velvet Reserve hero — matte BLACK pouch with gold crest and cream label panel reading Reserve Collection, No. 01 Velvet Reserve, Whole Bean Coffee, Medium Roast Blend, Net Wt 12 oz (340g), warm golden light on charcoal slate with beans, hazelnut chocolate, brass spoon and steam', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
   story:['The house blend, and the coffee we are judged by. Heirloom Ethiopian lots bring the chocolate depth; Colombian micro-lots bring the toasted hazelnut roundness. They are rested together before roasting so the cup lands as one voice, not two.','Roasted to a true medium — far enough for a velvety crema under pressure, restrained enough that the sweetness survives a pour-over.'],
   brew:[['Best Method','Espresso · Pour-Over'],['Water','200°F / 93°C'],['Ratio','1:2 espresso · 1:15 filter'],['Time','25–30 sec · 3:00–3:30']]},
- {id:'noir', name:'No. 02 · Noir Espresso', short:'No. 02 · Noir Espresso', tag:'Dark Roast Blend · Global Blends', note:'Bittersweet cocoa, caramelized sugar, dense crema', price:22, origin:'blends', roast:'dark', house:'coffee', img:'img/05-black-burgundy.webp', imgAlt:'HanuMade Noir Espresso hero — DEEP ESPRESSO BROWN pouch with gold crest and cream label panel reading Reserve Collection, Noir Espresso, Whole Bean Coffee, Dark Roast Blend, Net Wt 12 oz (340g), dark moody charcoal concrete with espresso beans and steam', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:3, roastWord:'Dark',
+ {id:'noir', name:'No. 02 · Noir Espresso', short:'No. 02 · Noir Espresso', tag:'Dark Roast Blend · Global Blends', note:'Bittersweet cocoa, caramelized sugar, dense crema', price:22, origin:'blends', roast:'dark', house:'coffee', img:'img/c-noir.webp', imgAlt:'HanuMade Noir Espresso hero — DEEP ESPRESSO BROWN pouch with gold crest and cream label panel reading Reserve Collection, Noir Espresso, Whole Bean Coffee, Dark Roast Blend, Net Wt 12 oz (340g), dark moody charcoal concrete with espresso beans and steam', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:3, roastWord:'Dark',
   story:['Built for the espresso cup and unapologetic about it. Noir is taken dark enough for the sugars to caramelize in the bean itself, giving a dense, persistent crema and a bittersweet cocoa finish that holds through milk.','It is the blend our bar reaches for when the brief is simply: make it taste like espresso should.'],
   brew:[['Best Method','Espresso · Moka'],['Water','200°F / 93°C'],['Ratio','1:2 · 18 g in, 36 g out'],['Time','25–30 sec']]},
- {id:'decaf', name:'No. 04 · Midnight Decaf', short:'No. 04 · Midnight Decaf', tag:'Swiss Water Process Decaf · Colombia', note:'Milk chocolate, warm spice, clean finish', price:23, origin:'colombia', roast:'decaf', house:'coffee', img:'img/07-royal-blue.webp', imgAlt:'HanuMade Midnight Decaf hero — ROSE-CLAY pouch with gold crest and cream label panel reading Reserve Collection, No. 04 Midnight Decaf, Decaffeinated Ground Coffee, Swiss Water Process, Colombia, Net Wt 12 oz (340g), calm dusk light on travertine with beans and milk chocolate', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium · Decaf',
+  {id:'caramel', name:'No. 03 · Caramel Vanilla', short:'No. 03 · Caramel Vanilla', tag:'Flavored Medium Roast Blend · Global Blends', note:'Warm caramel, vanilla bean, toasted sugar', price:22, origin:'blends', roast:'medium', house:'coffee', img:'img/c-caramel.webp', imgAlt:'No. 03 · Caramel Vanilla', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
+  story:['The house\u2019s answer to the dessert cup. A medium-roast blend roasted in small batches, then finished with caramel and vanilla flavoring so the sweetness arrives in the aroma first and stays soft on the finish.','It is flavored coffee made with the same care as the rest of the room: nothing syrupy, nothing perfumed. Brew it as a drip, a French press or over ice with a splash of milk.'],
+  brew:[['Best Method','Drip \u00b7 French Press'],['Water','200\u00b0F / 93\u00b0C'],['Ratio','1:16 \u00b7 20 g to 320 g'],['Time','4:00 \u00b7 drip or press']]},
+ {id:'decaf', name:'No. 04 · Midnight Decaf', short:'No. 04 · Midnight Decaf', tag:'Swiss Water Process Decaf · Colombia', note:'Milk chocolate, warm spice, clean finish', price:23, origin:'colombia', roast:'decaf', house:'coffee', img:'img/c-decaf.webp', imgAlt:'HanuMade Midnight Decaf hero — ROSE-CLAY pouch with gold crest and cream label panel reading Reserve Collection, No. 04 Midnight Decaf, Decaffeinated Ground Coffee, Swiss Water Process, Colombia, Net Wt 12 oz (340g), calm dusk light on travertine with beans and milk chocolate', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium · Decaf',
   story:['A Colombian lot decaffeinated by the Swiss Water Process — the only decaffeination this house will serve, because it removes caffeine with water and patience rather than solvents, and leaves the coffee tasting like coffee.','Milk chocolate and warm spice over a clean finish. Midnight Decaf is roasted to the same standard as every caffeinated lot here; the evening cup is not a lesser cup.'],
   brew:[['Best Method','Espresso · Pour-Over'],['Water','200°F / 93°C'],['Process','Swiss Water Process'],['Time','25–30 sec · 3:00–3:30']]},
- {id:'yirgacheffe', name:'Sovereign Lot · Yirgacheffe', short:'Sovereign Lot · Yirgacheffe', tag:'Single Origin · Ethiopia', note:'Jasmine blossom, bergamot, dark berry', price:25, origin:'ethiopia', roast:'medium', house:'coffee', img:'img/04-rose-decaf.webp', imgAlt:'HanuMade Sovereign Lot Yirgacheffe hero — vivid ROYAL BLUE pouch with gold crest and cream label panel reading Reserve Collection, Sovereign Lot Yirgacheffe, Whole Bean Coffee, Single Origin Ethiopia, Light-Medium Roast, Net Wt 12 oz (340g), on dark slate with jasmine blossom and beans', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:1, roastWord:'Light–Medium',
+  {id:'coldbrew', name:'No. 05 · Cold Brew Reserve', short:'No. 05 · Cold Brew Reserve', tag:'Coarse-Ground Dark Roast Blend · Global Blends', note:'Dark chocolate, brown sugar, smooth finish', price:22, origin:'blends', roast:'dark', house:'coffee', img:'img/c-coldbrew.webp', imgAlt:'No. 05 · Cold Brew Reserve', size:'Coarse Grind · Net Wt. 12 oz (340 g)', formats:['Coarse Grind'], roastLevel:3, roastWord:'Dark',
+  story:['Cold brew is the fastest-growing way America drinks specialty coffee, so we blended one for it. A dark roast ground coarse enough to steep cleanly for hours without turning muddy, with dark chocolate and brown sugar that survive the cold.','Steep it overnight in the fridge, strain, and keep the concentrate for the week. Pour it over ice, cut it with water or milk, or top it with a splash of cream.'],
+  brew:[['Best Method','Cold Brew \u00b7 Steep'],['Water','Cold, filtered'],['Ratio','1:8 concentrate \u00b7 100 g to 800 g'],['Time','12\u201316 hours, refrigerated']]},
+ {id:'yirgacheffe', name:'Sovereign Lot · Yirgacheffe', short:'Sovereign Lot · Yirgacheffe', tag:'Single Origin · Ethiopia', note:'Jasmine blossom, bergamot, dark berry', price:25, origin:'ethiopia', roast:'medium', house:'coffee', img:'img/h05-rose.webp', imgAlt:'HanuMade Sovereign Lot Yirgacheffe hero — vivid ROYAL BLUE pouch with gold crest and cream label panel reading Reserve Collection, Sovereign Lot Yirgacheffe, Whole Bean Coffee, Single Origin Ethiopia, Light-Medium Roast, Net Wt 12 oz (340g), on dark slate with jasmine blossom and beans', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:1, roastWord:'Light–Medium',
   story:['From heirloom varieties grown at 1,900–2,200 metres in Yirgacheffe and washed at small stations, this is the lot that teaches people what coffee can be. Jasmine blossom lifts first, then bergamot, then a dark berry depth over a tea-like body.','We roast it light enough to keep the florals intact. Brew it slowly, let it cool a breath, and it will keep changing in the cup.'],
   brew:[['Best Method','Pour-Over'],['Water','205°F / 96°C'],['Ratio','1:15 · 20 g to 300 g'],['Time','3:00–3:30 · bloom 45 sec']]},
- {id:'huila', name:'High-Altitude Reserve · Huila', short:'High-Altitude Reserve · Huila', tag:'Single Origin · Colombia', note:'Roasted walnut, panela caramel, red plum', price:24, origin:'colombia', roast:'medium', house:'coffee', img:'img/10-olive-chai.webp', imgAlt:'HanuMade Huila High-Altitude Reserve hero — deep FOREST GREEN pouch with gold crest and cream label panel reading Reserve Collection, Huila High-Altitude Reserve, Whole Bean Coffee, Single Origin Colombia, Medium Roast, Net Wt 12 oz (340g), warm mountain light on travertine with red coffee cherries and panela', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
+ {id:'huila', name:'High-Altitude Reserve · Huila', short:'High-Altitude Reserve · Huila', tag:'Single Origin · Colombia', note:'Roasted walnut, panela caramel, red plum', price:24, origin:'colombia', roast:'medium', house:'coffee', img:'img/h10-olive.webp', imgAlt:'HanuMade Huila High-Altitude Reserve hero — deep FOREST GREEN pouch with gold crest and cream label panel reading Reserve Collection, Huila High-Altitude Reserve, Whole Bean Coffee, Single Origin Colombia, Medium Roast, Net Wt 12 oz (340g), warm mountain light on travertine with red coffee cherries and panela', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
   story:['Huila, in Colombia\u2019s southwest, grows coffee on volcanic soil between 1,500 and 1,800 metres. The region\u2019s panela sweetness is in the bean before we ever roast it — our work is simply not to lose it.','Roasted walnut and red plum around a caramel core. The most forgiving single origin in the house: generous in a moka pot, precise in a pour-over.'],
   brew:[['Best Method','Pour-Over · Moka'],['Water','205°F / 96°C'],['Ratio','1:15 filter · full moka basket'],['Time','3:00–3:30']]},
- {id:'malabar', name:'Monsooned Malabar · Heritage Lot', short:'Monsooned Malabar · Heritage Lot', tag:'Single Origin · India', note:'Smooth and mellow — spiced cacao, cedarwood richness', price:25, origin:'india', roast:'medium', house:'coffee', img:'img/09-plum-espresso.webp', imgAlt:'HanuMade Monsooned Malabar Heritage Lot hero — WARM COPPER pouch with gold crest and cream label panel reading Reserve Collection, Monsooned Malabar, Heritage Lot, Whole Bean Coffee, Single Origin India, Medium Roast, Net Wt 12 oz (340g), in a warm coastal warehouse on woven matting with cacao pod and cinnamon', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
+  {id:'peru', name:'Andean Lot · Peru', short:'Andean Lot · Peru', tag:'Single Origin · Peru', note:'Milk chocolate, toasted almond, orange zest', price:24, origin:'peru', roast:'medium', house:'coffee', img:'img/c-peru.webp', imgAlt:'Andean Lot · Peru', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
+  story:['Grown by smallholders high in the Peruvian Andes, this is the sweetest, quietest single origin in the house: milk chocolate first, then toasted almond, then a thread of orange zest on the finish.','Medium roast keeps the sweetness round and the citrus gentle. It is the easiest single origin to love \u2014 forgiving in a pour-over, generous in a French press.'],
+  brew:[['Best Method','Pour-Over \u00b7 French Press'],['Water','205\u00b0F / 96\u00b0C'],['Ratio','1:15 \u00b7 20 g to 300 g'],['Time','3:00\u20133:30']]},
+ {id:'malabar', name:'Monsooned Malabar · Heritage Lot', short:'Monsooned Malabar · Heritage Lot', tag:'Single Origin · India', note:'Smooth and mellow — spiced cacao, cedarwood richness', price:25, origin:'india', roast:'medium', house:'coffee', img:'img/c-malabar.webp', imgAlt:'HanuMade Monsooned Malabar Heritage Lot hero — WARM COPPER pouch with gold crest and cream label panel reading Reserve Collection, Monsooned Malabar, Heritage Lot, Whole Bean Coffee, Single Origin India, Medium Roast, Net Wt 12 oz (340g), in a warm coastal warehouse on woven matting with cacao pod and cinnamon', size:'Whole Bean · Net Wt. 12 oz (340 g)', formats:['Whole Bean','Ground'], roastLevel:2, roastWord:'Medium',
   story:['On India\u2019s Malabar Coast, harvested beans are rested in open warehouses through the monsoon season, swelling in the salt wind until they turn smooth and mellow. What remains is body — spiced cacao and cedarwood, heavy and calm.','The heritage lot is the gentlest coffee we sell and, under espresso pressure, one of the thickest. For drinkers who find bright coffees sharp, this is the door in.'],
   brew:[['Best Method','Espresso · Moka'],['Water','200°F / 93°C'],['Ratio','1:2 espresso'],['Time','25–30 sec']]},
- {id:'instant', name:'Obsidian Instant Reserve', short:'Obsidian Instant Reserve', tag:'Micro-Ground Instant Coffee Tubes · Global Blends', note:'Rich espresso depth — dissolves hot or cold', price:21, origin:'blends', roast:'dark', house:'coffee', img:'img/06-cream-flight.webp', imgAlt:'HanuMade Obsidian Instant Reserve hero — sleek GRAPHITE GREY tubes before their graphite box reading HanuMade Coffee & Tea, Obsidian Instant Reserve, Instant Coffee, Dark Roast, 12 Tubes, clean modern light on dark slate with a tall glass of iced coffee', size:'Instant Tubes · 12 × 3 g Servings', formats:['Instant'], roastLevel:3, roastWord:'Dark',
+ {id:'instant', name:'Obsidian Instant Reserve', short:'Obsidian Instant Reserve', tag:'Micro-Ground Instant Coffee Tubes · Global Blends', note:'Rich espresso depth — dissolves hot or cold', price:21, origin:'blends', roast:'dark', house:'coffee', img:'img/c-instant.webp', imgAlt:'HanuMade Obsidian Instant Reserve hero — sleek GRAPHITE GREY tubes before their graphite box reading HanuMade Coffee & Tea, Obsidian Instant Reserve, Instant Coffee, Dark Roast, 12 Tubes, clean modern light on dark slate with a tall glass of iced coffee', size:'Instant Tubes · 12 × 3 g Servings', formats:['Instant'], roastLevel:3, roastWord:'Dark',
   story:['Micro-ground, not spray-dried: a measure of true roasted coffee is milled into every tube, so the cup has body instead of the thin sweetness instant coffee is known for. It dissolves in hot water, cold water or milk without turning.','Twelve tubes, each a single measured ritual — for travel, for the desk, for the mornings that allow exactly one minute of ceremony.'],
   brew:[['Best Method','Hot · Iced · Milk'],['Water','175°F — or cold'],['Ratio','1 tube per 8 oz'],['Time','Stir 10 sec']]},
- {id:'chai', name:'Velvet Masala Chai', short:'Velvet Masala Chai', tag:'Loose-Leaf Black Tea & Whole Spices · India', note:'Assam leaf, green cardamom, ginger, clove', price:18, origin:'india', house:'tea', img:'img/01-gift-box.webp', imgAlt:'HanuMade Velvet Masala Chai hero — deep BURGUNDY pouch with gold crest and cream label panel reading Reserve Collection, Velvet Masala Chai, Loose-Leaf Black Tea with Whole Spices, Assam India, Net Wt 3 oz (85g), warm amber light on travertine with cardamom, ginger, cinnamon and rich spiced steam', size:'Loose Leaf · Net Wt. 3 oz (85 g)', formats:['Loose-Leaf'],
+ {id:'chai', name:'Velvet Masala Chai', short:'Velvet Masala Chai', tag:'Loose-Leaf Black Tea & Whole Spices · India', note:'Assam leaf, green cardamom, ginger, clove', price:18, origin:'india', house:'tea', img:'img/c-chai.webp', imgAlt:'HanuMade Velvet Masala Chai hero — deep BURGUNDY pouch with gold crest and cream label panel reading Reserve Collection, Velvet Masala Chai, Loose-Leaf Black Tea with Whole Spices, Assam India, Net Wt 3 oz (85g), warm amber light on travertine with cardamom, ginger, cinnamon and rich spiced steam', size:'Loose Leaf · Net Wt. 3 oz (85 g)', formats:['Loose-Leaf'],
   story:['Assam black tea blended with whole spices — green cardamom pods, ginger and clove, never ground spice dust. The leaf is strong enough to stand up to milk and a long simmer; the spices arrive in layers rather than all at once.','Simmer it on the stove with milk for the full ritual, or steep it straight for a cleaner, spiced black tea.'],
   brew:[['Leaf','2.5 g per 12 oz'],['Water','195°F / 91°C'],['Steep','5–7 min'],['Serve','Straight · or simmered with milk']]},
- {id:'earlgrey', name:'Imperial Earl Grey', short:'Imperial Earl Grey', tag:'Loose-Leaf Black Tea & Bergamot · Global Blends', note:'Calabrian bergamot, blue cornflower, smooth finish', price:18, origin:'blends', house:'tea', img:'img/03-slate-earl-grey.webp', imgAlt:'HanuMade Imperial Earl Grey hero — SLATE BLUE tea tin with gold crest and cream label panel reading Reserve Collection, Imperial Earl Grey, Loose-Leaf Black Tea with Bergamot, Net Wt 3 oz (85g), calm blue-grey elegance on travertine with bergamot halves and cornflower petals', size:'Loose Leaf · Net Wt. 3 oz (85 g)', formats:['Loose-Leaf'],
+ {id:'earlgrey', name:'Imperial Earl Grey', short:'Imperial Earl Grey', tag:'Loose-Leaf Black Tea & Bergamot · Global Blends', note:'Calabrian bergamot, blue cornflower, smooth finish', price:18, origin:'blends', house:'tea', img:'img/h04-slate.webp', imgAlt:'HanuMade Imperial Earl Grey hero — SLATE BLUE tea tin with gold crest and cream label panel reading Reserve Collection, Imperial Earl Grey, Loose-Leaf Black Tea with Bergamot, Net Wt 3 oz (85g), calm blue-grey elegance on travertine with bergamot halves and cornflower petals', size:'Loose Leaf · Net Wt. 3 oz (85 g)', formats:['Loose-Leaf'],
   story:['A whole-leaf black tea scented with Calabrian bergamot oil and finished with blue cornflower petals. The bergamot is citrus-bright without perfume; the base leaf is smooth enough to drink without milk, structured enough to welcome it.','This is the tea house\u2019s afternoon standard — the cup the blenders themselves take at four.'],
   brew:[['Leaf','2.5 g per 12 oz'],['Water','195°F / 91°C'],['Steep','5–10 min'],['Serve','Straight · or with a slice of lemon']]},
- {id:'matcha', name:'Ceremonial Uji Matcha', short:'Ceremonial Uji Matcha', tag:'Stone-Ground Green Tea · Japan', note:'Umami sweetness, vibrant jade, silky whisked body', price:26, origin:'japan', house:'tea', img:'img/02-sage-matcha.webp', imgAlt:'HanuMade Ceremonial Matcha hero — small deep DARK GREEN tin with brushed GOLD LID, gold crest and cream label band reading Ceremonial Matcha, Stone-Ground Green Tea, Uji Japan, Net Wt 1.05 oz (30g), calm zen light on pale travertine with a mound of jade matcha powder and bamboo scoop', size:'Stone-Ground · Net Wt. 1 oz (28 g) · Approx. 28 Servings', formats:['Stone-Ground Powder'],
+ {id:'matcha', name:'Ceremonial Uji Matcha', short:'Ceremonial Uji Matcha', tag:'Stone-Ground Green Tea · Japan', note:'Umami sweetness, vibrant jade, silky whisked body', price:26, origin:'japan', house:'tea', img:'img/h09-sage.webp', imgAlt:'HanuMade Ceremonial Matcha hero — small deep DARK GREEN tin with brushed GOLD LID, gold crest and cream label band reading Ceremonial Matcha, Stone-Ground Green Tea, Uji Japan, Net Wt 1.05 oz (30g), calm zen light on pale travertine with a mound of jade matcha powder and bamboo scoop', size:'Stone-Ground · Net Wt. 1 oz (28 g) · Approx. 28 Servings', formats:['Stone-Ground Powder'],
   story:['Shade-grown tencha from Uji, stone-ground in small lots and sealed at one ounce — the size that protects the colour and the umami. Whisked properly it pours like silk: sweet first, then a deep green savour, with no bitterness at the finish.','One gram whisked into eight ounces of 175°F water is the house measure; roughly twenty-eight servings live in every tin.'],
   brew:[['Powder','1 g per 8 oz'],['Water','175°F / 80°C'],['Whisk','20 sec · brisk W motion'],['Serve','Straight · or over warm milk']]},
- {id:'chamomile', name:'Midnight Chamomile Reserve', short:'Midnight Chamomile Reserve', tag:'Caffeine-Free Chamomile-Ginger Blend · Global Blends', note:'Chamomile blossom, ginger root, lemon myrtle — honeyed calm', price:17, origin:'blends', house:'tea', img:'img/05-black-burgundy.webp', imgAlt:'HanuMade Midnight Chamomile Reserve hero — WARM CREAM pouch with honey-gold accents, gold crest and cream label panel reading Reserve Collection, Midnight Chamomile Reserve, Herbal Tea, Chamomile Ginger & Lemon Myrtle, Caffeine-Free, Net Wt 3 oz (85g), soft honeyed night-garden light with chamomile blossoms, ginger and honey dipper', size:'Loose Leaf · Net Wt. 3 oz (85 g) · Caffeine-Free', formats:['Loose-Leaf'],
+ {id:'chamomile', name:'Midnight Chamomile Reserve', short:'Midnight Chamomile Reserve', tag:'Caffeine-Free Chamomile-Ginger Blend · Global Blends', note:'Chamomile blossom, ginger root, lemon myrtle — honeyed calm', price:17, origin:'blends', house:'tea', img:'img/c-chamomile.webp', imgAlt:'HanuMade Midnight Chamomile Reserve hero — WARM CREAM pouch with honey-gold accents, gold crest and cream label panel reading Reserve Collection, Midnight Chamomile Reserve, Herbal Tea, Chamomile Ginger & Lemon Myrtle, Caffeine-Free, Net Wt 3 oz (85g), soft honeyed night-garden light with chamomile blossoms, ginger and honey dipper', size:'Loose Leaf · Net Wt. 3 oz (85 g) · Caffeine-Free', formats:['Loose-Leaf'],
   story:['An evening blend of chamomile blossom, ginger root and lemon myrtle. The ginger is measured to warm without heat; the lemon myrtle lifts the honeyed floral calm that plain chamomile can leave flat.','Caffeine-free by nature, not by processing. This is the last cup of the day at the roastery, taken after the final roast cools.'],
   brew:[['Leaf','2.5 g per 12 oz'],['Water','212°F / 100°C'],['Steep','5–10 min · covered'],['Serve','Straight · honey optional']]},
- {id:'flight', name:'The Global Tasting Flight', short:'The Global Tasting Flight', tag:'3 × 4 oz Curated Coffee & Tea Trio · Global Blends', note:'Velvet Reserve, Sovereign Lot, and Velvet Masala Chai', price:34, origin:'blends', house:'tea', img:'img/11-exploded-flight.webp', imgAlt:'HanuMade Global Tasting Flight hero — open MIDNIGHT NAVY gift box with gold crest and HanuMade Coffee & Tea inside the lid, holding three pouches in BLACK (Velvet Reserve), ROYAL BLUE (Sovereign Lot) and BURGUNDY (Velvet Masala Chai), generous gift-like light on dark oak with beans, jasmine and cardamom', size:'3 × 4 oz · Coffee & Tea Trio', formats:['3-Pack Flight'],
+ {id:'flight', name:'The Global Tasting Flight', short:'The Global Tasting Flight', tag:'3 × 4 oz Curated Coffee & Tea Trio · Global Blends', note:'Velvet Reserve, Sovereign Lot, and Velvet Masala Chai', price:34, origin:'blends', house:'tea', img:'img/h02-navy-flight.webp', imgAlt:'HanuMade Global Tasting Flight hero — open MIDNIGHT NAVY gift box with gold crest and HanuMade Coffee & Tea inside the lid, holding three pouches in BLACK (Velvet Reserve), ROYAL BLUE (Sovereign Lot) and BURGUNDY (Velvet Masala Chai), generous gift-like light on dark oak with beans, jasmine and cardamom', size:'3 × 4 oz · Coffee & Tea Trio', formats:['3-Pack Flight'],
   story:['The house in miniature: No. 01 Velvet Reserve for the chocolate depth, Sovereign Lot Yirgacheffe for the florals, and Velvet Masala Chai for the spice — three 4 oz portions, each roasted or blended in small batches.','Begin with the flight if you are new to the house; give it when you are not.'],
   brew:[['Contents','Velvet Reserve · Sovereign Lot · Chai'],['Portions','3 × 4 oz'],['Brew Specs','On this page'],['Roast','Small-batch']]}
 ];
 var GALLERY = {
- velvet:['img/13-espresso-cup.webp'],
+ velvet:['img/x-espresso-cup.webp'],
  noir:[],
+ caramel:[],
  decaf:[],
+ coldbrew:[],
  yirgacheffe:[],
  huila:[],
- malabar:['img/14-espresso-glass.webp'],
- instant:['img/12-iced-coffee.webp'],
- chai:['img/16-chai-spice.webp'],
+ peru:[],
+ malabar:['img/x-espresso-glass.webp'],
+ instant:['img/x-iced-coffee.webp'],
+ chai:[],
  earlgrey:[],
- matcha:['img/15-matcha-bowl.webp'],
+ matcha:['img/x-matcha-bowl.webp'],
  chamomile:[],
  flight:[]
 };
 var GALLERY_CAPS = ['The Product','In the Brew','Up Close','From Origin','The Ritual'];
-var IMGCAP = {'img/12-iced-coffee.webp':'Over Ice','img/13-espresso-cup.webp':'The Espresso','img/14-espresso-glass.webp':'The Espresso','img/15-matcha-bowl.webp':'The Matcha','img/16-chai-spice.webp':'The Spice Blend','img/01-gift-box.webp':'The Gift Box','img/02-sage-matcha.webp':'Sage & Green Set','img/03-slate-earl-grey.webp':'Slate Blue Set','img/04-rose-decaf.webp':'Rose Clay Set','img/05-black-burgundy.webp':'Black & Burgundy Set','img/06-cream-flight.webp':'Cream Gift Box','img/07-royal-blue.webp':'Royal Blue Set','img/08-forest-green.webp':'Forest Green Set','img/09-plum-espresso.webp':'Plum Set','img/10-olive-chai.webp':'Olive Set','img/11-exploded-flight.webp':'Exploded Flight'};
-var IMGDESC = {'img/12-iced-coffee.webp':'iced coffee in a glass beside cinnamon, star anise and a cream pouch','img/13-espresso-cup.webp':'a glass cup of espresso with crema beside a brass scoop and coffee beans','img/14-espresso-glass.webp':'a glass of espresso with golden crema on dark slate','img/15-matcha-bowl.webp':'a bowl of ceremonial matcha with a bamboo scoop beside the matcha tin','img/16-chai-spice.webp':'loose whole-leaf chai with cardamom, cinnamon and star anise','img/01-gift-box.webp':'open gift box with coffee bags, chai tin and wax-sealed envelope on dark slate','img/02-sage-matcha.webp':'sage and dark-green bags with a Ceremonial Matcha tin and a bowl of matcha','img/03-slate-earl-grey.webp':'slate-blue bags and an Imperial Earl Grey tin before a slate gift box','img/04-rose-decaf.webp':'rose-clay bags and a Midnight Decaf pouch in a blush gift box','img/05-black-burgundy.webp':'black and burgundy bags before a gold-foil gift box','img/06-cream-flight.webp':'cream gift box with iced coffee and four pouches in aqua, clay, black and rose','img/07-royal-blue.webp':'royal-blue bags and tins before a navy gift box','img/08-forest-green.webp':'forest-green bags beside a glass of espresso','img/09-plum-espresso.webp':'plum bags and a gold-lidded tin beside a glass of espresso','img/10-olive-chai.webp':'olive-green bags in window light with loose chai leaves and spices','img/11-exploded-flight.webp':'exploded navy gift box with floating pouches, beans and spices'};
-function altFor(p,src){ return p.short+' — HanuMade Reserve Collection, '+(IMGDESC[src]||''); }
+var IMGCAP = {'img/x-iced-coffee.webp':'Over Ice','img/x-espresso-cup.webp':'The Espresso','img/x-espresso-glass.webp':'The Espresso','img/x-matcha-bowl.webp':'The Matcha'};
+var IMGDESC = {
+ 'img/c-noir.webp':'a black and a burgundy coffee bag before a navy gift box',
+ 'img/c-chamomile.webp':'a slate coffee bag and a burgundy tea pouch',
+ 'img/c-caramel.webp':'a copper-red coffee bag beside a slate tea pouch and an open gift box',
+ 'img/c-chai.webp':'a copper-red tea tin in an open gift box beside a slate coffee bag',
+ 'img/c-coldbrew.webp':'an iced coffee beside a cream gift box holding aqua and terracotta pouches, cinnamon and star anise',
+ 'img/c-instant.webp':'an aqua pouch and a terracotta pouch standing on cream travertine',
+ 'img/c-peru.webp':'an aubergine coffee bag beside a gold-lidded tin and a gift box',
+ 'img/c-malabar.webp':'a glass of espresso beside an aubergine coffee bag and a gift box',
+ 'img/c-decaf.webp':'a royal-blue coffee bag and navy tins beside an open gift box',
+ 'img/x-iced-coffee.webp':'iced coffee in a glass beside cinnamon sticks, star anise and a cream gift box',
+ 'img/x-espresso-cup.webp':'a glass cup of espresso with golden crema beside a brass scoop and coffee beans',
+ 'img/x-espresso-glass.webp':'a glass of espresso with golden crema on dark slate beside coffee beans',
+ 'img/x-matcha-bowl.webp':'a bowl of ceremonial matcha and a brass scoop beside the matcha tin',
+ 'img/h01-aubergine.webp':'aubergine coffee bags and a chai tin beside a gift box, a glass of espresso and a brass scoop',
+ 'img/h02-navy-flight.webp':'coffee and tea pouches rising out of a navy gift box',
+ 'img/h03-forest.webp':'forest-green coffee bags and a tea pouch beside a green gift box, an espresso cup and a sealed envelope',
+ 'img/h04-slate.webp':'slate-blue coffee bags and an Imperial Earl Grey tin beside an open gift box',
+ 'img/h05-rose.webp':'dusty-rose coffee bags and a tea tin beside a rose gift box',
+ 'img/h06-noir-burgundy.webp':'black and burgundy coffee bags and tea pouches before a navy gift box',
+ 'img/h07-copper-noir.webp':'a copper-red coffee bag, a slate bag and a chai pouch beside an open gift box',
+ 'img/h08-royal.webp':'royal-blue coffee bags and tins beside a navy gift box',
+ 'img/h09-sage.webp':'sage and green coffee bags with a Ceremonial Matcha tin and a bowl of matcha',
+ 'img/h10-olive.webp':'olive-green coffee bags in window light with coffee beans and a brass scoop',
+ 'img/h11-cream-aqua.webp':'aqua and terracotta pouches in a cream gift box beside an iced coffee'
+};
+function altFor(p,src){ return p.short+' \u2014 HanuMade Reserve Collection, '+(IMGDESC[src]||''); }
 function capFor(src,i){ return i===0?GALLERY_CAPS[0]:(IMGCAP[src]||GALLERY_CAPS[i]||''); }
 var AROMA = {
  velvet:{open:'Warm dark chocolate and toasted hazelnut, the moment the bag opens', brew:'Cocoa deepening in the steam, a whisper of vanilla beneath', pour:'Velvety crema carrying the hazelnut all the way to the last sip', top:'Toasted Hazelnut', heart:'Dark Chocolate', base:'Velvety Crema', bars:[['Dark Chocolate',90],['Toasted Hazelnut',80],['Warm Vanilla',55]]},
@@ -1144,6 +1380,9 @@ var AROMA = {
  earlgrey:{open:'Calabrian bergamot in the air before the water even boils', brew:'Citrus lifting off the steam, cornflower soft beneath', pour:'Smooth, bright, quietly floral to the finish', top:'Bergamot', heart:'Blue Cornflower', base:'Smooth Black Tea', bars:[['Bergamot',90],['Black Tea Depth',70],['Cornflower',55]]},
  matcha:{open:'Sweet green umami, fresh as grass after rain', brew:'Jade steam, soft and savoury, as the whisk works', pour:'Silky and sweet, with no bitterness at the finish', top:'Sweet Umami', heart:'Fresh Green', base:'Silky Cream', bars:[['Sweet Umami',85],['Fresh Green',80],['Gentle Sweetness',70]]},
  chamomile:{open:'Honeyed blossom and apple warmth', brew:'Ginger quietly warming the floral steam', pour:'Calm and golden, lemon myrtle bright at the edge', top:'Chamomile Blossom', heart:'Honey & Apple', base:'Ginger Warmth', bars:[['Chamomile Blossom',85],['Honey',70],['Ginger',45]]},
+ caramel:{open:'Warm caramel and vanilla bean, sweet from the first breath', brew:'Toasted sugar rising in the steam, vanilla soft beneath', pour:'A round, sweet cup that finishes clean', top:'Vanilla Bean', heart:'Warm Caramel', base:'Toasted Sugar', bars:[['Warm Caramel',90],['Vanilla Bean',80],['Toasted Sugar',55]]},
+ coldbrew:{open:'Dark chocolate and brown sugar, deep and cool', brew:'Cocoa and molasses sweetness, no heat to hide behind', pour:'Smooth and chocolatey, even poured over ice', top:'Brown Sugar', heart:'Dark Chocolate', base:'Smooth Cocoa', bars:[['Dark Chocolate',90],['Brown Sugar',75],['Smooth Cocoa',60]]},
+ peru:{open:'Milk chocolate and toasted almond, gentle and sweet', brew:'Orange zest lifting over a soft cocoa steam', pour:'Round sweetness, a thread of citrus on the finish', top:'Orange Zest', heart:'Milk Chocolate', base:'Toasted Almond', bars:[['Milk Chocolate',85],['Toasted Almond',75],['Orange Zest',50]]},
  flight:{open:'Three rooms of the house in one breath — chocolate, jasmine, spice', brew:'Each cup steaming its own signature', pour:'A tasting that moves from depth, to floral, to spice', top:'Jasmine & Spice', heart:'Dark Chocolate', base:'Velvety Crema', bars:[['Dark Chocolate',85],['Warm Spice',75],['Jasmine',70]]}
 };
 var RMETA = {}, REVIEWS = {};
@@ -1182,19 +1421,21 @@ function reviewsSection(p){
     + '</div></div></div>';
 }
 var ORIGINS = [
- {key:'ethiopia', name:'Ethiopia', meta:'Yirgacheffe · 1,900–2,200 m · Washed Heirloom', img:'img/07-royal-blue.webp', alt:'Royal-blue HanuMade bags and tins before a navy gift box', target:'#/product/yirgacheffe', cta:'Shop Sovereign Lot',
+ {key:'ethiopia', name:'Ethiopia', meta:'Yirgacheffe · 1,900–2,200 m · Washed Heirloom', img:'img/h05-rose.webp', alt:'Dusty-rose HanuMade coffee bags and a tea tin beside a rose gift box', target:'#/product/yirgacheffe', cta:'Shop Sovereign Lot',
   copy:['Coffee\u2019s birthplace still sets its ceiling. In Yirgacheffe, heirloom varieties grow in garden plots at extreme altitude and are washed at small stations, producing the most floral cups on earth — jasmine, bergamot, dark berry.','Our Sovereign Lot is bought as a single station lot each season and roasted light, so the altitude survives the journey to your cup.']},
- {key:'colombia', name:'Colombia', meta:'Huila · 1,500–1,800 m · Volcanic Soil', img:'img/05-black-burgundy.webp', alt:'Black and burgundy HanuMade bags before a gold-foil gift box', target:'#/coffee', cta:'Shop Colombian Coffees',
-  copy:['Colombia gives the house its sweetness. Huila\u2019s volcanic slopes yield panela caramel and red plum; the country also supplies our decaf lot, decaffeinated by the Swiss Water Process — the only decaf method we serve.','Two of the seven coffees begin here, one caffeinated and one not, held to exactly the same standard.']},
- {key:'india', name:'India', meta:'Malabar Coast & Assam · Monsoon-Rested', img:'img/10-olive-chai.webp', alt:'Olive-green HanuMade bags with loose chai leaves and whole spices', target:'#/coffee', cta:'Shop Indian Lots',
+ {key:'colombia', name:'Colombia', meta:'Huila · 1,500–1,800 m · Volcanic Soil', img:'img/h06-noir-burgundy.webp', alt:'Black and burgundy HanuMade coffee bags and tea pouches before a navy gift box', target:'#/coffee', cta:'Shop Colombian Coffees',
+  copy:['Colombia gives the house its sweetness. Huila\u2019s volcanic slopes yield panela caramel and red plum; the country also supplies our decaf lot, decaffeinated by the Swiss Water Process — the only decaf method we serve.','Two of the ten coffees begin here, one caffeinated and one not, held to exactly the same standard.']},
+ {key:'peru', name:'Peru', meta:'Andean Highlands \u00b7 Small-Holder Lots', img:'img/h01-aubergine.webp', alt:'Aubergine HanuMade coffee bags and a gift box beside a glass of espresso', target:'#/product/peru', cta:'Shop Andean Lot',
+  copy:['Peru\u2019s coffee is grown by smallholders on steep Andean slopes, and the best of it is a quiet, sweet cup: milk chocolate, toasted almond and a thread of orange zest.','Andean Lot is the house\u2019s everyday single origin \u2014 gentle enough for a first pour-over, balanced enough to stay in the cup all morning.']},
+ {key:'india', name:'India', meta:'Malabar Coast & Assam · Monsoon-Rested', img:'img/h07-copper-noir.webp', alt:'A copper-red coffee bag, a slate bag and a chai pouch beside an open gift box', target:'#/coffee', cta:'Shop Indian Lots',
   copy:['India contributes the house\u2019s body and its spice. Monsooned Malabar beans rest through the coastal winds until their acid softens into spiced cacao and cedarwood; Assam, in the northeast, grows the malty black leaf beneath our Velvet Masala Chai.','One coastline, two rituals — the heaviest coffee we sell and the chai that shares its spice shelf.']},
- {key:'japan', name:'Japan', meta:'Uji, Kyoto · Shade-Grown Tencha', img:'img/02-sage-matcha.webp', alt:'Sage and green HanuMade bags with a Ceremonial Matcha tin and a bowl of matcha', target:'#/product/matcha', cta:'Shop Ceremonial Matcha',
+ {key:'japan', name:'Japan', meta:'Uji, Kyoto · Shade-Grown Tencha', img:'img/h09-sage.webp', alt:'Sage and green HanuMade coffee bags with a Ceremonial Matcha tin and a bowl of matcha', target:'#/product/matcha', cta:'Shop Ceremonial Matcha',
   copy:['In Uji, tencha leaves are shaded for weeks before harvest, forcing the plant to deepen its chlorophyll and amino acids. Stone-ground slowly, it becomes matcha with genuine umami sweetness — no bitterness, no dustiness.','We seal it at one ounce, twenty-eight servings, because matcha\u2019s colour is its freshness and freshness does not keep in large tins.']},
- {key:'blends', name:'Global Blends', meta:'The Blending Table · Roasted in the USA', img:'img/01-gift-box.webp', alt:'Open HanuMade gift box with coffee bags and a Masala Chai tin', target:'#/coffee', cta:'Shop the Blends',
-  copy:['Velvet Reserve and Noir Espresso are composed, not collected: lots from several origins rested together and roasted as one, in small batches in the USA. The Obsidian Instant Reserve is milled from the same standard of roast.','Blending is where the house\u2019s taste actually lives — the single origins are the vocabulary; the blends are the sentences.']}
+ {key:'blends', name:'Global Blends', meta:'The Blending Table · Roasted in the USA', img:'img/h02-navy-flight.webp', alt:'HanuMade coffee and tea pouches rising out of a navy gift box', target:'#/coffee', cta:'Shop the Blends',
+  copy:['Velvet Reserve, Noir Espresso, Caramel Vanilla and Cold Brew Reserve are composed, not collected: lots from several origins rested together and roasted as one, in small batches in the USA. The Obsidian Instant Reserve is milled from the same standard of roast.','Blending is where the house\u2019s taste actually lives — the single origins are the vocabulary; the blends are the sentences.']}
 ];
 var BREWS = {
- espresso:{img:'img/13-espresso-cup.webp', imgAlt:'A glass cup of espresso with golden crema beside a brass scoop and coffee beans', title:'Espresso & Moka', sub:'For Noir Espresso and Velvet Reserve — pressure reveals the crema.', cells:[
+ espresso:{img:'img/x-espresso-cup.webp', imgAlt:'A glass cup of espresso with golden crema beside a brass scoop and coffee beans', title:'Espresso & Moka', sub:'For Noir Espresso and Velvet Reserve — pressure reveals the crema.', cells:[
    ['Water Temperature','200°F / 93°C','Hot enough to extract oils without scorching the crema.'],
    ['Ratio','1 : 2','18 g of coffee to 36 g in the cup; moka pot — fill the basket, never tamp.'],
    ['Brew Time','25–30 sec','A slow, honeyed pour. Pale and fast means grind finer.']],
@@ -1204,12 +1445,12 @@ var BREWS = {
    ['Ratio','1 : 15','20 g coffee to 300 g water, medium-fine grind.'],
    ['Brew Time','3:00–3:30','Bloom 45 seconds with twice the water weight, then pour in slow spirals.']],
   note:'Yirgacheffe rewards patience: let the cup rest two minutes and the jasmine opens.'},
- instant:{img:'img/12-iced-coffee.webp', imgAlt:'Iced coffee in a glass beside cinnamon, star anise and an Obsidian Instant pouch', title:'Instant & Cold', sub:'Obsidian Instant Reserve — micro-ground, never spray-dried thin.', cells:[
+ instant:{img:'img/x-iced-coffee.webp', imgAlt:'Iced coffee in a glass beside cinnamon, star anise and an Obsidian Instant pouch', title:'Instant & Cold', sub:'Obsidian Instant Reserve — micro-ground, never spray-dried thin.', cells:[
    ['Water Temperature','175°F — or Cold','Heat softens the edges; cold water keeps the espresso depth intact.'],
    ['Ratio','1 tube / 8 oz','One 3 g tube per 240 ml of water or milk.'],
    ['Dissolve Time','10 sec','Stir, rest five seconds, stir once more. Over ice, add water first.']],
   note:'For a cold ritual, dissolve in a finger of warm water, then pour over ice and cold milk.'},
- tea:{img:'img/15-matcha-bowl.webp', imgAlt:'A bowl of ceremonial matcha with a bamboo scoop beside the matcha tin', title:'Loose-Leaf Tea & Matcha', sub:'Verified leaf specs from the blending bench — weighed, not scooped by eye.', cells:[
+ tea:{img:'img/x-matcha-bowl.webp', imgAlt:'A bowl of ceremonial matcha with a brass scoop beside the Ceremonial Matcha tin', title:'Loose-Leaf Tea & Matcha', sub:'Verified leaf specs from the blending bench — weighed, not scooped by eye.', cells:[
    ['Masala Chai · Earl Grey','195°F / 91°C','Chai — 2.5 g per 12 oz, steep 5–7 min · Earl Grey — 2.5 g per 12 oz, steep 5–10 min.'],
    ['Chamomile-Ginger','212°F / 100°C','A full boil for the blossoms; steep 5–10 min, covered, to hold the aromatics.'],
    ['Ceremonial Matcha','175°F / 80°C','1 g whisked into 8 oz of water — or 2 g in 70 ml for a thick, traditional bowl.']],
@@ -1222,7 +1463,7 @@ var state = { cart:[], promo:false, freq:3,
 var cardSel = {};
 PRODUCTS.forEach(function(p){ cardSel[p.id]={format:p.formats[0], sub:false, g:0}; });
 var pdSel = { id:null, format:null, sub:false, qty:1, g:0 };
-var IMG_POS = {noir:'18% 50%', chamomile:'90% 50%'};
+var IMG_POS = {};
 function posFor(id){ return IMG_POS[id]||'50% 50%'; }
 
 function fmt(usd){
@@ -1245,6 +1486,7 @@ function cardHTML(p){
     + '<h3><a href="#/product/'+p.id+'">'+p.name+'</a></h3>'
     + '<p class="card-note">'+p.note+'</p>'
     + '<p class="card-size">'+p.size+'</p>'
+    + (p.roastLevel?'<p class="card-roast"><span class="rm" aria-hidden="true">'+[1,2,3].map(function(n){return '<i'+(n<=p.roastLevel?' class="on"':'')+'></i>'}).join('')+'</span>'+p.roastWord+' roast</p>':'')
     + '<div class="card-price"><span class="now">'+fmt(up)+'</span>'
     + (sel.sub?'<span class="was">'+fmt(p.price)+'</span>':'')
     + '<span class="per">'+(sel.sub?'Subscription':'One-time')+'</span></div>'
@@ -1286,6 +1528,10 @@ function renderCoffee(){
     var match=(f.origin==='all'||p.origin===f.origin)&&(f.roast==='all'||p.roast===f.roast)&&(f.format==='all'||p.formats.indexOf(f.format)>-1);
     if(match){ shown++; html+=cardHTML(p); }
   });
+  var rem=shown%3;
+  if(shown>0 && rem!==0 && f.origin==='all' && f.roast==='all' && f.format==='all'){
+    html+='<a class="card card-feature'+(rem===1?'':' s1')+'" href="#/home" data-quizgo="1"><p class="eyebrow" style="color:var(--gold)">Not sure where to start?</p><h3>Take the Thirty-Second Taste Quiz</h3><p>Three questions about your palate, one recommendation from the house.</p><span class="btn btn-gold">Start the Quiz</span></a>';
+  }
   document.getElementById('coffeeGrid').innerHTML=html;
   document.getElementById('coffeeCount').textContent=shown+(shown===1?' coffee':' coffees')+' in the room';
   document.getElementById('coffeeEmpty').style.display=shown===0?'block':'none';
@@ -1417,6 +1663,12 @@ function route(){
   else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
+document.addEventListener('click', function(e){
+  var q=e.target.closest&&e.target.closest('[data-quizgo]');
+  if(q){ setTimeout(function(){ var a=document.getElementById('quiz-anchor'); if(a) a.scrollIntoView({behavior:'smooth'}); },80); return; }
+  var g=e.target.closest&&e.target.closest('[data-brewgo]');
+  if(g){ var k=g.getAttribute('data-brewgo'); setTimeout(function(){ renderBrew(k); },60); }
+});
 document.getElementById('heroQuiz').addEventListener('click', function(e){
   e.preventDefault();
   document.getElementById('quiz-anchor').scrollIntoView({behavior:'smooth'});
