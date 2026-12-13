@@ -1,0 +1,10 @@
+ 'sample-coffee':'Two signature blends and two single origins, side by side — the fastest honest way to find your coffee.',
+ 'sample-tea':'Spiced, citrus-bright, malty and floral — four teas that map the whole tea shelf in one flight.',
+ 'sample-origin':'Three single origins against the house blend — taste what origin actually changes in the cup.',
+ 'sample-evening':'Stone-ground matcha and hojicha with chai and chamomile — the quiet end of the tea shelf.'
+ 'sample-coffee':'Brew each 2 oz sample as drip or pour-over · Taste side by side',
+ 'sample-tea':'Steep each tea as directed on its full-size page · 3–5 min',
+ 'sample-origin':'Brew each 2 oz sample as pour-over or drip · Taste side by side',
+ 'sample-evening':'Whisk matcha & hojicha · Simmer chai · Steep chamomile 5 min'
+  samples:{title:'Sample Packs',hero:'velvet-story-brewing.webp',
+    chips:[['all','All Flights',SAMPLES],['coffee-flights','Coffee Flights · white pouches',[byId['sample-coffee'],byId['sample-origin']]],['tea-flights','Tea Flights · kraft pouches',[byId['sample-tea'],byId['sample-evening']]]]}

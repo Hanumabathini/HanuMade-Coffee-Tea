@@ -1,0 +1,199 @@
+coffee-tasting-at-home|Tasting|How to host a coffee tasting at home|coffee tasting at home|coffee tasting ideas, coffee tasting notes, blind coffee tasting|velvet-story-brewing|A brass kettle pouring water over a coffee dripper|velvet|Velvet Reserve|9,1
+Compare four coffees with one brewer, four numbered cups and a simple scorecard. Learn how to spot differences in aroma, texture and finish.
+Start with two coffees you think you can tell apart. Hide the names, brew both the same way and taste them side by side. Then ask the question that matters most when you’re buying a bag. Which cup did you reach for twice?
+## Set the table for a blind tasting
+For two people, set out four small cups per person, drinking water, a kitchen scale and a pencil. Put a number under each cup. Ask someone to keep the answer key, or shuffle the cups on a tray if you’re tasting alone.
+To compare four coffees, weigh 12 g of each coffee and use 192 g of water per brew. That keeps every cup at 1:16. Use the same filter, water temperature and grind setting throughout. If your brewer needs a larger dose, use 20 g and 320 g instead.
+## Give each cup two chances
+Smell each cup before you sip. Write one familiar word, even if it’s as simple as “toast.” Taste once while comfortably warm and again a few minutes later. On the second pass, reverse the order so your last coffee gets to go first.
+The <a href="https://sca.coffee/sca-news/how-to-use-the-flavor-wheel-in-eight-steps-ab2hy">Specialty Coffee Association’s flavor wheel</a> can help you put words to a smell. Start with a broad family like fruit. If a more precise word comes to mind, write it down. “Fruity” is useful on its own.
+## Copy this scorecard before the pour
+|Cup|First smell|Texture|What lingers?
+|1|Toast|Round|Cocoa
+|2|Fruit|Light|Citrus
+|3|____|____|____
+|4|____|____|____
+The first two rows are examples. Cover the tasting notes on the bags until everyone has picked a favorite. Then reveal Velvet Reserve, Noir Espresso, Ethiopia Sidama and Colombia. If your winner changes after adding milk, you’ve found two useful answers.
+## Can I do this with a single brewer?
+Yes. Compare two cups at a time and alternate which coffee you brew first. Serve a small portion of each and save the rest for anyone who wants a refill. Record the winning recipe on <a href="../#/shelf">My shelf</a> from the product page.
+
+pour-over-coffee-ratio|Coffee|Pour-over coffee ratio for one or two cups|pour over coffee ratio|coffee to water ratio, 20g coffee how much water, pour over recipe|colombia-story-brewing|Coffee brewing in a pour-over filter|colombia|Colombia|2,0
+Use this 1:16 pour-over chart for 12 to 40 grams of coffee. Get a 20-gram recipe and learn when to adjust grind or water.
+For 20 g of ground coffee, start with 320 g of water. For two servings, try 40 g and 640 g if your brewer can hold the dose. The water weight is what you pour in. Some of it stays in the grounds.
+## How much water goes with my coffee?
+Multiply the dry coffee weight by 16. If you already know how much water you want to use, divide that weight by 16 instead. A 400 g kettle pour takes 25 g of coffee at this ratio.
+|Ground coffee|Water at 1:15|Water at 1:16
+|12 g|180 g|192 g
+|18 g|270 g|288 g
+|20 g|300 g|320 g
+|25 g|375 g|400 g
+|40 g|600 g|640 g
+## One pour-over with Colombia
+Rinse your paper filter and discard the rinse water. Add 20 g of medium-ground Colombia. Put the brewer and cup on the scale and zero it. Heat the brewing water to about 200°F.
+Pour 40 g of water across the grounds. Give them about 30 seconds to settle. Pour slowly to 180 g, pause as the water drains, then continue to 320 g. The first 40 g counts toward the total. Let the last water drain and swirl the cup.
+## Which adjustment should I make first?
+If you like the flavor but want more intensity, keep the 20 g dose and pour 300 g next time. If the cup tastes harsh, keep the 320 g recipe and try a slightly coarser grind. If it tastes sharp and thin, try one step finer.
+For a useful comparison, save the recipe in a single line. “Colombia, 20/320, medium, apple up front, try slightly finer.” That gives tomorrow’s cup a starting point.
+
+single-origin-vs-blend|Coffee|Single-origin coffee vs. blends for your daily brew|single origin vs blend coffee|coffee blends, single origin coffee beans, coffee for milk|ethiopia-story-origin|Morning sun over coffee trees on a hillside|ethiopia|Ethiopia Sidama|0,3
+Compare single-origin coffee and blends by taste, milk pairing and brewing method, with a side-by-side test using four HanuMade coffees.
+Choose a single-origin coffee if you want to explore the character of a particular place or lot. Choose a blend if a particular flavor combination catches your attention. For a practical first comparison, brew Ethiopia Sidama next to Velvet Reserve.
+## What does the label actually tell you?
+A single-origin bag identifies a shared source. That might be a farm, a cooperative or a region. A blend brings multiple coffees together. Neither label tells you the roast level, how bright the brew will taste or whether you’ll like it with milk.
+Read one line further. Look for a roast description and two tasting notes that sound good together. If you like both chocolate and fruit, a single-origin Colombia with cocoa and red apple might make more sense than a floral coffee from another region.
+## Four cups to compare
+|Coffee|What to look for|Try it first
+|Velvet Reserve blend|Chocolate and hazelnut|Drip with a little milk
+|Ethiopia Sidama|Blueberry and jasmine|Black pour-over
+|Colombia|Red apple and caramel|Drip, black first
+|Andean Lot Peru|Toffee and orange zest|Pour-over
+## An experiment for a milk drinker
+Brew the same dose of Velvet Reserve and Ethiopia Sidama. Divide each coffee between two cups. Leave one of each black and add the same spoonful of milk to the others. Four small cups will tell you whether you prefer the same coffee both ways.
+If you usually take coffee to work in a travel mug, repeat the test after ten minutes. Pick the bag that tastes good at the temperature you actually drink it.
+## Which coffee makes a good reference?
+Try one of the three single origins above alongside Velvet Reserve, our house blend. The comparison gives you a familiar baseline. Next time, try changing the grind on your favorite before switching beans.
+
+espresso-ratio-at-home|Coffee|Espresso at home with an 18 g dose|espresso ratio 18g|18g in 36g out, espresso grind size, espresso for lattes|noir-story-brewing|An espresso shot pouring into a cup|noir|Noir Espresso|1,2
+Start with 18 g in and 36 g out for a double espresso. Use a simple dialing-in log to adjust a fast, slow or milk-heavy shot.
+If your espresso basket is rated for 18 g, try 18 g of finely ground coffee and stop the shot at 36 g in the cup. That’s a 1:2 ratio by weight. For Noir Espresso, our starting window is 25 to 30 seconds.
+## Weigh the drink, including the crema
+Place the empty cup on a scale and zero it. Start timing when you start the pump. Watch the weight rise and stop just before your target if your machine drips after you switch it off. Record the final number.
+The top layer of foam can make two equal-weight shots look different in a glass. A scale makes it easier to repeat the shot you liked. If your basket takes 16 g, start with 32 g out instead.
+## Read the shot before changing the grinder
+|What happened|Keep steady|Try next
+|36 g in 17 seconds, thin taste|Dose and yield|A finer grind
+|36 g in 42 seconds, dry finish|Dose and yield|A coarser grind
+|28 seconds, balanced black|Grind and yield|Test your usual milk amount
+|Good black, faint in milk|Espresso recipe|Less milk
+These are trial adjustments. If two shots at the same setting run very differently, take a moment to distribute the grounds evenly and tamp level before changing the grind again.
+## Make a latte test with one shot
+Stir the espresso and taste a small spoonful. Add 90 g of warm milk and taste again. Add a further 30 g if you prefer a softer drink. Write down where you could still pick out the coffee.
+Noir Espresso has cocoa nib, molasses and smoked caramel in its tasting profile. If the darker edge is too prominent even with milk, try the same test with Velvet Reserve. Keep the milk weight fixed so the comparison carries over.
+
+cold-brew-concentrate-ratio|Coffee|Cold brew concentrate ratio and dilution guide|cold brew concentrate ratio|1:8 cold brew, cold brew dilution, coarse ground coffee|coldbrew-story-morning|Cold brew coffee in a glass over ice|coldbrew|Cold Brew Reserve|1,11
+Make a small 1:8 cold brew batch with 60 g of coffee and 480 g of water. Compare three dilutions before you fill a whole glass.
+For a first batch of Cold Brew Reserve, combine 60 g of coarse coffee with 480 g of cold water. Refrigerate for 12 to 18 hours, then strain. The 1:8 ratio describes the brew. You choose how much water or milk to add when you serve it.
+## A small batch for tomorrow
+Use a clean, covered jar with enough space to stir. Add half the water, stir until every patch of coffee is wet, then add the rest. Put the covered jar in the refrigerator. An 8 p.m. start gives you a first taste at 8 a.m.
+Strain through a fine mesh filter. For a clearer glass, pass the liquid through a damp paper filter as well. Expect less than 480 g of finished coffee because the grounds retain some water.
+## How much should I dilute cold brew?
+Taste a little first. Concentrates vary. For example, <a href="https://wholesale.toddycafe.com/downloads/toddy_home_instruction_booklet_2011.pdf">Toddy’s home brewing instructions</a> describe a different recipe with its own serving proportions. Use the following three-glass test for this batch.
+|Small glass|Brewed coffee|Cold water
+|A|30 g|15 g
+|B|30 g|30 g
+|C|30 g|60 g
+Pick a glass before adding ice. For a larger serving of B, pour 100 g of brewed coffee and 100 g of water. If C wins, use 75 g of coffee and 150 g of water. Add ice last.
+## What if I drink it with milk?
+Repeat the winning ratio with milk, then adjust by the spoonful. Our Cold Brew Reserve has notes of fudge, cherry and vanilla. Try to find the point where the milk gives the coffee a rounder texture and you can still taste the cherry.
+
+how-to-make-matcha|Tea|How to make matcha at home without clumps|how to make matcha at home|matcha water temperature, whisk matcha, matcha latte recipe|brew-ritual|Bamboo whisk stirring green matcha in a ceramic bowl|matcha|Matcha Shizuoka|6,8
+Whisk 2 g of matcha with 60 ml of water at 175°F. Learn to sift, whisk and turn the same bowl into an iced matcha latte.
+Sift 2 g of matcha into a wide bowl. Add 60 ml of water at about 175°F and whisk briskly in short zigzags. For an iced latte, pour the whisked tea over cold milk and ice. Getting the powder smooth before the milk goes in makes the biggest difference.
+## What you need for one bowl
+Set out a fine sieve, a dry bowl with room to move your wrist, a bamboo whisk and a small measure. A teaspoon of Matcha Shizuoka is a useful starting estimate. Use a scale for repeatable 2 g portions.
+The classic thin tea preparation described by <a href="https://ippodotea.com/products/premium-select-matcha">Ippodo Tea</a> is a useful reference for the amount of water and whisking motion. Our house recipe uses 175°F water for Matcha Shizuoka.
+## A two-stage whisk for stubborn clumps
+Press the powder gently through the sieve. Add a small splash from your measured water and work it into a smooth paste. Check the edges of the bowl for dry powder. Pour in the remaining water.
+Keep the whisk just above the bottom and move it quickly back and forth in a small W. Finish with a few lighter strokes near the surface. Taste the tea while the foam is still fine.
+## How much milk makes a balanced latte?
+Divide the whisked matcha between two glasses. Give one 50 ml of milk and the other 80 ml. Taste both before adding ice. Double the milk in the winning glass for your next full serving.
+If both taste faint, reduce the milk before increasing the powder. If you like the texture but want a toasted flavor in place of the grassy finish, try the same comparison with hōjicha powder.
+
+matcha-vs-hojicha|Tea|Matcha vs. hōjicha for a homemade tea latte|matcha vs hojicha|hojicha powder latte, roasted green tea, matcha flavor|hojicha-study|Roasted tea powder in a dark bowl beside a bamboo scoop|hojicha|Hōjicha Powder|5,10
+Choose matcha for grassy sweetness or hōjicha for toasted nuts and caramel. Compare two powder-based latte recipes with the same amount of milk.
+If your favorite part of a latte is the toasted edge, begin with hōjicha. If you like a fresh green flavor that holds its own against milk, reach for matcha. The easiest way to choose is to make two half-size drinks with the same milk.
+## Why is one tea brown?
+Hōjicha gets its warm brown color from roasting green tea. It comes in different forms. <a href="https://ippodotea.com/products/gokujo-hojicha">Ippodo’s loose hōjicha</a>, for example, includes leaves and stems that you steep and strain. The HanuMade version in this comparison is ground into a powder that you whisk into the drink.
+Matcha is also powdered, but its bright green color and savory edge make for a different cup. With Matcha Shizuoka, look for sweet grass and a finish reminiscent of white chocolate.
+## Two lattes, one comparison
+|Measure|Matcha Shizuoka|Hōjicha Powder
+|Powder|½ tsp|½ tsp
+|Water|30 ml at 175°F|30 ml at 185°F
+|Milk|60 ml|60 ml
+|Flavor cue|Green and creamy|Toasty and nutty
+Sift each powder into its own bowl. Whisk with the water until smooth. Smell each bowl before adding the milk. Then pour in equal amounts of the same milk and taste again. Try the drinks unsweetened first.
+## Can I use the same whisk?
+Yes. Rinse it well between bowls and shake off excess water. Whisk the matcha first if you want to keep the brown powder out of the green foam.
+For an iced comparison, add the same number of cubes to both glasses. If one tea fades quickly, note the milk amount and reduce it by a tablespoon next time.
+
+masala-chai-recipe|Tea|How to make masala chai with loose leaf tea|masala chai recipe with milk|loose leaf chai, chai tea to milk ratio, stovetop chai|chai-brew|Masala chai simmering beside a glass of milk tea|chai|Masala Chai|8,10
+Make one stovetop masala chai with a tablespoon of spiced tea, water and milk. Adjust the ratio for a stronger or creamier cup.
+For one mug of HanuMade Masala Chai, begin with 1 tablespoon of the spiced loose leaf blend, ½ cup of water and ½ cup of milk. Allow about five minutes at a gentle simmer. Strain into a warm mug and sweeten to taste.
+## Start with the spices already in the blend
+Our chai contains black tea with cardamom, ginger, cinnamon and clove. Give the sealed pouch a gentle turn before measuring so you pick up a mix of leaves and spice pieces. For the first pot, leave the extra spices in the cupboard.
+## Make the first pot
+Warm the water in a small saucepan. Stir in the chai and let it simmer for two minutes. Bring your face close enough to smell the cardamom without leaning over the steam.
+Add the milk. Bring the mixture back to a gentle simmer, then stir occasionally for about three minutes. Stay with the pan as the milk rises. Turn the heat down if the foam climbs the sides.
+Strain into a mug. Taste before adding sugar, then stir in half a teaspoon if you like. Try a second sip and notice whether you can still pick out the ginger.
+## How do I make chai stronger?
+Keep the total liquid at one cup. Shift the balance toward water for a clearer black tea flavor, or toward milk for a rounder drink.
+|Style|Water|Milk
+|Tea forward|⅔ cup|⅓ cup
+|Balanced|½ cup|½ cup
+|Creamy|⅓ cup|⅔ cup
+If the spice level suits you but the cup tastes dry, try a shorter simmer. For two people, double the ingredients and use a larger pan. Start with the same simmer time and taste before extending it.
+
+earl-grey-vs-english-breakfast|Tea|Earl Grey vs. English Breakfast for morning tea|earl grey vs english breakfast|black tea with milk, earl grey steep time, bergamot tea|english-study|Dry black tea leaves and a brass tea scoop|earlgrey|Earl Grey|7,10
+Compare bergamot-scented Earl Grey with malty English Breakfast. Brew both with a teaspoon of leaves and test the difference with milk.
+Choose Earl Grey for a citrus aroma and English Breakfast for a fuller, malty cup. Both can take milk. To find the better match for your morning, taste each plain and then with one measured teaspoon of milk.
+## What gives Earl Grey its scent?
+Bergamot gives Earl Grey its familiar citrus character. The black tea underneath can vary. For example, <a href="https://teapigs.com/products/earl-grey-strong">teapigs describes a version</a> that includes Darjeeling. HanuMade’s Earl Grey has notes of bergamot, cornflower and citrus zest.
+Our English Breakfast goes in a different direction. Think of the smell of warm grain and toast with a suggestion of honey. If you often add milk before taking a sip, start here.
+## Brew both cups to finish together
+|HanuMade tea|Leaves per cup|Water|Steep
+|English Breakfast|1 tsp|212°F|4 minutes
+|Earl Grey|1 tsp|200°F|3–4 minutes
+Start the breakfast tea first. Thirty seconds later, start the Earl Grey with slightly cooler water. Strain both when the breakfast tea reaches four minutes. Use identical cups so that one drink doesn’t cool much faster than the other.
+## Which tea works better with milk?
+Smell the Earl Grey first and take a sip. Do the same with the breakfast tea. Now add the milk and try them in reverse order. If the citrus still stands out, Earl Grey may be your choice for a milk tea. If you prefer the fuller texture of the breakfast blend, write down how much milk you used.
+For another comparison, keep a little Earl Grey aside before adding milk. Try that portion with a thin strip of lemon peel and see how the aroma changes.
+
+how-to-choose-coffee-beans|Tasting|How to choose coffee beans for your home brewer|how to choose coffee beans|whole bean or ground coffee, coffee for drip, coffee for espresso|peru-study|Coffee beans, orange peel and almonds on a wooden table|peru|Andean Lot Peru|2,1
+Choose your next coffee by brewer, flavor and grind. Use a 12 oz bag to plan your morning recipe and decide how often to reorder.
+Start with the coffee you made yesterday. If you added milk because you love the texture, look for a blend with enough body to carry it. If you added milk to soften a sharp finish, try a rounder coffee like Velvet Reserve before changing your equipment.
+## Which bag fits your brewer?
+|Brewer|First bag to try|What to look for
+|Drip machine|Velvet Reserve|Hazelnut and brown sugar
+|Espresso machine|Noir Espresso|Cocoa and molasses
+|Pour-over|Andean Lot Peru|Toffee and orange zest
+|Cold brew jar|Cold Brew Reserve|Fudge and cherry
+## Whole bean or ground?
+For someone who uses a grinder, choose whole bean so they can adjust the grind between brewers. For a gift, ask what happens between opening the bag and starting the machine. If the answer is “I scoop it straight into the filter,” ground coffee is the practical choice.
+If you use both espresso and pour-over at home, the two settings can be far apart. A single ground bag may be a poor fit for one of them. Choose the brewer you use most often, or grind each dose just before brewing.
+## How long will a 12 oz bag last?
+A 340 g bag gives you 17 brews at 20 g each. At 18 g, it gives you 18 full brews with 16 g left. If you brew for two people, weigh the grounds for the whole pot before counting days. A daily 40 g pot uses most of the bag in eight mornings.
+Keep a note of the date you opened the bag. When the last scoop goes into the filter, you’ll know how long your own coffee routine takes to finish it.
+
+how-to-choose-loose-leaf-tea|Tasting|How to choose loose leaf tea for your morning cup|how to choose loose leaf tea|loose leaf black tea, tea with milk, herbal tea|chamomile-study|Chamomile flowers in morning light|chamomile|Chamomile Ginger|8,6
+Find a tea for a breakfast pot, a spiced milk tea or a quiet evening. Compare four blends by equipment, steep time and flavor.
+If you keep a teapot on the kitchen counter and milk in the fridge, start with English Breakfast. For a citrus aroma, try Earl Grey. If you like the smell of ginger and cardamom warming in a saucepan, give yourself five minutes for Masala Chai.
+## Four teas for four routines
+|Tea|What you need|House starting point
+|English Breakfast|Mug and strainer|4 minutes at 212°F
+|Earl Grey|Mug and strainer|3–4 minutes at 200°F
+|Masala Chai|Saucepan and strainer|5 minutes with milk
+|Chamomile Ginger|Covered mug and strainer|5 minutes at 200°F
+## What changes when you add milk?
+Brew Earl Grey and English Breakfast and smell both before adding milk. Taste each plain. Add a spoonful of milk to each and try them in reverse order. If the bergamot is the part you liked most, leave a little Earl Grey aside to drink plain.
+## Two ways to taste ginger
+Make Masala Chai in the morning and Chamomile Ginger later. Both contain ginger. Look for how it tastes alongside cardamom and milk in one cup and flowers and lemon myrtle in the other. Chamomile Ginger is the herbal choice if you prefer a caffeine-free cup.
+## What if I have a whisk instead of a strainer?
+Matcha and hōjicha powder give you two ways to use it. Whisk the powder directly into warm water before adding milk. If you prefer a roasted aroma, start with hōjicha. For a grassy, savory cup, choose Matcha Shizuoka.
+
+coffee-and-tea-pairings|Tasting|Coffee and tea pairings for a weekend brunch|coffee and tea pairings|coffee with pastries, tea and food pairings, brunch drinks|vanilla-story-morning|A coffee cup on a sunlit breakfast table|hojicha|Hōjicha Powder|9,10
+Build a brunch tasting menu with coffee, tea and four familiar foods. Try a matching flavor first, then a contrasting cup.
+Put a slice of buttered toast between a cup of English Breakfast and a cup of Colombia. The tea echoes the toasted grain. The coffee brings a red apple note that can make the same toast taste a little like breakfast with jam. Which pairing makes you want another bite?
+## A menu for a mixed table
+Choose one row for a small breakfast or two for a group. The notes below are tasting prompts. A darker crust, sweeter fruit or richer pastry can change which cup you prefer.
+|Food|Coffee to try|Tea to try
+|Buttered toast|Colombia|English Breakfast
+|Almond croissant|Andean Lot Peru|Hōjicha
+|Lemon loaf|Ethiopia Sidama|Earl Grey
+|Chocolate brownie|Noir Espresso|Masala Chai
+## How to taste a pairing
+Start with a sip of the drink on its own. Take a small bite of the food and try the drink again. Pick one change to describe. Did the coffee seem sweeter? Did the citrus in the tea become sharper? Take a sip of water before switching cups.
+With an almond croissant, try Peru first. Its almond and toffee notes follow the filling. Now try hōjicha. The roasted tea gives you a chance to see whether you prefer the browned edges of the pastry to the sweeter center.
+## What can I prepare before guests arrive?
+Slice the pastries into small portions, put out water and label each cup. For a cold option, steep Cold Brew Reserve in the refrigerator the night before. Leave the milk in a separate jug so each person can try the pairing twice.
+## How many drinks should I serve?
+For four guests, brew one 320 g pour-over and a small pot of tea. Split each drink into four tasting portions. Let guests choose a full cup after the comparison. The most useful note to keep is a pair you would serve again, such as “Earl Grey with the lemon loaf, no milk.”
