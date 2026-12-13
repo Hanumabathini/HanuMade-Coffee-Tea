@@ -1010,7 +1010,7 @@ function renderCart(){
  '<div class="totrow"><span>Sales tax</span><span>Calculated at checkout</span></div>'+
  '<div class="totrow grand"><span>Total before tax</span><span>'+money2(t.total)+'</span></div>'+
  '<p style="font-size:13.5px;color:var(--mut);margin:8px 0 14px">Sales tax is calculated at checkout for your delivery state. Roasted to order; most orders ship in 2–4 business days.</p>'+
- '<button class="btn buy" data-go="checkout">Checkout · '+money2(t.total)+'</button>'+
+ '<button class="btn buy" data-go="checkout">Preview total · '+money2(t.total)+'</button>'+
  '<button class="btn ghost" style="width:100%;margin-top:10px" data-close>Continue shopping</button></div>':'');
 }
 function openDrawer(which){
@@ -1727,101 +1727,29 @@ function mailForm(id,subjectFn){
 </script>
 <script>
 function accountHTML(){
- var n=cartCount();
  return '<section class="block"><div class="wrap"><p class="eyebrow center">HanuMade Account</p>'+
  '<h2 class="center" style="font-size:34px;margin:12px 0 14px">Your HanuMade, in one place</h2>'+
- '<p class="center" style="color:var(--mut);font-weight:300;max-width:640px;margin:0 auto">Customer accounts open with the full store launch. Join the launch list below and we will email you the day sign-in goes live — no password is stored here, and nothing below pretends you are logged in.</p>'+
- '<div class="accttabs" role="tablist"><button class="on" id="tabIn" role="tab" aria-selected="true">Sign In</button><button id="tabUp" role="tab" aria-selected="false">Create Account</button></div>'+
- '<div class="formcard" style="margin-top:0;max-width:520px">'+
- '<form id="signInForm" novalidate><div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="email" placeholder="you@email.com"><p class="err" id="siEmailErr">Enter a valid email address.</p></div>'+
- '<div class="field"><label for="siPw">Password</label><div class="pwrow"><input id="siPw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" data-pw="siPw">Show</button></div><p class="err" id="siPwErr">Enter your password (at least 8 characters).</p></div>'+
- '<button class="btn buy" type="submit">Sign In</button><div id="siOut"></div>'+
- '<p style="color:var(--mut);font-size:14.5px;margin-top:16px;text-align:center">Forgot your password? <a href="mailto:hello@hanumadecoffee.com?subject='+encodeURIComponent('Password help')+'" style="color:var(--gold);font-weight:600">Email us</a> — accounts open at launch, so there is nothing to reset yet.</p></form>'+
- '<form id="signUpForm" novalidate hidden><div class="field"><label for="suName">Full name</label><input id="suName" autocomplete="name" placeholder="Your name"><p class="err" id="suNameErr">Tell us your name.</p></div>'+
- '<div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" placeholder="you@email.com"><p class="err" id="suEmailErr">Enter a valid email address.</p></div>'+
- '<div class="field"><label for="suPw">Create password</label><div class="pwrow"><input id="suPw" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" data-pw="suPw">Show</button></div>'+
- '<ul class="pwrules"><li id="ruleLen">At least 8 characters</li><li id="ruleMix">At least one letter and one number</li></ul><p class="err" id="suPwErr">Password does not meet the rules above yet.</p></div>'+
- '<div class="field"><label for="suPw2">Confirm password</label><div class="pwrow"><input id="suPw2" type="password" autocomplete="new-password" placeholder="Same password again"><button type="button" data-pw="suPw2">Show</button></div><p class="err" id="suPw2Err">Passwords do not match.</p></div>'+
- '<button class="btn buy" type="submit">Join the Launch List</button><div id="suOut"></div>'+
- '<p style="color:var(--mut);font-size:14.5px;margin-top:16px;text-align:center">Preview only: your password never leaves this page. At launch you will set it securely in the live store.</p></form>'+
- '</div>'+
- '<div class="contactgrid">'+
- '<div class="ccard reveal"><div class="ic">✦</div><h3>Your cart</h3><p>'+(n?n+' item'+(n===1?'':'s')+' in your cart — it stays in this page link, even after a reload.':'Your cart is empty. It stays in this page link, even after a reload.')+'</p><a id="acctCart" tabindex="0" role="button">Open cart →</a></div>'+
- '<div class="ccard reveal"><div class="ic">↻</div><h3>Ritual Club</h3><p>Subscriptions save 15% on every delivery. Start one here, then pause, swap or cancel anytime by email.</p><a data-go="subscriptions">Manage subscription →</a></div>'+
- '<div class="ccard reveal"><div class="ic">✉</div><h3>Orders &amp; help</h3><p>Questions about an order, a delivery or a subscription change? Write to us and a real human replies.</p><a href="mailto:hello@hanumadecoffee.com">hello@hanumadecoffee.com</a></div>'+
- '</div>'+
- '<div class="center" style="padding-bottom:60px"><button class="btn gold" data-go="collection:all">Shop Coffee &amp; Tea</button></div>'+
- '</div></section>';
+ '<div class="formcard" style="max-width:520px"><h3>Accounts open at launch</h3><p style="color:var(--mut);margin:16px 0 22px">This is a storefront preview. Sign-in, account creation and subscription management are not available yet. Please do not enter passwords or personal account information.</p>'+
+ '<button class="btn gold" type="button" data-go="collection:all">Explore the collection</button></div>'+
+ '<div class="center" style="padding-bottom:60px"><button id="acctCart" class="btn ghost" type="button">View your preview cart</button></div></div></section>';
 }
 function initAccount(){
- var ac=$('#acctCart');if(ac){ac.addEventListener('click',function(){renderCart();openDrawer('cart')});
-  ac.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();renderCart();openDrawer('cart')}});}
- function tab(up){
-  $('#tabIn').classList.toggle('on',!up);$('#tabUp').classList.toggle('on',up);
-  $('#tabIn').setAttribute('aria-selected',up?'false':'true');$('#tabUp').setAttribute('aria-selected',up?'true':'false');
-  $('#signInForm').hidden=up;$('#signUpForm').hidden=!up;
- }
- $('#tabIn').addEventListener('click',function(){tab(false)});
- $('#tabUp').addEventListener('click',function(){tab(true)});
- $$('[data-pw]').forEach(function(b){b.addEventListener('click',function(){
-   var i=document.getElementById(b.dataset.pw);
-   i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Show':'Hide';i.focus();});});
- function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}
- function mark(id,bad){var e=document.getElementById(id);if(e)e.classList.toggle('on',bad);return !bad}
- $('#signInForm').addEventListener('submit',function(e){e.preventDefault();
-  var em=$('#siEmail').value,pw=$('#siPw').value,ok=true;
-  ok=mark('siEmailErr',!emailOk(em))&&ok; ok=mark('siPwErr',pw.length<8)&&ok;
-  if(!ok){toast('Check the highlighted fields');return}
-  $('#siOut').innerHTML='<div class="okmsg"><b>Accounts open at launch.</b> There is no live sign-in yet, so we cannot log you in today — and we will not pretend otherwise. <a href="mailto:hello@hanumadecoffee.com?subject='+encodeURIComponent('Tell me when HanuMade accounts open')+'&body='+encodeURIComponent('Please email '+em.trim()+' when HanuMade accounts open.')+'" style="color:var(--gold);font-weight:700">Email me when sign-in opens →</a></div>';
- });
- var suPw=$('#suPw');
- function rules(){var v=suPw.value;
-  $('#ruleLen').style.color=v.length>=8?'var(--green)':'';
-  $('#ruleMix').style.color=(/[A-Za-z]/.test(v)&&/[0-9]/.test(v))?'var(--green)':'';
-  return v.length>=8&&/[A-Za-z]/.test(v)&&/[0-9]/.test(v);}
- suPw.addEventListener('input',rules);
- $('#signUpForm').addEventListener('submit',function(e){e.preventDefault();
-  var nm=$('#suName').value.trim(),em=$('#suEmail').value.trim(),ok=true;
-  ok=mark('suNameErr',!nm)&&ok; ok=mark('suEmailErr',!emailOk(em))&&ok;
-  ok=mark('suPwErr',!rules())&&ok; ok=mark('suPw2Err',$('#suPw2').value!==suPw.value)&&ok;
-  if(!ok){toast('Check the highlighted fields');return}
-  $('#suOut').innerHTML='<div class="okmsg"><b>Welcome to the table, '+esc(nm.split(' ')[0])+'.</b> One tap confirms your launch-list spot — your password stays on this page and is never sent.<br><br>'+
-  '<a class="btn gold" href="mailto:hello@hanumadecoffee.com?subject='+encodeURIComponent('HanuMade launch list — '+nm)+'&body='+encodeURIComponent('Please add '+nm+' ('+em+') to the HanuMade account launch list.')+'">Confirm by Email</a></div>';
-  toast('Launch-list details ready — confirm by email');
- });
+ var ac=$('#acctCart');if(ac)ac.addEventListener('click',function(){renderCart();openDrawer('cart')});
 }
 function checkoutHTML(){
- if(!cart.length)return '<section class="block"><div class="wrap"><div class="empty"><div class="big">✦</div><p>Your cart is empty — nothing to check out yet.</p><br><button class="btn" data-go="collection:all">Shop Coffee &amp; Tea</button></div></div></section>';
  var t=totals();
- return '<section class="block"><div class="wrap"><p class="eyebrow center">Checkout</p>'+
+ return '<section class="block"><div class="wrap"><p class="eyebrow center">Store Preview</p>'+
  '<h2 class="center" style="font-size:32px;margin:12px 0 40px">Almost coffee time</h2>'+
- '<div class="split left" style="align-items:start;gap:48px"><div class="formcard" style="margin:0;box-shadow:none">'+
- '<form id="coForm"><h3 style="margin-bottom:20px">Contact</h3>'+
- '<div class="field"><label for="coEmail">Email</label><input id="coEmail" required type="email" autocomplete="email" name="email" placeholder="you@email.com"></div>'+
- '<h3 style="margin:28px 0 20px">Shipping address (USA)</h3>'+
- '<div class="frow"><div class="field"><label for="coFirst">First name</label><input id="coFirst" required autocomplete="given-name" name="first" placeholder="First name"></div>'+
- '<div class="field"><label for="coLast">Last name</label><input id="coLast" required autocomplete="family-name" name="last" placeholder="Last name"></div></div>'+
- '<div class="field"><label for="coAddr">Street address</label><input id="coAddr" required autocomplete="street-address" name="addr" placeholder="123 Main St, Apt 4"></div>'+
- '<div class="frow"><div class="field"><label for="coCity">City</label><input id="coCity" required autocomplete="address-level2" name="city" placeholder="City"></div>'+
- '<div class="field"><label for="coState">State (for sales tax)</label><select required autocomplete="address-level1" name="state" id="coState"><option value="">Select state</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option><option>DC</option></select></div></div>'+
- '<div class="frow"><div class="field"><label for="coZip">ZIP code</label><input id="coZip" required autocomplete="postal-code" name="zip" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="5-digit ZIP, optionally ZIP+4" placeholder="38103"></div>'+
- '<div class="field"><label for="coCountry">Country</label><input id="coCountry" value="United States" disabled></div></div>'+
- '<div class="field"><label for="coNotes">Order notes (optional)</label><textarea id="coNotes" name="notes" rows="2" placeholder="Grind requests, gift note…"></textarea></div>'+
- '<h3 style="margin:28px 0 14px">Shipping</h3>'+
- '<label class="shipopt"><input type="radio" name="ship" value="standard" checked aria-label="Standard US shipping"><span style="flex:1"><b>Standard US shipping</b><br><span style="color:var(--mut);font-size:14.5px">Roasted to order — most orders ship in 2–4 business days, tracking by email.</span></span><b>'+(t.ship===0?'Free':money2(t.ship))+'</b></label>'+
- '<div class="paybox"><b>Payment — store preview</b><p style="color:var(--mut);font-weight:300;font-size:15px;margin-top:6px">Secure card payment connects when the live store opens. No card is asked for, and no charge is made, in this preview — placing the order prepares it for email confirmation.</p></div>'+
- '<button class="btn buy" type="submit" style="margin-top:22px">Place Preview Order · '+money2(t.total)+' before tax</button>'+
- '<p style="color:var(--mut);font-size:14px;margin-top:14px;text-align:center">Store preview checkout — no payment is taken here. The live store connects secure payment at launch.</p>'+
- '</form></div>'+
- '<div style="background:var(--cream);padding:36px"><h3 style="margin-bottom:18px">Order summary</h3>'+
- cart.map(function(i){return '<div class="citem" style="border-color:#ddd3c0"><img src="'+thumbSrc(i.img)+'" alt=""><div style="flex:1"><h4>'+esc(i.name)+'</h4><div class="meta">'+esc(i.meta)+' · Qty '+i.qty+'</div></div><b>'+money2(i.price*i.qty)+'</b></div>'}).join('')+
+ '<div class="split left" style="align-items:start;gap:48px"><div class="formcard" style="margin:0;box-shadow:none"><h3>Checkout opens at launch</h3>'+
+ '<p style="color:var(--mut);margin:16px 0 22px">Explore the cart and estimated totals while we prepare the store. No orders, payments, shipping addresses or personal checkout details are accepted here. Pricing, shipping, discounts and availability are provisional.</p>'+
+ '<button class="btn gold" type="button" data-go="collection:all">Continue exploring</button></div>'+
+ '<div style="background:var(--cream);padding:36px"><h3 style="margin-bottom:18px">Preview cart summary</h3>'+
+ (cart.length?cart.map(function(i){return '<div class="citem" style="border-color:#ddd3c0"><img src="'+thumbSrc(i.img)+'" alt=""><div style="flex:1"><h4>'+esc(i.name)+'</h4><div class="meta">'+esc(i.meta)+' · Qty '+i.qty+'</div></div><b>'+money2(i.price*i.qty)+'</b></div>'}).join(''):'<p>Your preview cart is empty.</p>')+
  '<div style="margin-top:18px"><div class="totrow"><span>Subtotal</span><span>'+money2(t.sub)+'</span></div>'+
- (t.disc?'<div class="totrow" style="color:var(--green)"><span>Discount — '+t.why+'</span><span>−'+money2(t.disc)+'</span></div>':'')+
- '<div class="totrow"><span>US shipping</span><span>'+(t.ship===0?'Free':money2(t.ship))+'</span></div>'+
- '<div class="totrow"><span>Sales tax</span><span id="taxRow">Calculated for your state</span></div>'+
- '<div class="totrow grand"><span>Total before tax</span><span>'+money2(t.total)+'</span></div>'+
- '<p style="color:var(--mut);font-size:14px;margin-top:10px">Coffee and tea tax rules vary by state, so sales tax is calculated from your delivery address at the payment step of the live store — never guessed here.</p></div></div>'+
- '</div><div style="height:70px"></div></div></section>';
+ (t.disc?'<div class="totrow"><span>Estimated discount</span><span>−'+money2(t.disc)+'</span></div>':'')+
+ '<div class="totrow"><span>Estimated US shipping</span><span>'+money2(t.ship)+'</span></div>'+
+ '<div class="totrow grand"><span>Estimated total before tax</span><span>'+money2(t.total)+'</span></div>'+
+ '<p style="color:var(--mut);font-size:14px;margin-top:10px">Illustrative only; not an offer to purchase. Tax and final totals will be calculated by the live checkout.</p></div></div></div><div style="height:70px"></div></div></section>';
 }
 var POLICIES={
  shipping:{t:'Shipping Policy',b:'<h2>Where we ship</h2><p>HanuMade ships to addresses across the United States. All prices are in USD.</p><h2>Rates</h2><ul><li>Free US shipping on orders over $45 (after discounts).</li><li>$6.95 flat shipping on orders $45 and under.</li><li>10% off is applied automatically on orders $75+.</li></ul><h2>Timing</h2><p>Coffee is roasted to order through our US roasting partner. Most orders ship within 2–4 business days, then travel by standard US carriers. You will receive tracking by email when your order leaves.</p><h2>Subscriptions</h2><p>Ritual Club deliveries follow the same rates per shipment. Pause, swap or cancel anytime before your next roast date.</p>'},
@@ -1949,28 +1877,7 @@ function go(r,push){
  else if(view==='about'){app.innerHTML=aboutHTML()}
  else if(view==='contact'){app.innerHTML=contactHTML();mailForm('#contactForm',function(fd){return 'HanuMade — '+(fd.get('topic')||'Message')})}
  else if(view==='account'){app.innerHTML=accountHTML();initAccount();}
- else if(view==='checkout'){app.innerHTML=checkoutHTML();
-   var st=$('#coState');
-   if(st)st.addEventListener('change',function(){var tr=$('#taxRow');if(tr)tr.textContent=st.value?('Calculated for '+st.value+' at payment'):'Calculated for your state'});
-   var f=$('#coForm');
-   if(f)f.addEventListener('submit',function(e){e.preventDefault();
-     var n=cartCount(),t=totals();
-     var fd=new FormData(f);
-     var ref='HM-'+Date.now().toString(36).toUpperCase().slice(-6);
-     var lines=cart.map(function(i){return i.qty+' x '+i.name+' ('+i.meta+') — '+money2(i.price*i.qty)});
-     var orderBody='Order reference: '+ref+'\n'+lines.join('\n')+'\nSubtotal: '+money2(t.sub)+(t.disc?'\nDiscount: -'+money2(t.disc):'')+'\nUS shipping: '+(t.ship===0?'Free':money2(t.ship))+'\nTotal before tax: '+money2(t.total)+'\nSales tax: calculated for '+(fd.get('state')||'delivery state')+' at payment\n\nShip to: '+fd.get('first')+' '+fd.get('last')+', '+fd.get('addr')+', '+fd.get('city')+', '+fd.get('state')+' '+fd.get('zip')+'\nEmail: '+fd.get('email')+(fd.get('notes')?'\nNotes: '+fd.get('notes'):'');
-     cart=[];renderCart();
-     app.innerHTML='<section class="block"><div class="wrap"><div class="successbox"><div class="ring">✓</div>'+
-     '<h2 style="font-family:var(--serif);font-weight:400;font-size:36px">Order '+ref+' — thank you</h2>'+
-     '<p style="font-weight:300;margin:18px 0 8px">'+n+' item'+(n===1?'':'s')+' · '+money2(t.total)+' before tax. Send us this order by email and we will confirm it personally; in the live store this step is secure payment, then roasting and shipping in 2–4 business days.</p>'+
-     '<div style="background:var(--cream);padding:20px 22px;white-space:pre-wrap;font-weight:300;text-align:left;margin:22px 0">'+esc(orderBody)+'</div>'+
-     '<p style="color:var(--mut);margin-bottom:26px">No payment was taken in this preview checkout.</p>'+
-     '<a class="btn gold" href="mailto:hello@hanumadecoffee.com?subject='+encodeURIComponent('HanuMade order '+ref)+'&body='+encodeURIComponent(orderBody)+'">Email This Order</a> '+
-     '<button class="btn ghost" id="copyOrder">Copy Order</button> '+
-     '<button class="btn" data-go="collection:all">Keep Shopping</button></div></div></section>';
-     var co=$('#copyOrder');if(co)co.addEventListener('click',function(){copyText(orderBody,'Order copied — send it to hello@hanumadecoffee.com')});
-     window.scrollTo(0,0);revealInit(true);
-   });}
+ else if(view==='checkout'){app.innerHTML=checkoutHTML()}
  else if(view==='guide'){app.innerHTML=guideHTML(arg)}
  else if(view==='policy'){app.innerHTML=policyHTML(arg)}
  else{app.innerHTML=homeHTML();initHome()}
