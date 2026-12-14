@@ -1,0 +1,62 @@
+<section class="ex" id="find-your-cup" aria-labelledby="ex-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 id="ex-title">{{ section.settings.heading }}</h2></div>
+      <p class="serif-i">{{ section.settings.sub }} <a class="ex-quiz" href="#quiz-anchor">Not sure? Take the taste quiz →</a></p>
+    </div>
+    <div class="ex-tiles" data-ex>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign pp = block.settings.photo_product
+          assign pic = block.settings.image
+          if pic == blank and pp != blank
+            assign idx = block.settings.photo_index | minus: 1
+            assign pic = pp.images[idx]
+          endif
+          assign href = col.url | default: '/collections/all'
+        -%}
+        <article class="ex-tile{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          <a class="ex-hit" href="{{ href }}" tabindex="-1" aria-hidden="true">{%- if pic -%}{{ pic | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', widths: '480,720,900,1200', sizes: '(max-width: 860px) 80vw, 40vw' }}{%- endif -%}</a>
+          <div class="ex-body">
+            <span class="ex-num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+            <h3 class="ex-title"><a class="ex-link" href="{{ href }}">{{ block.settings.title }}</a></h3>
+            <div class="ex-more"><div>
+              <p class="ex-tag">{{ block.settings.tagline }}</p>
+              {%- if col != blank and col.products_count > 0 -%}
+              <ul class="ex-picks" aria-label="In this group">
+                {%- for p in col.products limit: 4 -%}{%- if p.title contains 'No. ' -%}{%- assign pt = p.title | split: '·' | last | strip -%}{%- else -%}{%- assign pt = p.title | replace: ' · ', ' ' -%}{%- endif -%}<li><a href="{{ p.url }}">{{ pt }}</a></li>{%- endfor -%}
+              </ul>
+              {%- endif -%}
+              <span class="ex-go">Shop {{ block.settings.title }} <i aria-hidden="true">→</i></span>
+            </div></div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+  <script>
+    (function () {
+      var wrap = document.querySelector('[data-ex]'); if (!wrap) return;
+      var tiles = [].slice.call(wrap.querySelectorAll('.ex-tile'));
+      function on(t) { tiles.forEach(function (x) { x.classList.toggle('is-active', x === t); }); }
+      tiles.forEach(function (t) { t.addEventListener('mouseenter', function () { on(t); }); t.addEventListener('focusin', function () { on(t); }); });
+    })();
+  </script>
+</section>
+{% schema %}
+{"name":"HM Explore by flavor","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Explore by flavor & ritual"},
+{"type":"text","id":"heading","label":"Heading","default":"Find Your Cup"},
+{"type":"text","id":"sub","label":"Subheading","default":"Start with a mood, not a menu."}],
+"blocks":[{"type":"tile","name":"Tile","settings":[
+{"type":"text","id":"title","label":"Title","default":"Bold & Dark"},
+{"type":"textarea","id":"tagline","label":"Tagline","default":"Dark chocolate and bittersweet cocoa."},
+{"type":"collection","id":"collection","label":"Collection"},
+{"type":"product","id":"photo_product","label":"Photo from product"},
+{"type":"range","id":"photo_index","label":"Photo number in that product's gallery","min":1,"max":8,"step":1,"default":2},
+{"type":"image_picker","id":"image","label":"Or upload a photo"},
+{"type":"text","id":"alt","label":"Photo description"}]}],
+"max_blocks":6,
+"presets":[{"name":"HM Explore by flavor"}]}
+{% endschema %}

@@ -1,0 +1,33 @@
+<section class="hm-news" aria-labelledby="hm-news-title-{{ section.id }}">
+  <div class="wrap hm-news-in">
+    <div class="hm-news-copy">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="hm-news-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <p class="serif-i">{{ section.settings.sub }}</p>
+    </div>
+    <div class="hm-news-form">
+      {%- form 'customer', class: 'hm-signup' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="hm-news-ok" role="status">Thank you. You are on the list.</p>
+        {%- else -%}
+          <label class="visually-hidden" for="hm-news-email-{{ section.id }}">Email address</label>
+          <div class="hm-news-row">
+            <input id="hm-news-email-{{ section.id }}" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit" class="btn btn-gold">{{ section.settings.button }}</button>
+          </div>
+          {%- if form.errors -%}<p class="hm-news-err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <p class="hm-news-fine">No spam. Unsubscribe anytime. See our <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">privacy policy</a>.</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM Email signup","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The Roastery Letter"},
+{"type":"text","id":"heading","label":"Heading","default":"A Quieter Inbox, a Better Cup"},
+{"type":"text","id":"sub","label":"Subheading","default":"Brew notes, new lots and the occasional recipe. Nothing you did not ask for."},
+{"type":"text","id":"button","label":"Button","default":"Subscribe"}],
+"presets":[{"name":"HM Email signup"}]}
+{% endschema %}

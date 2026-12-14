@@ -1,0 +1,211 @@
+{%- liquid
+  assign pd = product.metafields.custom.pdp.value
+  assign acc = product.metafields.custom.accent_color.value | default: '#C5A059'
+  assign ink = product.metafields.custom.accent_ink.value | default: '#F3E6D6'
+  assign accname = product.metafields.custom.accent_name.value
+  assign v0 = product.selected_or_first_available_variant
+  assign steps5 = 'The bag,Origin & craft,What’s inside,The brew,The cup' | split: ','
+  assign gal = product.media | where: 'media_type', 'image'
+  assign gcount = gal.size
+  if gcount > 7
+    assign gcount = 7
+  endif
+  if product.type == 'Tea'
+    assign crumb_url = '/collections/tea'
+    assign crumb_txt = 'Tea House'
+    assign aroma_head = 'Aroma, Quietly'
+    assign brewing_word = 'Steeping'
+  else
+    assign crumb_url = '/collections/coffee'
+    assign crumb_txt = 'Coffee'
+    assign aroma_head = 'Aroma First'
+    assign brewing_word = 'Brewing'
+  endif
+-%}
+<style>body.pdp{--pc:{{ acc }};--pc-ink:{{ ink }};--pc-wash:{{ acc }}12}</style>
+<div class="view active">
+<div class="wrap" id="productWrap">
+  <div class="page-head" style="padding-bottom:0"><p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; <a href="{{ crumb_url }}">{{ crumb_txt }}</a> &nbsp;/&nbsp; {{ product.title }}</p></div>
+  <div class="pd-grid">
+    <div class="pd-photo" data-hm-gallery>
+      <div class="pd-main">
+        {%- if gcount > 0 -%}
+          {%- assign m0 = gal | first -%}
+          {{ m0 | image_url: width: 1400 | image_tag: id: 'pdMainImg', alt: m0.alt, loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1400', sizes: '(max-width: 760px) 100vw, 50vw' }}
+          {%- if gcount > 1 -%}<button class="g-arrow g-prev" data-g="prev" aria-label="Previous image">‹</button><button class="g-arrow g-next" data-g="next" aria-label="Next image">›</button>{%- endif -%}
+        {%- else -%}
+          {%- render 'hm-pack', product: product, big: true -%}
+        {%- endif -%}
+      </div>
+      {%- if gcount > 1 -%}
+      <div class="pd-dots" aria-hidden="true">{%- for m in gal limit: 7 -%}<i class="pd-dot{% if forloop.first %} on{% endif %}" data-dot="{{ forloop.index0 }}"></i>{%- endfor -%}</div>
+      {%- endif -%}
+      {%- if gcount > 1 -%}
+      <div class="pd-thumbs">
+        {%- for m in gal limit: 7 -%}
+          {%- liquid
+            assign step = ''
+            if m.alt contains ': '
+              assign step = m.alt | split: ': ' | last | strip
+            endif
+            if step == '' and gal.size == 5
+              assign step = steps5[forloop.index0]
+            endif
+            if step == '' and forloop.first
+              assign step = 'The bag'
+            endif
+            if step != ''
+              assign s_first = step | slice: 0, 1 | upcase
+              assign s_rest = step | slice: 1, 90
+              assign step = s_first | append: s_rest
+              assign cap = step
+            else
+              assign cap = m.alt | default: product.title
+            endif
+            if forloop.first
+              assign first_cap = cap
+            endif
+          -%}
+          <button class="pd-thumb{% if forloop.first %} active{% endif %}" data-g="{{ forloop.index0 }}" data-src="{{ m | image_url: width: 1400 }}" data-alt="{{ m.alt | escape }}" data-cap="{{ cap | escape }}" aria-label="View image {{ forloop.index }}: {{ cap | escape }}">{{ m | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</button>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+      <p class="pd-cap"><span data-g-cap>{% if gcount > 0 %}{{ first_cap }}{% else %}The House Pack{% endif %}</span> · {{ product.title }}</p>
+    </div>
+    <div class="pd-info">
+      <p class="card-tag">{{ pd.tag }}</p>
+      <h1>{{ product.title }}</h1>
+      <p class="pd-note">{{ pd.note }}</p>
+      {%- if pd.aroma -%}
+      <div class="aroma-lead"><p class="al-head">{{ aroma_head }}</p>
+        <div><b>Open</b><span>{{ pd.aroma.open }}</span></div>
+        <div><b>{{ brewing_word }}</b><span>{{ pd.aroma.brew }}</span></div>
+        <div><b>Pouring</b><span>{{ pd.aroma.pour }}</span></div>
+      </div>
+      {%- endif -%}
+      <div class="pd-price"><span class="now">{{ v0.price | money }}</span><span class="per">One-time purchase</span></div>
+      {%- capture ppo_html -%}{% render 'hm-ppo', variant: v0 %}{%- endcapture -%}{%- if ppo_html != blank -%}<p class="pd-ppo">{{ ppo_html }}</p>{%- endif -%}
+      <form method="post" action="{{ routes.cart_add_url }}" data-hm-add data-hm-pdp>
+        <input type="hidden" name="id" value="{{ v0.id }}">
+        <p class="opt-label">{{ product.options.first | default: 'Format' }}</p>
+        <div class="seg">{% for v in product.variants %}<button type="button" data-variant="{{ v.id }}" data-price="{{ v.price }}"{% if v.id == v0.id %} class="active"{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+        <ul class="hm-trust" aria-label="Shipping and roasting"><li>Roasted in the USA</li><li>Ships in 2–4 business days</li><li>Free U.S. shipping over $45</li></ul>
+        <div class="qty-row">
+          <div class="qty"><button type="button" data-q="dec" aria-label="Decrease quantity">−</button><span data-q-val>1</span><button type="button" data-q="inc" aria-label="Increase quantity">+</button></div>
+          <input type="hidden" name="quantity" value="1">
+          <button class="pd-add" type="submit" data-price="{{ v0.price }}"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to Bag · <span data-add-total>{{ v0.price | money }}</span>{% else %}Sold Out{% endif %}</button>
+        </div>
+      </form>
+      {% render 'hm-authority', pd: pd %}
+      {%- if pd.roast_level > 0 -%}
+      <div class="roast-meter"><span class="rm-label">Roast Level</span><span class="rm-bar">{% for i in (1..3) %}<i class="{% if i <= pd.roast_level %}on{% endif %}"></i>{% endfor %}</span><span class="rm-val">{{ pd.roast_word }}</span></div>
+      {%- endif -%}
+      <div class="pd-story">{% for s in pd.story %}<p>{{ s }}</p>{% endfor %}</div>
+      <div class="pd-specs">{% for s in pd.specs %}<div><b>{{ s[0] }}</b><span>{{ s[1] | replace: 'Small batch roasted throughout the week for peak flavor and consistency.', 'Roasted in the USA, then packed fresh for your order.' | replace: 'Blended and packed in small batches in the USA', 'Blended and packed in the USA' }}</span></div>{% endfor %}</div>
+      <div class="pd-brew"><h2 class="pd-brew-h">{{ pd.brew_title }}</h2>{% for b in pd.brew %}<div class="brew-line"><span>{{ b[0] }}</span><b>{{ b[1] }}</b></div>{% endfor %}<p class="brew-card-dl"><a href="{{ 'hanumade-brew-card.pdf' | file_url }}" target="_blank" rel="noopener" download>Download the free brew card <span aria-hidden="true">↓</span></a></p></div>
+      {%- assign calc_kind = '' -%}
+      {%- if product.handle contains 'matcha' -%}{%- assign calc_kind = 'matcha' -%}{%- elsif product.handle contains 'cold-brew' -%}{%- assign calc_kind = 'cold' -%}{%- elsif product.type == 'Coffee' and product.handle != 'obsidian-instant-reserve' -%}{%- assign calc_kind = 'coffee' -%}{%- endif -%}
+      {%- if calc_kind != '' -%}
+      <div class="hm-calc" data-hm-calc data-kind="{{ calc_kind }}">
+        <h2 class="hm-calc-h">Brew Calculator</h2>
+        <div class="hm-calc-tabs" role="group" aria-label="Batch size">
+          <button type="button" class="active" data-size="1" aria-pressed="true">1 cup</button>
+          <button type="button" data-size="2" aria-pressed="false">2 cups</button>
+          {%- if calc_kind == 'matcha' -%}<button type="button" data-size="4" aria-pressed="false">4 cups</button>{%- else -%}<button type="button" data-size="carafe" aria-pressed="false">Carafe</button>{%- endif -%}
+        </div>
+        <div class="hm-calc-out" aria-live="polite">
+          <div><b data-calc-a>—</b><span data-calc-al>{% if calc_kind == 'matcha' %}Matcha{% else %}Coffee{% endif %}</span></div>
+          <div><b data-calc-b>—</b><span>Water</span></div>
+        </div>
+        <p class="hm-calc-note" data-calc-note></p>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<div id="pdpWrap">
+  <section class="pdp-sec" aria-labelledby="pdpTaste"><div class="wrap"><p class="pdp-kick">Tasting notes</p><h2 id="pdpTaste">What you will taste</h2><p class="pdp-lede">{{ pd.note }}</p>
+    <div class="pdp-notes">
+      {%- for n in pd.tasting limit: 3 -%}
+        {%- assign nh = n[0] | downcase | replace: '&', ' ' | replace: "'", '' | replace: '.', ' ' | replace: ',', ' ' | strip | replace: ' ', '-' -%}
+        {%- assign nk = nh | append: '.jpg' -%}
+        {%- assign note_img = images[nk] -%}
+        {%- if note_img == blank -%}{%- assign nk = nh | append: '.webp' -%}{%- assign note_img = images[nk] -%}{%- endif -%}
+        {%- if note_img != blank -%}
+          <div class="pdp-note"><div class="pdp-circle" role="img" aria-label="Tasting note: {{ n[0] | escape }}" style="background-image:url({{ note_img | image_url: width: 600 }});background-size:cover;background-position:center"></div><h3>{{ n[0] }}</h3>{% if n[1] != blank %}<p>{{ n[1] }}</p>{% endif %}</div>
+        {%- else -%}
+          <div class="pdp-note"><div class="pdp-circle hm-circle" role="img" aria-label="Tasting note: {{ n[0] | escape }}"><span>{{ n[0] }}</span></div><h3>{{ n[0] }}</h3>{% if n[1] != blank %}<p>{{ n[1] }}</p>{% endif %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div></div></section>
+
+  {%- liquid
+    assign cs = '0.0000,0.9511,0.5878,-0.5878,-0.9511' | split: ','
+    assign sn = '-1.0000,-0.3090,0.8090,0.8090,-0.3090' | split: ','
+    assign lb = '180.0|28.0|middle,299.8|115.1|start,254.1|255.9|start,105.9|255.9|end,60.2|115.1|end' | split: ','
+    assign pts = ''
+    assign aria = ''
+  -%}
+  {%- for ax in pd.profile.axes limit: 5 -%}
+    {%- assign i = forloop.index0 -%}
+    {%- assign x = cs[i] | times: 20 | times: ax[1] | plus: 180 | round: 1 -%}
+    {%- assign y = sn[i] | times: 20 | times: ax[1] | plus: 150 | round: 1 -%}
+    {%- capture pts %}{{ pts }}{{ x }},{{ y }} {% endcapture -%}
+    {%- capture aria %}{{ aria }}{% unless forloop.first %}, {% endunless %}{{ ax[0] }} {{ ax[1] }} of 5{% endcapture -%}
+  {%- endfor -%}
+  <section class="pdp-sec" aria-labelledby="pdpFlavour"><div class="wrap"><p class="pdp-kick">Flavour profile · Illustrative</p><h2 id="pdpFlavour">The shape of the cup</h2>
+    <div class="pdp-chart">
+      <svg viewBox="-50 0 460 310" role="img" aria-label="Illustrative flavour profile: {{ aria }}"><polygon points="180.0,130.0 199.0,143.8 191.8,166.2 168.2,166.2 161.0,143.8" fill="none" stroke="rgba(15,18,25,.14)"/><polygon points="180.0,110.0 218.0,137.6 203.5,182.4 156.5,182.4 142.0,137.6" fill="none" stroke="rgba(15,18,25,.14)"/><polygon points="180.0,90.0 237.1,131.5 215.3,198.5 144.7,198.5 122.9,131.5" fill="none" stroke="rgba(15,18,25,.14)"/><polygon points="180.0,70.0 256.1,125.3 227.0,214.7 133.0,214.7 103.9,125.3" fill="none" stroke="rgba(15,18,25,.14)"/><polygon points="180.0,50.0 275.1,119.1 238.8,230.9 121.2,230.9 84.9,119.1" fill="none" stroke="rgba(15,18,25,.14)"/><line x1="180" y1="150" x2="180.0" y2="50.0" stroke="rgba(15,18,25,.14)"/><line x1="180" y1="150" x2="275.1" y2="119.1" stroke="rgba(15,18,25,.14)"/><line x1="180" y1="150" x2="238.8" y2="230.9" stroke="rgba(15,18,25,.14)"/><line x1="180" y1="150" x2="121.2" y2="230.9" stroke="rgba(15,18,25,.14)"/><line x1="180" y1="150" x2="84.9" y2="119.1" stroke="rgba(15,18,25,.14)"/>
+        <polygon points="{{ pts | strip }}" fill="{{ acc }}" fill-opacity=".28" stroke="{{ acc }}" stroke-width="2.4"/>
+        {%- assign pl = pts | strip | split: ' ' -%}{%- for q in pl -%}{%- assign c = q | split: ',' -%}<circle cx="{{ c[0] }}" cy="{{ c[1] }}" r="4" fill="{{ acc }}"/>{%- endfor -%}
+        {%- for ax in pd.profile.axes limit: 5 -%}{%- assign L = lb[forloop.index0] | split: '|' -%}<text x="{{ L[0] }}" y="{{ L[1] }}" text-anchor="{{ L[2] }}" font-size="11" letter-spacing="1.5" font-family="Montserrat,sans-serif" fill="#0F1219">{{ ax[0] | upcase }}</text>{%- endfor -%}
+      </svg>
+      <div><ul class="pdp-axis-list">{% for ax in pd.profile.axes %}<li><span>{{ ax[0] }}</span><b>{{ ax[1] }} / 5</b></li>{% endfor %}</ul><p class="pdp-illus">{{ pd.profile.note }}</p></div>
+    </div></div></section>
+
+  {%- if pd.aroma -%}
+  <section class="pdp-sec" aria-labelledby="pdpAroma"><div class="wrap"><p class="pdp-kick">The aroma</p><h2 id="pdpAroma">Aroma, first</h2>
+    <div class="pdp-aroma"><div><b>Open</b><span>{{ pd.aroma.open }}</span></div><div><b>{{ brewing_word }}</b><span>{{ pd.aroma.brew }}</span></div><div><b>Pouring</b><span>{{ pd.aroma.pour }}</span></div></div>
+    <div class="pdp-pyr"><i>Top · {{ pd.aroma.top }}</i><i>Heart · {{ pd.aroma.heart }}</i><i>Base · {{ pd.aroma.base }}</i></div>
+  </div></section>
+  {%- endif -%}
+
+  <section class="pdp-band" aria-label="{{ accname | escape }}"><div class="pdp-band-in"><div><p class="pdp-kick">Signature colour · {{ accname }}</p><q>{{ pd.band_quote }}</q></div>
+    {%- if gal.size >= 3 -%}<div class="pdp-band-img" role="img" aria-label="{{ gal[2].alt | escape }}" style="background-image:url({{ gal[2] | image_url: width: 1200 }})"></div>{%- else -%}<div class="pdp-band-img hm-band-pack">{% render 'hm-pack', product: product %}</div>{%- endif -%}
+  </div></section>
+
+  <section class="pdp-sec" aria-labelledby="pdpOrigin"><div class="wrap"><p class="pdp-kick">{% if pd.origin.title == 'Where it grows' %}From origin{% else %}The blend{% endif %}</p><h2 id="pdpOrigin">{{ pd.origin.title }}</h2>
+    <div class="pdp-origin">
+      {%- if gal.size >= 5 -%}{{ gal[4] | image_url: width: 1000 | image_tag: alt: gal[4].alt, loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 760px) 100vw, 45vw' }}{%- else -%}<div class="hm-origin-pack">{% render 'hm-pack', product: product, big: true %}</div>{%- endif -%}
+      <div>{% for s in pd.origin.story %}<p>{{ s }}</p>{% endfor %}<div class="pdp-facts">{% for f in pd.origin.facts %}<div><b>{{ f[0] }}</b><span>{{ f[1] }}</span></div>{% endfor %}</div></div>
+    </div></div></section>
+
+  <section class="pdp-sec" aria-labelledby="pdpBrew"><div class="wrap"><p class="pdp-kick">The ritual</p><h2 id="pdpBrew">{% if pd.steps.size == 4 %}Four steps{% else %}The steps{% endif %}</h2>
+    <div class="pdp-steps">{% for s in pd.steps %}<div class="pdp-step"><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p>{%- assign s2 = s[2] | append: '' -%}{%- assign ix = forloop.index | append: '' -%}{% if s[2] != blank and s2 != ix %}<em>{{ s[2] }}</em>{% endif %}</div>{% endfor %}</div>
+    <p style="margin-top:22px"><a class="btn btn-line" href="{{ pd.brew_link | default: '/pages/brewing' }}">Open the brewing guide</a></p></div></section>
+
+  {%- if pd.pairing.size > 0 -%}
+  <section class="pdp-sec" aria-labelledby="pdpPair"><div class="wrap"><p class="pdp-kick">Pairing</p><h2 id="pdpPair">Goes well with</h2><div class="pdp-pair">{% for x in pd.pairing %}<span>{{ x }}</span>{% endfor %}</div><p class="pdp-fine">Pairing suggestions are the house’s own.</p></div></section>
+  {%- endif -%}
+</div>
+
+{%- render 'hm-pdp-desc' -%}
+<div class="wrap" style="padding-bottom:var(--sp-sec)">
+  <div class="pd-after">
+    <div><p class="eyebrow">Brew it right</p><h3>{% if product.type == 'Tea' %}Loose Leaf &amp; Powders{% else %}{{ pd.brew[0][1] }}{% endif %}</h3><p>{% if product.type == 'Tea' %}Weighed, not scooped by eye: the exact steeping numbers for every tea.{% else %}Temperature, ratio and time from the roastery bench, nothing left to guesswork.{% endif %}</p><a class="btn btn-line" href="/pages/brewing">Open the brewing page</a></div>
+    <div><p class="eyebrow">Shipping</p><h3>US only, packed fresh for your order</h3><p>Free US shipping on orders $45 and up. Returns and shipping details are on one page.</p><a class="btn btn-line" href="/pages/shipping-returns">Shipping &amp; returns</a></div>
+  </div>
+  <div class="page-head" style="padding-bottom:0;margin-top:var(--sp-head-lg)"><p class="eyebrow">More from the house</p></div>
+  {%- if product.type == 'Tea' -%}{%- assign rel = collections.tea -%}{%- else -%}{%- assign rel = collections.coffee -%}{%- endif -%}
+  <div class="grid">
+    {%- assign shown = 0 -%}
+    {%- for p in rel.products -%}
+      {%- if p.id != product.id and shown < 3 -%}{% render 'hm-card', product: p %}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+</div>
+{% schema %}
+{"name":"HM Product page","settings":[]}
+{% endschema %}

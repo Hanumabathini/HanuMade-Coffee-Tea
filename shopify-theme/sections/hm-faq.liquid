@@ -1,0 +1,27 @@
+{%- if section.settings.page_head -%}
+<div class="wrap" style="padding-bottom:20px"><div class="page-head"><p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; Questions</p><p class="eyebrow" style="margin-top:22px">Questions</p><h1>Before You Order</h1></div></div>
+{%- endif -%}
+<section class="faq-sec">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div>
+        <p class="eyebrow">Good to Know</p>
+        <h2>Questions, Answered Plainly</h2>
+        <p class="lede">Shipping, savings, freshness and the club: the things people ask before their first bag.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>Where do you ship?</summary><p>HanuMade ships to United States addresses only. Non-US addresses cannot be accepted.</p></details>
+        <details><summary>When is shipping free?</summary><p>Shipping is free on every order of $45 or more. Orders below that ship at the rate shown at checkout.</p></details>
+        <details><summary>What savings are there on larger orders?</summary><p>Free US shipping on orders of $45 or more (otherwise a flat $6.95), and 10% off orders of $75 or more. The savings are applied automatically at checkout.</p></details>
+        <details><summary>How fresh is the coffee?</summary><p>Roasted in the USA, then packed fresh for your order and shipped within the USA.</p></details>
+        <details><summary>Whole bean or ground?</summary><p>Most coffees come whole bean or ground; choose on the product card. Cold Brew Reserve is ground coarse for steeping, and Obsidian Instant Reserve is an instant coffee in a 3 oz (85 g) pack.</p></details>
+        <details><summary>What is in the bag?</summary><p>Unflavored coffees list one ingredient: Coffee. No. 03 Caramel and No. 06 French Vanilla are flavored, and their bags list Coffee, Natural Flavorings.</p></details>
+        <details><summary>Why does every product have its own colour?</summary><p>Every pouch carries the same gold HanuMade mark and cream label; the colour of the pouch is how you tell them apart at a glance, on the shelf and on the site.</p></details>
+        <details><summary>How does the Ritual Club work?</summary><p>Choose your coffee or tea and a delivery every two, three or four weeks. Members save 10% on every delivery and can skip or pause at any time. The club opens with the 2027 launch.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM FAQ","settings":[{"type":"checkbox","id":"page_head","label":"Show page heading","default":false}],"presets":[{"name":"HM FAQ"}]}
+{% endschema %}

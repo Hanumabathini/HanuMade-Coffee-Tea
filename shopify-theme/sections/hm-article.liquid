@@ -1,0 +1,87 @@
+{%- liquid
+  assign hm_words = article.content | strip_html | split: ' ' | size
+  assign hm_minutes = hm_words | divided_by: 230 | at_least: 1
+-%}
+<style>
+  .hm-art-head{max-width:820px;margin:0 auto;text-align:center;padding:56px 0 8px}
+  .hm-art-head h1{font-size:clamp(28px,3.4vw,44px);letter-spacing:.05em;line-height:1.18;margin:18px 0 16px;text-wrap:balance}
+  .hm-art-head .lede{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#4c463a;max-width:680px;margin:0 auto}
+  .hm-art-meta{margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8271;font-weight:600}
+  .hm-art-hero{max-width:860px;margin:36px auto 0}
+  .hm-art-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:70vh}
+  .hm-art-body{max-width:700px;margin:48px auto 0;font-size:17px;line-height:1.8;color:#2f2b24}
+  .hm-art-body > p:first-child{font-size:18px;line-height:1.75;padding:20px 24px;border-left:2px solid var(--gold-dim);background:rgba(184,150,90,.07)}
+  .hm-art-body h2{font-size:clamp(21px,2.2vw,27px);letter-spacing:.06em;line-height:1.3;margin:52px 0 14px}
+  .hm-art-body h3{font-size:15px;letter-spacing:.1em;line-height:1.4;margin:32px 0 10px}
+  .hm-art-body p{margin:0 0 18px}
+  .hm-art-body ul,.hm-art-body ol{margin:0 0 22px;padding-left:22px}
+  .hm-art-body li{margin:0 0 9px;padding-left:4px}
+  .hm-art-body a{color:var(--gold-dim);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .hm-art-body strong{color:#1f1c17;font-weight:600}
+  .hm-art-body table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:14.5px;line-height:1.5;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .hm-art-body th,.hm-art-body td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line);min-width:120px}
+  .hm-art-body thead th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6d6555;border-bottom:1px solid #b9ad94}
+  .hm-art-foot{max-width:700px;margin:56px auto 0;padding:28px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  .hm-art-foot a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-dim)}
+  .hm-art-more{padding:80px 0 96px}
+  .hm-art-more h2{text-align:center;font-size:clamp(20px,2.2vw,26px);letter-spacing:.08em;margin:12px 0 36px}
+  .hm-art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .hm-art-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .hm-art-card h3{font-size:14px;letter-spacing:.08em;line-height:1.45;margin:16px 0 0}
+  .hm-art-card a:hover h3{color:var(--gold-dim)}
+  @media (max-width:900px){.hm-art-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){
+    .hm-art-head{padding-top:36px}
+    .hm-art-hero{margin-top:26px}
+    .hm-art-body{margin-top:32px;font-size:16.5px;line-height:1.75}
+    .hm-art-body > p:first-child{font-size:17px;padding:16px 18px}
+    .hm-art-body h2{margin-top:40px}
+    .hm-art-grid{grid-template-columns:1fr;gap:28px}
+    .hm-art-more{padding:56px 0 72px}
+  }
+</style>
+<article class="hm-art">
+  <div class="wrap">
+    <div class="hm-art-head">
+      <p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; <a href="{{ blog.url }}">{{ blog.title }}</a></p>
+      <p class="eyebrow" style="margin-top:22px">{{ section.settings.eyebrow | default: 'The Journal' }}</p>
+      <h1>{{ article.title }}</h1>
+      <p class="hm-art-meta"><span class="hm-art-by">By {{ article.author | default: 'HanuMade Coffee &amp; Tea' | escape }}</span> &nbsp;·&nbsp; <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%B %-d, %Y' }}</time>{%- assign hm_pub_d = article.published_at | date: '%Y-%m-%d' -%}{%- assign hm_upd_d = article.updated_at | date: '%Y-%m-%d' -%}{%- if article.updated_at and hm_upd_d > hm_pub_d -%} &nbsp;·&nbsp; Updated <time datetime="{{ hm_upd_d }}">{{ article.updated_at | date: '%B %-d, %Y' }}</time>{%- endif -%} &nbsp;·&nbsp; {{ hm_minutes }} min read</p>
+    </div>
+    {%- if article.image -%}
+    <figure class="hm-art-hero">
+      {{ article.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 1184px) 1120px, calc(100vw - 36px)', alt: article.image.alt, fetchpriority: 'high', loading: 'eager' }}
+    </figure>
+    {%- endif -%}
+    <div class="hm-art-body">{{ article.content | replace: 'small-batch roasted through the week', 'roasted in the USA' | replace: 'href="/pages/brew-guides"', 'href="/pages/brewing"' | replace: 'href="/pages/about"', 'href="/pages/the-house"' }}</div>
+    <div class="hm-art-foot">
+      <a href="{{ blog.url }}">&larr; All Journal posts</a>
+      <a href="/pages/brewing">Brew Guides</a>
+      <a href="/collections/all">Shop coffee &amp; tea</a>
+    </div>
+  </div>
+</article>
+{%- assign hm_more = 0 -%}
+{%- capture hm_cards -%}
+  {%- for a in blog.articles limit: 6 -%}
+    {%- if a.id != article.id and hm_more < 3 -%}
+      {%- assign hm_more = hm_more | plus: 1 -%}
+      <a class="hm-art-card" href="{{ a.url }}">
+        {%- if a.image -%}{{ a.image | image_url: width: 800 | image_tag: widths: '400, 600, 800', sizes: '(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw', alt: a.image.alt, loading: 'lazy' }}{%- endif -%}
+        <h3>{{ a.title }}</h3>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if hm_more > 0 -%}
+<section class="hm-art-more" style="background:rgba(184,150,90,.06)">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center">Keep reading</p>
+    <h2>More from the Journal</h2>
+    <div class="hm-art-grid">{{ hm_cards }}</div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"HM Journal article","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The Journal"}]}
+{% endschema %}

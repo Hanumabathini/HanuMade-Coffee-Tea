@@ -1,0 +1,12 @@
+<div class="view active"><div class="wrap" style="padding-bottom:{{ section.settings.pad }}px"><div class="page-head">
+  <p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; {{ section.settings.crumb | default: page.title }}</p>
+  <p class="eyebrow" style="margin-top:22px">{{ section.settings.eyebrow | default: page.title }}</p>
+  <h1>{{ section.settings.title | default: page.title }}</h1>
+  {%- if section.settings.lede != blank -%}<p class="lede">{{ section.settings.lede }}</p>{%- endif -%}
+</div></div></div>
+{% schema %}
+{"name":"HM Page heading","settings":[
+{"type":"text","id":"crumb","label":"Breadcrumb"},{"type":"text","id":"eyebrow","label":"Eyebrow"},{"type":"text","id":"title","label":"Heading (defaults to page title)"},{"type":"textarea","id":"lede","label":"Intro"},
+{"type":"range","id":"pad","label":"Bottom padding","min":0,"max":84,"step":4,"default":20}],
+"presets":[{"name":"HM Page heading"}]}
+{% endschema %}

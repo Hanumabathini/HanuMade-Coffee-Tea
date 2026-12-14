@@ -1,0 +1,21 @@
+<section>
+  <div class="wrap">
+    <div class="teaser-grid">
+      <div class="teaser-img">{%- if section.settings.image != blank -%}{% render 'hm-img', image: section.settings.image, alt: section.settings.image.alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 50vw' %}{%- else -%}{% render 'hm-ph', file: 'hm-ph-teaser.webp', alt: 'Three HanuMade coffee bags, Velvet Reserve, Ethiopia Sidama and Masala Chai, each beside a cup', w: 1200, h: 800 %}{%- endif -%}</div>
+      <div class="teaser-copy">
+        <p class="eyebrow" style="color:var(--gold)">Ritual Club</p>
+        <h2>Your Coffee, Delivered on Schedule</h2>
+        <p>Members will receive their coffee or tea every two, three or four weeks, never accompanied by anything they did not ask for. The club opens with the 2027 launch.</p>
+        <div class="teaser-rows">
+          <div><b>Member Saving</b><span>10% off every delivery</span></div>
+          <div><b>Shipping</b><span>$6.95 flat, free at $45+, plus 10% off</span></div>
+          <div><b>Control</b><span>Skip or pause anytime</span></div>
+        </div>
+        <div style="margin-top:28px"><a class="btn btn-gold" href="/pages/club">Enter the Ritual Club</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM Club teaser","settings":[{"type":"image_picker","id":"image","label":"Image"}],"presets":[{"name":"HM Club teaser"}]}
+{% endschema %}

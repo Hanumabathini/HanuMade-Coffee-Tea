@@ -1,0 +1,18 @@
+{%- comment -%}
+  Review slot for a free review app (Judge.me or Shopify Product Reviews).
+  App blocks render only once an app is installed and added here in the theme editor.
+  Nothing is shown until then, so no reviews or stars appear before real ones exist.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="hm-reviews" id="reviews" aria-label="Customer reviews">
+  <div class="wrap">
+    <p class="eyebrow">Reviews</p>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>{% render block %}</div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"HM Reviews slot","blocks":[{"type":"@app"}],"settings":[],"presets":[{"name":"HM Reviews slot"}]}
+{% endschema %}

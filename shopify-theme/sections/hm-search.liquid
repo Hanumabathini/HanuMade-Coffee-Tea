@@ -1,0 +1,28 @@
+<div class="view active"><div class="wrap" style="padding-bottom:84px">
+  <div class="page-head">
+    <p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; Search</p>
+    <p class="eyebrow" style="margin-top:22px">Search</p>
+    <h1>{% if search.performed %}Results for “{{ search.terms | escape }}”{% else %}Find Your Coffee or Tea{% endif %}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="hm-search-form">
+      <input class="rv-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search coffees and teas" aria-label="Search">
+      <input type="hidden" name="type" value="product">
+      <button class="btn btn-dark" type="submit">Search</button>
+    </form>
+  </div>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      {%- assign n = 0 -%}
+      <p class="result-count">{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %}</p>
+      <div class="grid" style="margin-bottom:40px">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}{% render 'hm-card', product: item %}{%- assign n = n | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if n == 0 -%}<div class="empty-note">Nothing matched. Try “espresso”, “Peru” or “matcha”, or <a href="/collections/coffee">browse the coffee room</a>.</div>{%- endif -%}
+      {%- if paginate.pages > 1 -%}<div style="text-align:center;margin-bottom:60px">{{ paginate | default_pagination }}</div>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div></div>
+{% schema %}
+{"name":"HM Search","settings":[]}
+{% endschema %}

@@ -1,0 +1,137 @@
+{%- comment -%}
+  Build-your-own Ritual Club. Reads selling plans from each product (Shopify Subscriptions app).
+  With no subscription plans in the store, the builder shows a preview and cannot add to the bag.
+{%- endcomment -%}
+{%- liquid
+  assign plan_count = 0
+  assign club_handles = ''
+  for p in collections.coffee.products
+    assign club_handles = club_handles | append: p.handle | append: '|'
+  endfor
+  for p in collections.tea.products
+    assign club_handles = club_handles | append: p.handle | append: '|'
+  endfor
+  assign club_list = club_handles | split: '|'
+-%}
+<section class="hm-builder" id="build-your-club" aria-labelledby="hmBuilderTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Build Your Own</p><h2 id="hmBuilderTitle">Your Ritual, Your Way</h2></div>
+      <p class="serif-i">Pick your coffee or tea, the grind, how many bags and how often. Members save 10% on every delivery.</p>
+    </div>
+
+    <div class="hm-b-step">
+      <p class="hm-b-label"><span>I.</span> Choose your coffee or tea</p>
+      <div class="hm-b-products" role="radiogroup" aria-label="Coffee or tea">
+        {%- for h in club_list -%}
+          {%- assign p = all_products[h] -%}
+          {%- if p == blank or p.handle == 'grove-reserve-mushroom-coffee' -%}{%- continue -%}{%- endif -%}
+          {%- capture plans -%}{%- for g in p.selling_plan_groups -%}{%- for sp in g.selling_plans -%}{%- assign nm = sp.name | downcase -%}{%- assign w = '' -%}{%- if nm contains '2 week' -%}{%- assign w = '2' -%}{%- elsif nm contains '3 week' -%}{%- assign w = '3' -%}{%- elsif nm contains '4 week' -%}{%- assign w = '4' -%}{%- endif -%}{%- if w != '' -%}{{ w }}:{{ sp.id }},{%- assign plan_count = plan_count | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+          {%- capture vars -%}{%- for v in p.variants -%}{{ v.id }}~{{ v.title | escape }}~{{ v.price }}~{% if v.available %}1{% else %}0{% endif %}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+          <button type="button" class="hm-b-prod{% if forloop.first %} active{% endif %}" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-handle="{{ p.handle }}" data-title="{{ p.title | escape }}" data-variants="{{ vars | strip | escape }}" data-plans="{{ plans | strip }}">
+            <span class="hm-b-img">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.featured_media.alt, widths: '150,300', sizes: '120px' }}{%- endif -%}</span>
+            <span class="hm-b-name">{{ p.title }}</span>
+            <span class="hm-b-price">{{ p.price | money }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="hm-b-opts">
+      <div class="hm-b-step">
+        <p class="hm-b-label"><span>II.</span> Grind or format</p>
+        <div class="seg hm-b-variants" role="radiogroup" aria-label="Grind or format"></div>
+      </div>
+      <div class="hm-b-step">
+        <p class="hm-b-label"><span>III.</span> Bags per delivery</p>
+        <div class="seg hm-b-bags" role="radiogroup" aria-label="Bags per delivery">
+          <button type="button" role="radio" aria-checked="true" class="active" data-bags="1">1 Bag</button>
+          <button type="button" role="radio" aria-checked="false" data-bags="2">2 Bags</button>
+          <button type="button" role="radio" aria-checked="false" data-bags="3">3 Bags</button>
+        </div>
+      </div>
+      <div class="hm-b-step">
+        <p class="hm-b-label"><span>IV.</span> How often</p>
+        <div class="seg hm-b-freq" role="radiogroup" aria-label="Delivery frequency">
+          <button type="button" role="radio" aria-checked="false" data-freq="2">Every 2 Weeks</button>
+          <button type="button" role="radio" aria-checked="true" class="active" data-freq="3">Every 3 Weeks</button>
+          <button type="button" role="radio" aria-checked="false" data-freq="4">Every 4 Weeks</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hm-b-summary" aria-live="polite">
+      <div class="hm-b-sum-copy">
+        <p class="hm-b-sum-title" data-b-title></p>
+        <p class="hm-b-sum-line" data-b-line></p>
+        <p class="hm-b-sum-price"><s data-b-was></s> <b data-b-now></b> <span>per delivery · 10% member saving</span></p>
+      </div>
+      <div class="hm-b-sum-cta">
+        <button type="button" class="btn btn-gold" data-b-add>Add Subscription to Bag</button>
+        <p class="hm-b-note" data-b-note></p>
+      </div>
+    </div>
+    {%- if plan_count == 0 -%}
+      <p class="hm-b-soon serif-i">The Ritual Club opens with the 2027 launch. You can plan your subscription here now; adding it to the bag turns on once subscriptions are set up.</p>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('build-your-club'); if (!root) return;
+  var prods = [].slice.call(root.querySelectorAll('.hm-b-prod'));
+  var vbox = root.querySelector('.hm-b-variants');
+  var state = { prod: prods[0], variant: null, bags: 1, freq: '3' };
+  var money = function (c) { return '$' + (c / 100).toFixed(2); };
+  function pick(group, btn) { group.forEach(function (b) { var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); }); }
+  function variants() {
+    if (!state.prod) return [];
+    return state.prod.getAttribute('data-variants').split('|').filter(Boolean).map(function (s) { var a = s.split('~'); return { id: a[0], title: a[1], price: parseInt(a[2], 10), ok: a[3] === '1' }; });
+  }
+  function plans() {
+    var o = {}; if (!state.prod) return o;
+    state.prod.getAttribute('data-plans').split(',').filter(Boolean).forEach(function (s) { var a = s.split(':'); o[a[0]] = a[1]; });
+    return o;
+  }
+  function renderVariants() {
+    var vs = variants(); vbox.innerHTML = '';
+    var chosen = vs.filter(function (v) { return v.ok; })[0] || vs[0];
+    state.variant = chosen;
+    vs.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+      b.textContent = v.title; b.disabled = !v.ok;
+      var on = chosen && v.id === chosen.id; b.classList.toggle('active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.addEventListener('click', function () { state.variant = v; pick([].slice.call(vbox.children), b); render(); });
+      vbox.appendChild(b);
+    });
+    vbox.parentElement.hidden = vs.length < 2;
+  }
+  function render() {
+    if (!state.prod || !state.variant) return;
+    var was = state.variant.price * state.bags, now = Math.round(was * 0.9);
+    root.querySelector('[data-b-title]').textContent = state.prod.getAttribute('data-title');
+    root.querySelector('[data-b-line]').textContent = state.bags + (state.bags > 1 ? ' bags' : ' bag') + ' · ' + state.variant.title + ' · every ' + state.freq + ' weeks';
+    root.querySelector('[data-b-was]').textContent = money(was);
+    root.querySelector('[data-b-now]').textContent = money(now);
+    var pl = plans(), add = root.querySelector('[data-b-add]'), note = root.querySelector('[data-b-note]');
+    var id = pl[state.freq];
+    add.disabled = !id;
+    note.textContent = id ? 'Skip, pause or cancel anytime before your next delivery.' : 'Subscriptions are not open yet.';
+  }
+  prods.forEach(function (b) { b.addEventListener('click', function () { state.prod = b; pick(prods, b); renderVariants(); render(); }); });
+  [].slice.call(root.querySelectorAll('.hm-b-bags button')).forEach(function (b) { b.addEventListener('click', function () { state.bags = parseInt(b.getAttribute('data-bags'), 10); pick([].slice.call(root.querySelectorAll('.hm-b-bags button')), b); render(); }); });
+  [].slice.call(root.querySelectorAll('.hm-b-freq button')).forEach(function (b) { b.addEventListener('click', function () { state.freq = b.getAttribute('data-freq'); pick([].slice.call(root.querySelectorAll('.hm-b-freq button')), b); render(); }); });
+  root.querySelector('[data-b-add]').addEventListener('click', function () {
+    var id = plans()[state.freq]; if (!id || !state.variant) return;
+    var btn = this; btn.disabled = true;
+    var root_ = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    fetch(root_ + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: parseInt(state.variant.id, 10), quantity: state.bags, selling_plan: parseInt(id, 10) }] }) })
+      .then(function (r) { if (!r.ok) throw new Error('add failed'); window.location.href = root_ + 'cart'; })
+      .catch(function () { btn.disabled = false; root.querySelector('[data-b-note]').textContent = 'That could not be added. Please try again.'; });
+  });
+  renderVariants(); render();
+})();
+</script>
+{% schema %}
+{"name":"HM Club builder","settings":[],"presets":[{"name":"HM Club builder"}]}
+{% endschema %}

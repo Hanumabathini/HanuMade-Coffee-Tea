@@ -1,0 +1,35 @@
+<div class="wrap" style="padding-bottom:var(--sp-sec)">
+  <div class="club-hero">
+    <div class="ch-img">{% render 'hm-ph', file: 'hm-ph-club.webp', alt: 'A mug of coffee resting on a cream knit blanket with coffee beans scattered beside it', w: 1200, h: 800, loading: 'eager', priority: 'high' %}</div>
+    <div class="ch-copy">
+      <p class="eyebrow">Membership</p>
+      <h2>Your Coffee, On Your Calendar</h2>
+      <p>Each delivery is roasted and blended in the USA and shipped to you. There is no merchandise, no filler gift, no swag: only the coffee or tea you chose, arriving as the last bag runs low.</p>
+      <p class="serif-i" style="font-size:18px;color:#4c463a;margin-top:10px">The Ritual Club opens with the 2027 launch. Until then, here is how it will work.</p>
+      <div class="club-rows">
+        <div class="club-row"><b>Member Saving</b><span>10% off every recurring order</span></div>
+        <div class="club-row"><b>Shipping</b><span>$6.95 flat, free at $45+, plus 10% off</span></div>
+        <div class="club-row"><b>Cadence</b><span>Every 2, 3 or 4 weeks, your choice</span></div>
+        <div class="club-row"><b>Control</b><span>Skip, pause or cancel anytime</span></div>
+      </div>
+      <p class="opt-label" style="margin-top:26px">Delivery Rhythm</p>
+      <div class="seg" data-hm-freq><button type="button" data-freq="2">Every 2 Weeks</button><button type="button" data-freq="3" class="active">Every 3 Weeks</button><button type="button" data-freq="4">Every 4 Weeks</button></div>
+      <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-dark" href="/products/no-01-velvet-reserve">Begin with Velvet Reserve</a>
+        <span class="serif-i" data-hm-freq-echo style="font-size:16px;color:#4c463a">Every 3 weeks · 10% saved</span>
+      </div>
+    </div>
+  </div>
+  <div class="how">
+    <p class="eyebrow">How Membership Works</p>
+    <h2>Three Quiet Arrangements</h2>
+    <div class="how-list">
+      <div class="how-row"><span class="n">I.</span><h3>Choose Your Coffee</h3><p>Any coffee or tea in the house can join the club at the member price, roast after roast.</p></div>
+      <div class="how-row"><span class="n">II.</span><h3>Set the Rhythm</h3><p>Every two, three or four weeks. Your coffee or tea is shipped to you on schedule. Shipping is $6.95 flat, free at $45+, plus the club’s 10% off.</p></div>
+      <div class="how-row"><span class="n">III.</span><h3>Skip, Pause, Leave</h3><p>Travelling, overstocked, changing palate: skip a delivery or pause whenever you like. There is no lock-in and no cancellation ritual; the club serves the ritual, not the reverse.</p></div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"HM Ritual Club","settings":[],"presets":[{"name":"HM Ritual Club"}]}
+{% endschema %}

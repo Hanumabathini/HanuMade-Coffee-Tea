@@ -1,0 +1,26 @@
+<div class="wrap" style="padding-bottom:var(--sp-sec)">
+  <div class="club-hero hm-contact">
+    <div class="ch-copy">
+      <p class="eyebrow">Write to the House</p>
+      <h2>Questions, Orders, Wholesale</h2>
+      <p>Send a note and the house will reply by email. For an existing order, include your order number.</p>
+      {%- if page.content != blank -%}<div class="hm-rte">{{ page.content | replace: 'href="/pages/brew-guides"', 'href="/pages/brewing"' | replace: 'href="/pages/about"', 'href="/pages/the-house"' }}</div>{%- endif -%}
+    </div>
+    <div>
+      {%- form 'contact', class: 'co-form hm-form' -%}
+        {%- if form.posted_successfully? -%}<p class="hm-form-ok" role="status">Thank you. Your note has reached the house; we will reply by email.</p>{%- endif -%}
+        {%- if form.errors -%}<p class="co-err" role="alert" style="display:block">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <label class="opt-label" for="ContactName">Name</label>
+        <input class="rv-input" id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+        <label class="opt-label" for="ContactEmail">Email</label>
+        <input class="rv-input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        <label class="opt-label" for="ContactBody">Message</label>
+        <textarea class="rv-input" id="ContactBody" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+        <button class="btn btn-dark" type="submit" style="margin-top:14px">Send</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"HM Contact","settings":[],"presets":[{"name":"HM Contact"}]}
+{% endschema %}

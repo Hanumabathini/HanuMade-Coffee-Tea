@@ -1,0 +1,30 @@
+<div class="view active"><div class="wrap" style="padding-bottom:var(--sp-sec)">
+  <div class="page-head"><p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; Your Bag</p><p class="eyebrow" style="margin-top:22px">Your Bag</p><h1>{% if cart.item_count > 0 %}{{ cart.item_count }} in the Bag{% else %}Your Bag Is Empty{% endif %}</h1></div>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post" class="hm-cart-grid">
+    <div class="hm-cart-items">
+      {%- for item in cart.items -%}
+      {%- assign acc = item.product.metafields.custom.accent_color.value | default: '#C5A059' -%}
+      <div class="cart-item" style="--pc:{{ acc }}">
+        {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: class: 'ci-thumb', alt: '' }}{%- else -%}<span class="ci-thumb hm-ci-swatch" aria-hidden="true"></span>{%- endif -%}
+        <div class="ci-main"><p class="ci-name"><a href="{{ item.url }}">{{ item.product.title }}</a></p><p class="ci-variant">{{ item.variant.title }}</p>
+          <div class="ci-row"><div class="qty sm"><label class="visually-hidden" for="q{{ forloop.index }}" style="position:absolute;left:-9999px">Quantity</label><input id="q{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:56px;text-align:center;border:0;background:transparent"></div><span class="ci-price">{{ item.final_line_price | money }}</span></div>
+          <a class="ci-remove" href="{{ item.url_to_remove }}">Remove</a></div>
+      </div>
+      {%- endfor -%}
+    </div>
+    <div class="hm-cart-sum">
+      {%- assign sub = cart.total_price | divided_by: 100.0 -%}
+      <div class="tier-zone" style="padding:0 0 18px"><p class="tier-msg">{% if sub < 45 %}Add <b>{{ 4500 | minus: cart.total_price | money }}</b> more for <b>free US shipping</b>.{% elsif sub < 75 %}<b>Free US shipping unlocked.</b> Add <b>{{ 7500 | minus: cart.total_price | money }}</b> more for <b>10% off</b>.{% else %}<b>Free US shipping and 10% off unlocked.</b>{% endif %}</p><div class="tier-bar"><div class="tier-fill" style="width:{{ sub | divided_by: 75 | times: 100 | at_most: 100 }}%"></div></div><div class="tier-marks"><span{% if sub >= 45 %} class="hit"{% endif %}>$45 · Free Ship</span><span{% if sub >= 75 %} class="hit"{% endif %}>$75 · 10% Off</span></div></div>
+      <div class="sum-row"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
+      <p class="co-tax-note" style="margin-top:8px">Shipping and sales tax are calculated at checkout. US addresses only.</p>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-line" type="submit" name="update">Update</button><button class="checkout-btn" type="submit" name="checkout" style="flex:1">Checkout</button></div>
+    </div>
+  </form>
+  {%- else -%}
+  <div class="cart-empty" style="padding:40px 0"><span class="serif-i">Your bag is empty: the coffee room awaits.</span> <a class="btn btn-dark" href="/collections/coffee">Browse the Coffees</a></div>
+  {%- endif -%}
+</div></div>
+{% schema %}
+{"name":"HM Cart","settings":[]}
+{% endschema %}

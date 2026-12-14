@@ -1,0 +1,28 @@
+{%- liquid
+  assign map = 'coffee-rich-slow:no-02-noir-espresso,coffee-rich-quick:obsidian-instant-reserve,coffee-bright-slow:sovereign-lot-ethiopia-sidama,coffee-bright-quick:no-01-velvet-reserve,tea-rich-slow:velvet-masala-chai,tea-rich-quick:roasted-hojicha-powder,tea-bright-slow:ceremonial-matcha-shizuoka,tea-bright-quick:imperial-earl-grey' | split: ','
+-%}
+<section class="quiz-sec" id="quiz-anchor">
+  <div class="wrap">
+    <div class="quiz-grid quiz-grid--feature">
+      <div class="quiz-copy">
+        <p class="eyebrow" style="color:var(--gold)">The Taste Quiz</p>
+        <h2>Thirty Seconds to Your Ritual</h2>
+        <p class="lede">Three questions, answered honestly, and we'll suggest the coffee or tea that fits how you like your cup.</p>
+      </div>
+      <div class="quiz-panel" data-hm-quiz>
+        <div class="quiz-progress"><i></i><i></i><i></i></div>
+        <div class="hm-quiz-body"></div>
+        {%- for pair in map -%}
+          {%- assign kv = pair | split: ':' -%}
+          {%- assign p = all_products[kv[1]] -%}
+          {%- assign pd = p.metafields.custom.pdp.value -%}
+          <template data-result="{{ kv[0] }}"><div class="quiz-result"><p class="r-tag">The House Recommends</p><h3>{{ p.title }}</h3><p>{{ pd.note }}: {{ pd.tag | downcase }}, roasted or blended in the USA.</p><p class="r-price">{{ p.price | money }} <span style="font-size:12px;letter-spacing:.13em">{{ pd.size }}</span></p><div class="quiz-actions"><form method="post" action="{{ routes.cart_add_url }}" data-hm-add style="display:contents"><input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button class="btn btn-gold" type="submit">Add to Bag</button></form><a class="btn btn-ghost" href="{{ p.url }}">View It</a><button type="button" class="link-btn" data-quiz-restart>Start Again</button></div></div></template>
+        {%- endfor -%}
+      </div>
+      <figure class="quiz-feature"><img src="{{ 'hm-ph-quiz-cups.webp' | asset_url }}" srcset="{{ 'hm-ph-quiz-cups-480.webp' | asset_url }} 480w, {{ 'hm-ph-quiz-cups-720.webp' | asset_url }} 720w, {{ 'hm-ph-quiz-cups.webp' | asset_url }} 960w, {{ 'hm-ph-quiz-cups-1200.webp' | asset_url }} 1200w" sizes="(max-width: 760px) calc(100vw - 36px), 45vw" alt="Overhead view of a latte with leaf art, a cup of black coffee and a glass jug of tea with a cup of nuts on a warm wooden table" width="1600" height="2000" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM Taste quiz","settings":[{"type":"image_picker","id":"image","label":"Image"}],"presets":[{"name":"HM Taste quiz"}]}
+{% endschema %}

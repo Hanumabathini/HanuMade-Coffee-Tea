@@ -1,0 +1,69 @@
+{%- liquid
+  assign im_d = section.settings.image_desktop
+  if im_d == blank
+    assign im_d = images['hm-hero-desktop-v2.jpg']
+  endif
+  assign im_m = section.settings.image_mobile
+  if im_m == blank
+    assign im_m = images['hm-hero-mobile-v2.jpg']
+  endif
+  assign p_espresso = all_products['no-02-noir-espresso']
+  assign p_matcha = all_products['ceremonial-matcha-shizuoka']
+-%}
+<div class="view active" id="view-home">
+  <section class="hx" aria-labelledby="hx-title">
+    <div class="hx-stage">
+      <div class="hx-zoom">
+        {%- if im_d -%}
+        <picture class="hx-pic">
+          <source media="(max-width: 1180px)" srcset="{{ 'hm-hero-m-640.webp' | asset_url }} 640w, {{ 'hm-hero-m-960.webp' | asset_url }} 960w, {{ 'hm-hero-m-1400.webp' | asset_url }} 1400w" sizes="(max-width: 760px) 100vw, 760px" type="image/webp" width="1728" height="1475">
+          <img src="{{ 'hm-hero-d-1920.webp' | asset_url }}" srcset="{{ 'hm-hero-d-1280.webp' | asset_url }} 1280w, {{ 'hm-hero-d-1920.webp' | asset_url }} 1920w, {{ 'hm-hero-d-2560.webp' | asset_url }} 2560w" sizes="(min-width: 1181px) 100vw, 100vw" width="2560" height="1280" alt="{{ section.settings.alt | default: 'A black bag of Noir Espresso beside a cup of coffee, and a white pouch of Ceremonial Matcha beside a bowl of matcha and a bamboo whisk, on stone slabs in warm window light' | escape }}" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
+        {%- endif -%}
+        <span class="hx-steam" aria-hidden="true"><i></i><i></i></span>
+        {%- if p_espresso -%}
+        <a class="hx-spot hx-spot--a" href="{{ p_espresso.url }}"><i aria-hidden="true"></i><span class="hx-tag"><small>The espresso</small><b>{{ p_espresso.title | split: '·' | last | strip }}</b></span></a>
+        {%- endif -%}
+        {%- if p_matcha -%}
+        <a class="hx-spot hx-spot--b" href="{{ p_matcha.url }}" aria-label="The matcha {{ p_matcha.title | split: '·' | first | strip | escape }}"><i aria-hidden="true"></i><span class="hx-tag"><small>The matcha</small><b>{{ p_matcha.title | split: '·' | first | strip }}</b></span></a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="wrap hx-wrap">
+      <div class="hx-copy">
+        <p class="eyebrow hx-in" style="--d:0">{{ section.settings.eyebrow }}</p>
+        <h1 id="hx-title" class="hx-in" style="--d:1">{{ section.settings.line1 }}<br><em>{{ section.settings.line2 }}</em></h1>
+        <p class="hero-sub hx-in" style="--d:2">{{ section.settings.sub }}</p>
+        <div class="hero-ctas hx-in" style="--d:3">
+          <a class="btn btn-gold" href="{{ section.settings.cta1_link | default: '/collections/all' }}">{{ section.settings.cta1 }}</a>
+          <a class="btn btn-ghost" href="#find-your-cup">{{ section.settings.cta2 }}</a>
+        </div>
+      </div>
+    </div>
+    <a class="hx-cue" href="#find-your-cup" aria-label="Scroll to find your cup"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+  <div class="svc-bar">
+    <div class="wrap">
+      <div><b>Free US Shipping</b><span>On every order of $45 or more</span></div>
+      <div><b>Roasted in the USA</b><span>Packed fresh for your order</span></div>
+      <div><b>Your Grind</b><span>Whole bean or ground, on every coffee page</span></div>
+      <div><b>Shipped in the USA</b><span>United States addresses only</span></div>
+    </div>
+  </div>
+  {%- capture strip -%}Ethiopia <i>·</i> Colombia <i>·</i> Peru <i>·</i> Japan <i>·</i> India <i>·</i> Global Blends <i>·</i> Roasted in the USA <i>·</i> {% endcapture -%}
+  <div class="strip" aria-hidden="true"><span class="strip-in">{{ strip }}{{ strip }}{{ strip }}{{ strip }}</span></div>
+</div>
+{% schema %}
+{"name":"HM Hero","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Coffee & tea · Roasted in the USA"},
+{"type":"text","id":"line1","label":"Headline line 1","default":"Pour yourself"},
+{"type":"text","id":"line2","label":"Headline line 2 (gold)","default":"a slower morning."},
+{"type":"textarea","id":"sub","label":"Intro","default":"Ten coffees and six teas, from cherry-bright Ethiopian to stone-milled matcha. Wander in, pick a mood, and find your cup."},
+{"type":"text","id":"cta1","label":"Primary button","default":"Explore the collection"},
+{"type":"url","id":"cta1_link","label":"Primary button link"},
+{"type":"text","id":"cta2","label":"Secondary button","default":"Find your cup"},
+{"type":"image_picker","id":"image_desktop","label":"Desktop image (2:1)"},
+{"type":"image_picker","id":"image_mobile","label":"Mobile image (about 7:6)"},
+{"type":"text","id":"alt","label":"Image description","default":"A black bag of Noir Espresso beside a cup of coffee, and a white pouch of Ceremonial Matcha beside a bowl of matcha and a bamboo whisk, on stone slabs in warm window light"}],
+"presets":[{"name":"HM Hero"}]}
+{% endschema %}

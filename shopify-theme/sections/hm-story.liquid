@@ -1,0 +1,22 @@
+<section class="story-band">
+  <div class="wrap">
+    <div class="story-grid">
+      {%- if section.settings.image != blank -%}{% render 'hm-img', image: section.settings.image, alt: section.settings.image.alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 50vw' %}{%- else -%}{%- assign _im = all_products['high-altitude-reserve-colombia'].images[1] -%}{%- assign _alt = _im.alt | split: ': ' | last -%}{% render 'hm-img', image: _im, alt: _alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 50vw' %}{%- endif -%}
+      <div>
+        <p class="eyebrow">The House</p>
+        <h2>Coffee at the Centre, Tea at Its Side</h2>
+        <p>HanuMade began as a coffee house. We choose specialty-grade lots from Ethiopia, Colombia and Peru, blend coffees from around the world with restraint, and have every bag roasted in the USA, for peak flavor and consistency. Open a bag and the room fills with it: that aroma is the house standard, and it is checked before anything else.</p>
+        <p>The tea house is the second room of the same house: an Assam masala chai, a bergamot-bright Earl Grey, a malty English Breakfast, a chamomile-ginger for the evening, and two stone-milled Japanese green teas, matcha and hōjicha. Nothing else is sold here: no merchandise, no hardware. Only the bean and the leaf.</p>
+        <div class="story-stats">
+          <div><b>5</b><span>Sourcing regions</span></div>
+          <div><b>16</b><span>Coffees &amp; teas</span></div>
+          <div><b>0</b><span>Merchandise</span></div>
+          <div><b>$45</b><span>Free US shipping</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM Story band","settings":[{"type":"image_picker","id":"image","label":"Image"}],"presets":[{"name":"HM Story band"}]}
+{% endschema %}

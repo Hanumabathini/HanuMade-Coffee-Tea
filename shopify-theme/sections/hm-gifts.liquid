@@ -1,0 +1,136 @@
+{%- comment -%}
+  Gifts: sets built from existing products only. Prices are the live variant prices;
+  the 10% house saving is shown only when the set reaches the existing $75 tier.
+  Set buttons add every item to the bag (whole bean by default where a choice exists).
+{%- endcomment -%}
+{%- liquid
+  assign sets = 'morning|tea|matcha|decaf' | split: '|'
+-%}
+<div class="view active hm-gifts">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="{{ routes.root_url }}">Home</a> &nbsp;/&nbsp; Gifts</p>
+      <p class="eyebrow" style="margin-top:22px">Gifts from the House</p>
+      <h1>Something Worth Unwrapping</h1>
+      <p class="lede">Gift sets made from the coffees and teas already on our shelves, a gift subscription, or a digital gift card. Add a gift note in your bag before checkout.</p>
+    </div>
+
+    <section class="hm-g-sec" aria-labelledby="hmSetsTitle">
+      <div class="sec-head"><div><p class="eyebrow">Gift Sets</p><h2 id="hmSetsTitle">Four Sets, Ready to Give</h2></div><p class="serif-i">Each set uses the same prices as buying the bags separately. Orders of $75 or more save 10%, and orders of $45 or more ship free.</p></div>
+      <div class="hm-g-grid">
+        {%- for s in sets -%}
+          {%- liquid
+            case s
+              when 'morning'
+                assign name = 'Morning Ritual'
+                assign desc = 'Three house blends for the morning: Velvet Reserve, Noir Espresso and Caramel.'
+                assign hs = 'no-01-velvet-reserve,no-02-noir-espresso,no-03-caramel' | split: ','
+              when 'tea'
+                assign name = 'Tea Lover’s'
+                assign desc = 'Three loose-leaf teas: Velvet Masala Chai, Imperial Earl Grey and Midnight Chamomile.'
+                assign hs = 'velvet-masala-chai,imperial-earl-grey,midnight-chamomile-reserve' | split: ','
+              when 'matcha'
+                assign name = 'Coffee & Matcha'
+                assign desc = 'Velvet Reserve for the morning coffee, Ceremonial Matcha for a slower afternoon.'
+                assign hs = 'no-01-velvet-reserve,ceremonial-matcha-shizuoka' | split: ','
+              when 'decaf'
+                assign name = 'Decaf Evenings'
+                assign desc = 'Midnight Decaf and caffeine-free Midnight Chamomile, for the last cup of the day.'
+                assign hs = 'no-04-midnight-decaf,midnight-chamomile-reserve' | split: ','
+            endcase
+            assign sum = 0
+            assign ids = ''
+            assign ok = true
+          -%}
+          <article class="hm-g-card">
+            <div class="hm-g-imgs hm-g-imgs--{{ hs.size }}">
+              {%- for h in hs -%}{%- assign p = all_products[h] -%}{%- if p == blank -%}{%- assign ok = false -%}{%- endif -%}
+                <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 500 | image_tag: loading: 'lazy', alt: p.featured_media.alt, widths: '250,500', sizes: '(max-width: 760px) 45vw, 16vw' }}{%- endif -%}</a>
+              {%- endfor -%}
+            </div>
+            <div class="hm-g-body">
+              <h3>{{ name }}</h3>
+              <p class="serif-i hm-g-desc">{{ desc }}</p>
+              <ul class="hm-g-items">
+                {%- for h in hs -%}{%- assign p = all_products[h] -%}{%- assign v = p.selected_or_first_available_variant -%}
+                  {%- assign sum = sum | plus: v.price -%}
+                  {%- assign ids = ids | append: v.id | append: ',' -%}
+                  <li><a href="{{ p.url }}">{{ p.title }}</a><span>{{ v.title }} · {{ v.price | money }}</span></li>
+                {%- endfor -%}
+              </ul>
+              {%- liquid
+                assign save = 0
+                if sum >= 7500
+                  assign save = sum | times: 10 | divided_by: 100
+                endif
+                assign tot = sum | minus: save
+              -%}
+              <p class="hm-g-price">{% if save > 0 %}<s>{{ sum | money }}</s> {% endif %}<b>{{ tot | money }}</b><span>{% if save > 0 %}10% house saving{% elsif tot >= 4500 %}Free U.S. shipping{% endif %}</span></p>
+              <button type="button" class="btn btn-dark hm-g-add" data-ids="{{ ids }}"{% unless ok %} disabled{% endunless %}>Add Set to Bag</button>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      <p class="hm-g-fine" data-g-msg role="status"></p>
+    </section>
+
+    <section class="hm-g-sec hm-g-two" aria-labelledby="hmGiftSubTitle">
+      <div class="hm-g-panel">
+        <p class="eyebrow">Gift Subscription</p>
+        <h2 id="hmGiftSubTitle">A Few Months of Mornings</h2>
+        <p>Give 3 or 6 months of Ritual Club deliveries, paid upfront. The recipient chooses nothing to manage: coffee or tea arrives on schedule, and the gift ends on its own.</p>
+        <div class="hm-g-terms">
+          <div><b>3 months</b><span>Every 4 weeks · 3 deliveries</span></div>
+          <div><b>6 months</b><span>Every 4 weeks · 6 deliveries</span></div>
+        </div>
+        <p class="serif-i hm-g-soon">Gift subscriptions open with the Ritual Club launch.</p>
+        <a class="btn btn-line" href="/pages/club">See the Ritual Club</a>
+      </div>
+      <div class="hm-g-panel">
+        <p class="eyebrow">Digital Gift Card</p>
+        <h2>Let Them Choose</h2>
+        <p>A digital gift card, sent by email, in $25, $50 or $100. It can be used on any coffee or tea in the house.</p>
+        {%- assign gc = all_products['hanumade-gift-card'] -%}
+        {%- if gc != blank and gc.available -%}
+          <div class="hm-g-gc">{%- for v in gc.variants -%}<a class="btn btn-line" href="{{ gc.url }}?variant={{ v.id }}">{{ v.price | money_without_trailing_zeros }}</a>{%- endfor -%}</div>
+        {%- else -%}
+          <div class="hm-g-gc" aria-label="Gift card amounts"><span>$25</span><span>$50</span><span>$100</span></div>
+          <p class="serif-i hm-g-soon">Gift cards are coming soon.</p>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <section class="hm-g-sec hm-g-corp" aria-labelledby="hmCorpTitle">
+      <div>
+        <p class="eyebrow">Corporate &amp; Group Gifting</p>
+        <h2 id="hmCorpTitle">Gifts for a Team or a Guest List</h2>
+        <p>Ordering for a team, clients or an event? Email <a href="mailto:hello@hanumadecoffee.com?subject=Corporate%20gifting%20inquiry">hello@hanumadecoffee.com</a> with how many gifts you need and what you have in mind, and we will reply with options.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Gift Notes</p>
+        <h2>A Note in Every Gift</h2>
+        <p>Tick “This is a gift” in your bag to add a short message at no extra charge. Shipping and returns details are on the <a href="/pages/shipping-returns">shipping &amp; returns page</a>.</p>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var msg = document.querySelector('[data-g-msg]');
+  var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+  document.querySelectorAll('.hm-g-add').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var ids = b.getAttribute('data-ids').split(',').filter(Boolean);
+      var items = ids.map(function (id) { return { id: parseInt(id, 10), quantity: 1 }; });
+      b.disabled = true;
+      fetch(root + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items }) })
+        .then(function (r) { if (!r.ok) throw new Error('add'); return r.json(); })
+        .then(function () { window.location.href = root + 'cart'; })
+        .catch(function () { b.disabled = false; if (msg) msg.textContent = 'The set could not be added. Please try again.'; });
+    });
+  });
+})();
+</script>
+{% schema %}
+{"name":"HM Gifts","settings":[]}
+{% endschema %}

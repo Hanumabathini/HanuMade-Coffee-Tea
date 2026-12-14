@@ -1,0 +1,17 @@
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Shop by Brew</p><h2>Start with How You Drink It</h2></div>
+      <p class="serif-i">Four ways to the cup, each with the coffees we would reach for, and the numbers to brew them well.</p>
+    </div>
+    <div class="brew-tiles">
+      <a class="brew-tile" href="/pages/brewing#espresso">{%- assign _im = all_products['no-02-noir-espresso'].images[2] -%}{%- assign _alt = _im.alt | split: ': ' | last -%}{% render 'hm-img', image: _im, alt: _alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 25vw' %}<span class="bt-body"><h3>Espresso</h3><p>Noir Espresso, Velvet Reserve</p><span class="bt-go">See the method →</span></span></a>
+      <a class="brew-tile" href="/pages/brewing#pour-over">{%- assign _im = all_products['no-01-velvet-reserve'].images[3] -%}{%- assign _alt = _im.alt | split: ': ' | last -%}{% render 'hm-img', image: _im, alt: _alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 25vw' %}<span class="bt-body"><h3>Pour-Over</h3><p>Sovereign Lot, Andean Lot, Colombia</p><span class="bt-go">See the method →</span></span></a>
+      <a class="brew-tile" href="/pages/brewing#cold">{%- assign _im = all_products['no-05-cold-brew-reserve'].images[3] -%}{%- assign _alt = _im.alt | split: ': ' | last -%}{% render 'hm-img', image: _im, alt: _alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 25vw' %}<span class="bt-body"><h3>Cold &amp; Iced</h3><p>Cold Brew Reserve, Obsidian Instant</p><span class="bt-go">See the method →</span></span></a>
+      <a class="brew-tile" href="/pages/brewing#tea">{%- assign _im = all_products['ceremonial-matcha-shizuoka'].images[2] -%}{%- assign _alt = _im.alt | split: ': ' | last -%}{% render 'hm-img', image: _im, alt: _alt, loading: 'lazy', sizes: '(max-width: 760px) 100vw, 25vw' %}<span class="bt-body"><h3>Tea &amp; Matcha</h3><p>Masala Chai, Earl Grey, Shizuoka Matcha</p><span class="bt-go">See the method →</span></span></a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HM Shop by Brew","settings":[],"presets":[{"name":"HM Shop by Brew"}]}
+{% endschema %}
