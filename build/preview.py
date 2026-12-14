@@ -31,13 +31,13 @@ routes = {
  "shipping-returns":"policy/shipping","faq":"contact","brewing":"guide/brew-compare",
  "origins/blends":"collection/blends","origins/japan":"collection/matcha",
  "origins/india":"collection/tea","origins/colombia":"product/colombia",
- "origins/ethiopia":"product/ethiopia","origins/peru":"product/peru",
+ "origins/ethiopia":"product/ethiopia","origins/peru":"collection/origins",
  "gifts/global-tasting-flight":"collection/all"
 }
 products = {
  "no-01-velvet-reserve":"velvet","no-02-noir-espresso":"noir",
  "no-04-midnight-decaf":"decaf","no-05-cold-brew-reserve":"coldbrew",
- "andean-lot-peru":"peru","high-altitude-reserve-huila":"colombia",
+ "high-altitude-reserve-huila":"colombia",
  "imperial-earl-grey":"earlgrey","velvet-masala-chai":"chai",
  "midnight-chamomile-reserve":"chamomile","ceremonial-uji-matcha":"matcha"
 }
@@ -49,6 +49,8 @@ for folder in ("coffee","tea","brewing","origins","club","gifts","shipping-retur
             target="product/"+products[path.name]
         if path.name=="no-03-caramel-vanilla":
             target="collection/flavored"
+        if path.name=="andean-lot-peru":
+            target="collection/origins"
         url="../"*len(path.parts)+"#/"+target
         (out/path).mkdir(parents=True,exist_ok=True)
         (out/path/"index.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>HanuMade</title><meta http-equiv="refresh" content="0;url={url}"><a href="{url}">Continue to HanuMade</a></html>',encoding="utf-8")

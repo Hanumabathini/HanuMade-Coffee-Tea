@@ -934,10 +934,10 @@ function thumbSrc(f){return A+((IMGW[f]&&IMGW[f]>300)?f.replace('.webp','-240.we
 var CATS=[
  {id:'all',name:'Shop All',img:'velvet-story-morning.webp',blurb:'Every coffee and tea in the HanuMade house — coffee in white bags, tea in kraft.'},
  {id:'coffee',name:'Coffee',img:'noir-story-brewing.webp',blurb:'Nine small-batch coffees in white bags, roasted to order in the USA.'},
- {id:'teas',name:'Tea',img:'chai-brew.webp',blurb:'Six loose-leaf and stone-ground teas in kraft bags, packed fresh for your order.'},
+ {id:'teas',name:'Tea',img:'chai-brew.webp',blurb:'Five loose-leaf and stone-ground teas in kraft bags, packed fresh for your order.'},
  {id:'blends',name:'Signature Blends',img:'velvet-story-bag.webp',blurb:'Our house blends, built for the everyday cup.'},
  {id:'origins',name:'Single Origins',img:'origin-ethiopia.webp',blurb:'One farm region, one character, nothing hidden.'},
- {id:'flavored',name:'Flavored Coffee',img:'caramel-story-bag.webp',blurb:'Dessert-leaning cups, flavored before roasting.'},
+ {id:'flavored',name:'Flavored Coffee',img:'vanilla-story-bag.webp',blurb:'Dessert-leaning cups, flavored before roasting.'},
  {id:'decaf',name:'Decaf & Cold Brew',img:'coldbrew-story-bag.webp',blurb:'Choose water-process decaf or slow-steeped cold brew.'},
  {id:'tea',name:'Loose Leaf Tea',img:'chai-story-bag.webp',blurb:'Loose-leaf teas for slow mornings and quiet evenings.'},
  {id:'matcha',name:'Matcha & Hojicha',img:'matcha-bag.webp',blurb:'Stone-ground Japanese green teas.'},
@@ -956,36 +956,33 @@ function P(id,name,cat,price,size,badge,notes,brew,origin,desc,img,gal,grind){
 var PRODUCTS=[
 P('velvet','Velvet Reserve — Medium Blend','blends',26,'12 oz (340 g)','House Favorite',['Dark chocolate','Toasted hazelnut','Brown sugar'],'Espresso, drip and French press. Forgiving at every ratio; shines with a splash of milk.','A house blend of Central and South American lots, roasted medium so the chocolate leads and the acidity stays soft. This is the cup we built the brand around.',['A balanced medium roast for every morning','Whole bean or ground, roasted to order','12 oz white bag, cream 3×5 in label'],'velvet-story-bag.webp',['velvet-story-bag.webp','velvet-story-origin.webp','velvet-story-roasting.webp','velvet-story-tasting.webp','velvet-story-brewing.webp','velvet-story-morning.webp']),
 P('noir','Noir Espresso — Dark Blend','blends',26,'12 oz (340 g)','House Favorite',['Cocoa nib','Molasses','Smoked caramel'],'Espresso first — pulls a thick, syrupy shot. Also excellent as a bold drip or moka pot cup.','A six-bean dark blend roasted deep for body and crema. Built for milk drinks, brave enough to drink straight.',['Dark, bold and low-acid','Thick crema for lattes and cappuccinos','Whole bean or ground, roasted to order'],'noir-story-bag.webp',['noir-story-bag.webp','noir-story-origin.webp','noir-story-roasting.webp','noir-story-tasting.webp','noir-story-brewing.webp','noir-story-morning.webp']),
-P('caramel','Caramel — Flavored Coffee','flavored',26,'12 oz (340 g)','New Launch',['Salted caramel','Vanilla bean','Toasted sugar'],'Drip and pour-over. Add warm milk for a café-style caramel cup without the syrup.','Medium-roast beans flavored with natural caramel notes before roasting, so the sweetness is in the bean — not on it.',['Naturally flavored, no syrups needed','Medium roast, smooth finish','Whole bean or ground'],'caramel-story-bag.webp',['caramel-story-bag.webp','caramel-story-origin.webp','caramel-story-roasting.webp','caramel-story-tasting.webp','caramel-story-brewing.webp','caramel-story-morning.webp']),
 P('vanilla','French Vanilla — Flavored Coffee','flavored',26,'12 oz (340 g)','New Launch',['French vanilla','Cream','Soft spice'],'Drip, French press and iced coffee. Lovely black, luxurious with cream.','A gentle medium roast layered with French vanilla flavor. The coffee-shop classic, roasted fresh in small batches.',['Naturally flavored vanilla','Smooth, mellow medium roast','Whole bean or ground'],'vanilla-story-bag.webp',['vanilla-story-bag.webp','vanilla-story-origin.webp','vanilla-story-roasting.webp','vanilla-story-tasting.webp','vanilla-story-brewing.webp','vanilla-story-morning.webp']),
 P('decaf','Midnight Decaf — Water Process','decaf',27,'12 oz (340 g)','',['Milk chocolate','Graham','Soft plum'],'Espresso, drip and French press — brew it exactly like your regular coffee.','Decaffeinated with the water process, which removes caffeine with water alone — no chemical solvents. All of the ritual, none of the jitters.',['Water-process decaf, chemical-free','Medium roast, full body','Whole bean or ground'],'decaf-story-bag.webp',['decaf-story-bag.webp','decaf-story-origin.webp','decaf-story-roasting.webp','decaf-story-tasting.webp','decaf-story-brewing.webp','decaf-story-morning.webp']),
 P('coldbrew','Cold Brew Reserve — Coarse','decaf',27,'12 oz (340 g)','New Launch',['Fudge','Cherry','Vanilla'],'Steep coarse grounds in cold water 12–18 hours, strain, pour over ice. Concentrate keeps a week in the fridge.','A blend roasted and ground coarse specifically for slow cold extraction — sweet, heavy and never bitter.',['Coarse grind made for cold brew','Sweet, low-acid concentrate','Whole bean option for home grinding'],'coldbrew-story-bag.webp',['coldbrew-story-bag.webp','coldbrew-story-origin.webp','coldbrew-story-roasting.webp','coldbrew-story-tasting.webp','coldbrew-story-brewing.webp','coldbrew-story-morning.webp']),
 P('ethiopia','Ethiopia Sidama — Single Origin','origins',27,'12 oz (340 g)','House Favorite',['Blueberry','Jasmine','Bergamot'],'Pour-over and drip to let the florals open. Beautiful as a bright espresso for the adventurous.','From the Sidama highlands of Ethiopia, the birthplace of coffee. Natural-processed lots bring berry sweetness and a floral lift no blend can fake.',['Single-origin Sidama, Ethiopia','Light-medium roast','Whole bean or ground'],'ethiopia-story-bag.webp',['ethiopia-story-bag.webp','ethiopia-story-origin.webp','ethiopia-story-roasting.webp','ethiopia-story-tasting.webp','ethiopia-story-brewing.webp','ethiopia-story-morning.webp']),
 P('colombia','Colombia — Single Origin','origins',27,'12 oz (340 g)','',['Caramel','Red apple','Cocoa'],'Drip, pour-over and espresso. The classic all-rounder with a sweet finish.','High-altitude Colombian lots, washed for clarity. Expect the caramel sweetness Colombia is famous for, with a clean cocoa finish.',['Single-origin Colombia','Medium roast','Whole bean or ground'],'colombia-story-bag.webp',['colombia-story-bag.webp','colombia-story-origin.webp','colombia-story-roasting.webp','colombia-story-tasting.webp','colombia-story-brewing.webp','colombia-story-morning.webp']),
-P('peru','Andean Lot Peru — Single Origin','origins',27,'12 oz (340 g)','New Launch',['Toffee','Almond','Orange zest'],'Pour-over and drip; gentle enough for a second cup, interesting enough for the first.','Grown high in the Peruvian Andes and roasted medium-light to keep its toffee sweetness and soft citrus edge.',['Single-origin Peru','Medium-light roast','Whole bean or ground'],'peru-story-bag.webp',['peru-story-bag.webp','peru-label.webp','peru-study.webp','peru-brew.webp','peru-origin2.webp']),
+P('sunrise-surge','Sunrise Surge — Morning Blend','blends',null,'','Lineup Preview',['Morning blend'],'','A morning blend selected for the HanuMade lineup.','Final product details are pending.','field-10.webp',['field-10.webp'],false),
+P('bali-blue','Bali Blue — Single Origin','origins',null,'','Lineup Preview',['Dark chocolate','Warm spice','Full body'],'','Single-origin Bali coffee with a medium-dark roast.','Final product details are pending.','field-10.webp',['field-10.webp'],false),
 P('chai','Masala Chai — Loose Leaf','tea',21,'3 oz (85 g)','House Favorite',['Cardamom','Ginger','Cinnamon','Clove'],'Simmer with milk and a little sugar for a proper chai, or steep strong and finish with steamed milk.','Bold black tea blended with warming spices in the Indian tradition. This is chai the way it is made at home — spiced, milky and unapologetic.',['Loose-leaf black tea with spices','About 35 cups per bag','Caffeine: medium'],'chai-story-bag.webp',['chai-story-bag.webp','chai-label.webp','chai-ingredient.webp','chai-brew.webp','chai-origin2.webp'],false),
 P('earlgrey','Earl Grey — Loose Leaf','tea',21,'3 oz (85 g)','',['Bergamot','Cornflower','Citrus zest'],'Steep 3–4 minutes at 200°F. Plain, with lemon, or as a London Fog with steamed milk and vanilla.','Full-leaf black tea scented with real bergamot oil. Bright, floral and unmistakably Earl Grey.',['Loose-leaf black tea','About 35 cups per bag','Caffeine: medium'],'earlgrey-bag.webp',['earlgrey-bag.webp','earlgrey-label.webp','earlgrey-ingredient.webp','earlgrey-brew.webp','earlgrey-origin2.webp'],false),
-P('english','English Breakfast — Loose Leaf','tea',21,'3 oz (85 g)','',['Malt','Honey','Toasted grain'],'Steep 4 minutes at 212°F. Built for milk and a slow morning; strong enough to wake you up properly.','A hearty blend of black teas in the British breakfast style — malty, rounded and made to take milk beautifully.',['Loose-leaf black tea blend','About 35 cups per bag','Caffeine: medium-high'],'english-bag.webp',['english-bag.webp','english-label.webp','english-study.webp','english-brew.webp','english-origin2.webp'],false),
 P('chamomile','Chamomile Ginger — Herbal Tea','tea',21,'3 oz (85 g)','',['Chamomile flower','Fresh ginger','Lemon myrtle'],'Steep 5 minutes at 200°F, any time you want the day to slow down. Naturally caffeine-free.','Whole chamomile flowers with ginger and lemon myrtle — floral first, with a gentle warmth at the finish. Our evening ritual tea.',['Caffeine-free herbal blend','About 35 cups per bag','Whole flowers, not dust'],'chamomile-bag.webp',['chamomile-bag.webp','chamomile-label.webp','chamomile-ingredient.webp','chamomile-brew.webp','chamomile-study.webp'],false),
 P('matcha','Matcha Shizuoka — Ceremonial','matcha',26,'1 oz (28 g)','House Favorite',['Sweet grass','Umami','White chocolate'],'Whisk 1 tsp with 175°F water until frothy, or blend into milk for a matcha latte.','Ceremonial-grade matcha from Shizuoka, Japan, stone-ground for a vivid green and a naturally sweet, umami-rich cup. About 14 servings per bag at 2 g each.',['Ceremonial grade, Shizuoka','Stone-ground green tea','About 14 servings at 2 g each'],'matcha-bag.webp',['matcha-bag.webp','matcha-label.webp','matcha-ingredient.webp','matcha-brew.webp','matcha-origin2.webp'],false),
 P('hojicha','Hōjicha Powder — Roasted Green Tea','matcha',26,'3 oz (85 g)','New Launch',['Toasted nuts','Caramel','Cocoa husk'],'Whisk with hot water like matcha, or stir into warm milk for a roasted hojicha latte. Low caffeine, evening-friendly.','Japanese green tea roasted until it turns warm brown and toasty, then ground to a fine powder. Cozy, nutty and naturally low in caffeine.',['Roasted green tea powder','Naturally low caffeine','Latte-ready'],'hojicha-bag.webp',['hojicha-bag.webp','hojicha-label.webp','hojicha-study.webp','hojicha-brew.webp','hojicha-origin2.webp'],false)
 ];
 var ALL=PRODUCTS;
+function priced(p){return !!p&&Number.isFinite(p.price)&&p.price>0;}
 var byId={};ALL.forEach(function(p){byId[p.id]=p});
 
 var WHY={
  velvet:'Our house medium roast — chocolate first, acidity soft — so it forgives any brewer and still tastes like the brand we built around it.',
  noir:'A six-bean dark blend roasted deep for body and crema: the espresso that carries milk drinks without disappearing.',
- caramel:'Flavored before roasting, not syruped after — the caramel is in the bean, so the cup stays clean to the last sip.',
  vanilla:'A gentle medium roast layered with French vanilla: the coffee-shop classic, roasted fresh instead of shelved.',
  decaf:'Water-process decaf removes caffeine with water alone, so the evening cup keeps its body and loses the jitters.',
  coldbrew:'Roasted and ground coarse for slow cold extraction — sweet, heavy concentrate that is never bitter.',
  ethiopia:'Natural-processed Sidama lots bring blueberry sweetness and a floral lift no blend can fake.',
  colombia:'High-altitude washed lots for clarity: the caramel sweetness Colombia is famous for, with a clean cocoa finish.',
- peru:'Andean lots roasted medium-light to keep toffee sweetness and a soft citrus edge — gentle, never dull.',
  chai:'Bold black tea with warming spices, blended for simmering with milk the way chai is made at home.',
  earlgrey:'Full-leaf black tea scented with real bergamot oil — bright and floral, plain, with lemon, or as a London Fog.',
- english:'A hearty breakfast blend built to take milk beautifully and still wake you up properly.',
  chamomile:'Whole chamomile flowers with ginger and lemon myrtle — floral first, gentle warmth at the finish, caffeine-free.',
  matcha:'Ceremonial-grade Shizuoka matcha, stone-ground for vivid green and natural umami sweetness.',
  hojicha:'Green tea roasted until warm brown and toasty, then ground fine — cozy, nutty, naturally low in caffeine.',
@@ -993,16 +990,13 @@ var WHY={
 var PARAMS={
  velvet:'Dose 18 g · Water 200°F · Ratio 1:16 · Grind medium (drip) / fine (espresso)',
  noir:'Dose 18 g in, 36 g out · Water 200°F · 25–30 sec extraction · Grind fine',
- caramel:'Dose 20 g · Water 200°F · Ratio 1:15 · Grind medium · Lovely with warm milk',
  vanilla:'Dose 20 g · Water 200°F · Ratio 1:15 · Grind medium · Try it iced',
  decaf:'Dose 18 g · Water 200°F · Ratio 1:16 · Brew exactly like regular coffee',
  coldbrew:'1 part coarse grounds : 8 parts cold water · Steep 12–18 hrs · Strain, serve over ice',
  ethiopia:'Dose 20 g · Water 205°F · Ratio 1:16 · Grind medium-fine · Pour-over lets florals open',
  colombia:'Dose 20 g · Water 200°F · Ratio 1:16 · Grind medium · Drip, pour-over or espresso',
- peru:'Dose 20 g · Water 202°F · Ratio 1:16 · Grind medium-fine',
  chai:'1 tbsp per cup · Simmer 5 min with milk + a little sugar · Strain',
  earlgrey:'1 tsp per cup · Water 200°F · Steep 3–4 min · Lemon or steamed milk',
- english:'1 tsp per cup · Water 212°F · Steep 4 min · Built for milk',
  chamomile:'1 tbsp per cup · Water 200°F · Steep 5 min · Caffeine-free, any hour',
  matcha:'1 tsp (2 g) · Water 175°F · Whisk in a W motion until frothy · 14 servings per pouch',
  hojicha:'1 tsp per cup · Water 185°F · Whisk or stir · Latte-ready, low caffeine',
@@ -1041,6 +1035,7 @@ function addToCart(item,open){
  if(open!==false)openDrawer('cart');
 }
 function quickAdd(id){
+ if(!priced(byId[id]))return;
  var p=byId[id],meta=p.size+(p.grind?' · Whole Bean':'');
  addToCart({key:id+'|'+meta,id:id,name:p.name,meta:p.size+(p.grind?' · Whole Bean':''),price:p.price,qty:1,img:p.img});
 }
@@ -1190,7 +1185,7 @@ $('#siteFooter').innerHTML=
 '<div><h4>Explore</h4><a data-go="home">Home</a><a href="blog/index.html">Journal</a><button id="footSearch">Search</button><a data-go="finder">Find your cup</a><a data-go="shelf">My shelf</a><a data-go="guide:brew-compare">Brew guide</a><a data-go="about">Our Story</a>'+
 '<a data-go="policy:terms">Terms of Service</a><a data-go="policy:privacy">Privacy Policy</a>'+
 '<a data-go="policy:returns">Return &amp; Refund Policy</a><a data-go="policy:shipping">Shipping Policy</a></div>'+
-'<div><h4>Shop</h4><a data-go="collection:coffee">Coffee · 9</a><a data-go="collection:teas">Tea · 6</a><a data-go="collection:all">Shop All · 15</a><a data-go="subscriptions">Subscriptions</a>'+
+'<div><h4>Shop</h4><a data-go="collection:coffee">Coffee · 9</a><a data-go="collection:teas">Tea · 5</a><a data-go="collection:all">Shop All · 14</a><a data-go="subscriptions">Subscriptions</a>'+
 '<a data-go="bundle">Build your bundle</a><a data-go="bulk">Business Inquiry</a><a data-go="contact">Contact</a><a data-go="account">Account</a></div>'+
 '<div><h4>Get in touch</h4><p>Questions about an order, a subscription or wholesale?</p>'+
 '<a href="mailto:hello@hanumadecoffee.com">hello@hanumadecoffee.com</a>'+
@@ -1218,7 +1213,7 @@ function openSearch(){
   var q=inp.value.trim().toLowerCase();
   var list=q?ALL.filter(function(p){return (p.name+' '+catName(p.cat)+' '+(fam(p)==='coffee'?'coffee':'tea')+' '+p.notes.join(' ')).toLowerCase().indexOf(q)>-1})
    :['velvet','noir','ethiopia','colombia','chai','matcha','earlgrey','hojicha'].map(function(id){return byId[id]});
-  function row(p){return '<button class="sresult" data-go="product:'+p.id+'"><img src="'+thumbSrc(p.img)+'" alt=""><div style="flex:1"><b>'+esc(p.name)+'</b><div style="color:var(--mut);font-size:14.5px">'+catName(p.cat)+' · '+p.size+' · '+bagWord(p)+'</div></div><b>'+money(p.price)+'</b></button>'}
+  function row(p){return '<button class="sresult" data-go="product:'+p.id+'"><img src="'+thumbSrc(p.img)+'" alt=""><div style="flex:1"><b>'+esc(p.name)+'</b><div style="color:var(--mut);font-size:14.5px">'+catName(p.cat)+(priced(p)?' · '+p.size+' · '+bagWord(p):' · Lineup Preview')+'</div></div><b>'+(priced(p)?money(p.price):'Price pending')+'</b></button>'}
   var coffees=list.filter(function(p){return fam(p)==='coffee'}),teas=list.filter(function(p){return fam(p)==='tea'});
   $('#searchRes').innerHTML=(q&&!list.length?'<p style="padding:30px 4px;color:var(--mut)">Nothing found for “'+esc(q)+'”. Try “coffee”, “tea” or “decaf”.</p>':
    '<p style="padding:22px 4px 4px;color:var(--mut);font-size:14.5px">'+(q?list.length+' result'+(list.length===1?'':'s'):'House favorites — coffee and tea, kept apart')+'</p>')+
@@ -1244,6 +1239,7 @@ function flightCard(p){
  '<p>'+p.notes.map(esc).join(' · ')+'</p><a class="under" data-go="product:'+p.id+'">Explore flight · '+money(p.price)+' ↗</a></div></article>';
 }
 function cardHTML(p){
+ if(!priced(p))return '<article class="card reveal"><div class="ph" style="display:grid;place-items:center;background:#eee3d3;color:#462a20;min-height:180px"><span class="eyebrow">HanuMade Coffee · Lineup Preview</span></div><h3>'+esc(p.name)+'</h3><div class="sub">'+p.notes.map(esc).join(' · ')+'</div><button class="btn ghost" data-go="product:'+p.id+'">View details</button></article>';
  if(p.noSub)return flightCard(p);
  var sub=(p.price*0.85);
  var altImg=p.gal.length===6?p.gal[4]:p.id==='chamomile'?p.gal[4]:p.gal[2];
@@ -1280,8 +1276,8 @@ function eduCardsHTML(){
 function homeHTML(){
  var slides=[
   ['collection:coffee','field-10.webp','Roasted to order in the USA','Made for <em>you.</em>','Your order starts the roast. We seal each bag fresh and send it straight to your door.','Shop coffee','Coffee','A slow pour of coffee into a glass carafe in morning light'],
-  ['collection:teas','brew-ritual.webp','Loose leaf & stone-ground tea','Time for <em>tea.</em>','Six teas, from spiced masala chai to the delicate green of Shizuoka matcha.','Shop tea','Tea','A bamboo whisk in a bowl of vivid green matcha'],
-  ['collection:origins','field-01.webp','Ethiopia · Colombia · Peru','A taste of <em>place.</em>','Three single origins. Explore the fruit, the people behind the harvest and the flavors in your cup.','Shop single origins','Origins','A shaded path through coffee trees and misty hills']
+  ['collection:teas','brew-ritual.webp','Loose leaf & stone-ground tea','Time for <em>tea.</em>','Five teas, from spiced masala chai to the delicate green of Shizuoka matcha.','Shop tea','Tea','A bamboo whisk in a bowl of vivid green matcha'],
+  ['collection:origins','field-01.webp','Ethiopia · Colombia · Bali','A taste of <em>place.</em>','Three single origins. Explore the fruit, the people behind the harvest and the flavors in your cup.','Shop single origins','Origins','A shaded path through coffee trees and misty hills']
  ];
  return '<section class="hero" id="hero" aria-label="Featured collections" aria-roledescription="carousel">'+slides.map(function(s,i){
    return '<div class="hslide'+(i===0?' on':'')+'"><img class="panorama"'+ss(s[1],'(max-width:760px) 130vw, 100vw')+' alt="'+s[7]+'" '+(i?'fetchpriority="low"':'fetchpriority="high"')+'>'+
@@ -1362,7 +1358,7 @@ function collConfig(catId){
  function byCat(list,c){return list.filter(function(p){return p.cat===c})}
  var conf={
   all:{title:'Shop All',hero:'velvet-story-origin.webp',groups:true,
-    chips:[['all','All 15',PRODUCTS],['coffee','Coffee · white bags',coffee],['tea','Tea · kraft bags',tea]]},
+    chips:[['all','All '+PRODUCTS.length,PRODUCTS],['coffee','Coffee · white bags',coffee],['tea','Tea · kraft bags',tea]]},
   coffee:{title:'The Coffee House',hero:'story-roastery.webp',
     chips:[['all','All Coffee',coffee],['blends','Signature Blends',byCat(coffee,'blends')],['origins','Single Origins',byCat(coffee,'origins')],['flavored','Flavored Coffee',byCat(coffee,'flavored')],['decaf','Decaf & Cold Brew',byCat(coffee,'decaf')]]},
   teas:{title:'The Tea House',hero:'chai-brew.webp',
@@ -1379,7 +1375,7 @@ function collConfig(catId){
 }
 function collectionHTML(catId){
  var c=collConfig(catId);
- var banner={blends:'velvet-story-roasting.webp',origins:'ethiopia-story-origin.webp',flavored:'vanilla-story-tasting.webp',decaf:'coldbrew-story-morning.webp',tea:'english-study.webp',matcha:'brew-ritual.webp'};
+ var banner={blends:'velvet-story-roasting.webp',origins:'ethiopia-story-origin.webp',flavored:'vanilla-story-tasting.webp',decaf:'coldbrew-story-morning.webp',tea:'chai-brew.webp',matcha:'brew-ritual.webp'};
  var body='<div class="wrap"><div class="collhead"><img class="collectionPhoto"'+ss(banner[catId]||c.hero,'100vw')+' alt="" fetchpriority="high"><p class="crumb" style="padding-top:0"><a data-go="home">Home</a> / '+c.title+'</p>'+
   '<h1>'+(c.preset==='all'?c.title:catName(c.preset))+'</h1><p class="blurb">'+(c.preset==='all'?c.blurb:'Explore the tasting notes and brew guide for each selection.')+'</p></div>'+
   '<div class="toolbar"><button class="filterbtn" id="filterBtn" aria-expanded="false" aria-controls="filterPanel">'+
@@ -1400,8 +1396,8 @@ function initCollection(catId){
  var state={filter:c.preset,sort:'featured'};
  function sorted(list){
   var l=list.slice();
-  if(state.sort==='low')l.sort(function(a,b){return a.price-b.price});
-  if(state.sort==='high')l.sort(function(a,b){return b.price-a.price});
+  if(state.sort==='low')l.sort(function(a,b){return (a.price??Infinity)-(b.price??Infinity)});
+  if(state.sort==='high')l.sort(function(a,b){return (b.price??-Infinity)-(a.price??-Infinity)});
   if(state.sort==='name')l.sort(function(a,b){return a.name.localeCompare(b.name)});
   return l;
  }
@@ -1419,9 +1415,10 @@ function initCollection(catId){
    var teas=sorted(list.filter(function(p){return fam(p)==='tea'}));
    $('#collGrid').innerHTML=
     '<div class="famhead" style="margin-top:6px"><h2>The Coffee House</h2><span>9 coffees · white bags</span><span class="rule"></span></div>'+gridHTML(coffees)+
-    '<div class="famhead"><h2>The Tea House</h2><span>6 teas · kraft bags</span><span class="rule"></span></div>'+gridHTML(teas);
+    '<div class="famhead"><h2>The Tea House</h2><span>5 teas · kraft bags</span><span class="rule"></span></div>'+gridHTML(teas);
   }else{
    $('#collGrid').innerHTML=gridHTML(sorted(list));
+   if(catId==='coffee'||catId==='origins')$('#collGrid').insertAdjacentHTML('beforeend','<p class="sub" style="margin:24px 0">Coming soon: Indian Monsooned Malabar · Single origin.</p>');
   }
   prepareControls();
  }
@@ -1440,6 +1437,7 @@ function initCollection(catId){
 var pdpState={};
 function productHTML(id){
  var p=byId[id]||PRODUCTS[0];
+ if(!priced(p))return '<section class="block"><div class="wrap"><p class="eyebrow">HanuMade Coffee · Lineup Preview</p><h1>'+esc(p.name)+'</h1><p>'+esc(p.origin)+'</p><p>'+p.notes.map(esc).join(' · ')+'</p><p>Price, pack details, and ordering are not available in this preview.</p><button class="btn ghost" data-go="collection:coffee">Back to coffee</button></div></section>';
  pdpState={id:p.id,grind:p.grind?'Whole Bean':'Standard',qty:1,plan:'once',img:0};
  var sub=p.price*0.85;
  var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&fam(x)===fam(p)&&x.cat===p.cat})
@@ -1598,8 +1596,8 @@ function subsHTML(){
  '<p>Pick any coffee or tea, choose a delivery pack, and set your frequency — every 2, 3 or 4 weeks. Swap products, pause or cancel anytime.</p></div>'+
  '<div class="formcard" style="margin-top:48px"><div class="frow">'+
  '<div class="field"><label for="subProduct">Your coffee or tea</label><select id="subProduct">'+
- '<optgroup label="The Coffee House — white bags">'+PRODUCTS.filter(function(p){return fam(p)==='coffee'}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' — '+money(p.price)+'</option>'}).join('')+'</optgroup>'+
- '<optgroup label="The Tea House — kraft bags">'+PRODUCTS.filter(function(p){return fam(p)==='tea'}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' — '+money(p.price)+'</option>'}).join('')+'</optgroup></select></div>'+
+ '<optgroup label="The Coffee House — white bags">'+PRODUCTS.filter(function(p){return priced(p)&&fam(p)==='coffee'} ).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' — '+money(p.price)+'</option>'}).join('')+'</optgroup>'+
+ '<optgroup label="The Tea House — kraft bags">'+PRODUCTS.filter(function(p){return priced(p)&&fam(p)==='tea'} ).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' — '+money(p.price)+'</option>'}).join('')+'</optgroup></select></div>'+
  '<div class="field"><label for="subFreq">Delivery frequency</label><select id="subFreq"><option>Every 2 weeks</option><option selected>Every 3 weeks</option><option>Every 4 weeks</option></select></div></div>'+
  '<div class="field" id="subGrindWrap"><label>Grind</label><div class="pills" id="subGrind"><button class="on" data-sg="Whole Bean">Whole Bean</button><button data-sg="Ground">Ground</button></div></div>'+
  '<p style="color:var(--mut);font-size:15px">Prices below update with your pick. Subscription price is 15% below the one-time price, every delivery.</p></div>'+
@@ -1644,7 +1642,7 @@ function bundleHTML(){
  '<p>Pick 2 to 4 favorites. Save 10% on 2, 12% on 3, 15% on 4 — your own house blend of a box.</p></div></div>'+
  '<section class="block"><div class="wrap"><p class="center" style="color:var(--mut);margin-bottom:36px">Tap a product to add it to your bundle — mix coffee and tea, or stay in one house. Coffees ship whole bean unless you tell us otherwise at checkout notes.</p>'+
  '<div class="famhead" style="margin-top:6px"><h2>The Coffee House</h2><span>White bags</span><span class="rule"></span></div>'+
- '<div class="grid4" id="bundleGridCoffee">'+PRODUCTS.filter(function(p){return fam(p)==='coffee'}).map(function(p){
+ '<div class="grid4" id="bundleGridCoffee">'+PRODUCTS.filter(function(p){return priced(p)&&fam(p)==='coffee'} ).map(function(p){
    return '<article class="card pick" data-pick="'+p.id+'"><div class="ph"><span class="check">✓</span>'+
    (p.badge?'<span class="badge'+(p.badge==='New Launch'?' gold':'')+'">'+p.badge+'</span>':'')+
    '<img'+ss(p.img,'(max-width:760px) 46vw, 320px')+' alt="'+esc(p.name)+' loading="lazy"></div>'+
@@ -1652,7 +1650,7 @@ function bundleHTML(){
    '<button class="btn ghost" style="width:100%" data-pickbtn="'+p.id+'">Add to Bundle</button></article>';
  }).join('')+'</div>'+
  '<div class="famhead"><h2>The Tea House</h2><span>Kraft bags</span><span class="rule"></span></div>'+
- '<div class="grid4" id="bundleGridTea">'+PRODUCTS.filter(function(p){return fam(p)==='tea'}).map(function(p){
+ '<div class="grid4" id="bundleGridTea">'+PRODUCTS.filter(function(p){return priced(p)&&fam(p)==='tea'} ).map(function(p){
    return '<article class="card pick" data-pick="'+p.id+'"><div class="ph"><span class="check">✓</span>'+
    (p.badge?'<span class="badge'+(p.badge==='New Launch'?' gold':'')+'">'+p.badge+'</span>':'')+
    '<img'+ss(p.img,'(max-width:760px) 46vw, 320px')+' alt="'+esc(p.name)+' loading="lazy"></div>'+
@@ -1727,7 +1725,7 @@ function aboutHTML(){
  <div class="letter"><p class="eyebrow">A note from the founder</p>
  <h2>Your order starts the roast.</h2>
  <p>We roast to order in the USA. Your bag doesn’t exist until you ask for it. Then our roasting partner roasts your coffee, seals it fresh and sends it on its way.</p>
- <p>Nine coffees, six teas. Each chosen for a reason, each label telling you what’s inside. Coffee in white, tea in kraft. Whole bean or ground, depending on how you brew.</p>
+ <p>Nine coffees, five teas. Each chosen for a reason, each label telling you what’s inside. Coffee in white, tea in kraft. Whole bean or ground, depending on how you brew.</p>
  <p>The name is the promise. Made for you, not mass-made for everyone. A slower morning, done properly, every single order.</p>
  <p>That’s how it started. That’s why it exists.</p><img class="signature" src="assets/hanumade-moka.webp" alt="HanuMade Coffee"></div>
  ${fieldGuide()}
@@ -1828,7 +1826,7 @@ var GUIDES={
   '<p>Every HanuMade coffee ships whole bean or ground — whole bean keeps flavor longest, ground is ready the morning it arrives.</p>'+
   '<h2>Water temperature</h2><p>Use water just off the boil: <b>200–205°F</b> for most coffees. Boiling water scorches delicate origins like Ethiopia Sidama; water that has sat cooling under-extracts and tastes flat. No thermometer? Boil, then wait 30 seconds.</p>'+
   '<h2>Ratio — the field log</h2><div class="logbox">Dose · 20 g coffee (about 3 tbsp)<br>Water · 320 g (about 11 oz)<br>Ratio · 1:16<br>Time · 3–4 minutes total</div>'+
-  '<p>That 1:16 starting point works for Velvet Reserve, Colombia, Peru and Ethiopia. For a stronger cup, move to 1:15 before you change anything else. Cold Brew Reserve is the exception: 1 part coarse grounds to 8 parts cold water, steeped 12–18 hours.</p>'+
+  '<p>That 1:16 starting point works for Velvet Reserve, Colombia and Ethiopia. For a stronger cup, move to 1:15 before you change anything else. Cold Brew Reserve is the exception: 1 part coarse grounds to 8 parts cold water, steeped 12–18 hours.</p>'+
   '<h2>One dial at a time</h2><ul><li>Bitter, dry, harsh → coarser grind or cooler water.</li><li>Sour, salty, thin → finer grind or hotter water.</li><li>Good but weak → more coffee (1:15), same grind.</li><li>Good but heavy → less coffee (1:17), same grind.</li></ul>'},
  'read-label':{t:'How to Read Our Label',kick:'Brew Guide · The Label',img:'velvet-story-bag.webp',pos:'50% 42%',
   intro:'Every HanuMade bag carries one cream label with everything that matters on it — no fine-print games. Here is how to read it in ten seconds.',
@@ -1846,7 +1844,7 @@ var GUIDES={
   body:'<h2>Coffee, compared</h2>'+
   '<table><tr><th>Method</th><th>Grind</th><th>Water</th><th>Time</th><th>The cup</th></tr>'+
   '<tr><td>Espresso</td><td>Fine</td><td>200°F</td><td>25–30 sec</td><td>Syrupy, intense — Noir Espresso territory</td></tr>'+
-  '<tr><td>Pour-over</td><td>Medium-fine</td><td>202–205°F</td><td>3–4 min</td><td>Bright, floral — Ethiopia and Peru shine</td></tr>'+
+  '<tr><td>Pour-over</td><td>Medium-fine</td><td>202–205°F</td><td>3–4 min</td><td>Bright, floral — Ethiopia shines</td></tr>'+
   '<tr><td>Drip</td><td>Medium</td><td>200°F</td><td>4–6 min</td><td>Balanced, forgiving — Velvet Reserve daily</td></tr>'+
   '<tr><td>French press</td><td>Coarse</td><td>200°F</td><td>4 min</td><td>Heavy, round, chocolate-forward</td></tr>'+
   '<tr><td>Cold brew</td><td>Extra coarse</td><td>Cold</td><td>12–18 hrs</td><td>Sweet, low-acid concentrate over ice</td></tr></table>'+
@@ -1854,7 +1852,6 @@ var GUIDES={
   '<table><tr><th>Tea</th><th>Dose</th><th>Water</th><th>Time</th></tr>'+
   '<tr><td>Masala Chai</td><td>1 tbsp</td><td>Simmer with milk</td><td>5 min</td></tr>'+
   '<tr><td>Earl Grey</td><td>1 tsp</td><td>200°F</td><td>3–4 min</td></tr>'+
-  '<tr><td>English Breakfast</td><td>1 tsp</td><td>212°F</td><td>4 min</td></tr>'+
   '<tr><td>Chamomile Ginger</td><td>1 tbsp</td><td>200°F</td><td>5 min</td></tr>'+
   '<tr><td>Matcha Shizuoka</td><td>1 tsp (2 g)</td><td>175°F</td><td>Whisk until frothy</td></tr>'+
   '<tr><td>Hōjicha Powder</td><td>1 tsp</td><td>185°F</td><td>Whisk or stir</td></tr></table>'+
@@ -1892,7 +1889,7 @@ function decodeCart(str){
  try{
   var json=decodeURIComponent(escape(atob(str.replace(/-/g,'+').replace(/_/g,'/'))));
   var arr=JSON.parse(json);if(!Array.isArray(arr))return [];
-  return arr.filter(function(i){return i&&!String(i.id).startsWith('sample-')&&typeof i.name==='string'&&isFinite(i.price)&&i.price>=0&&i.price<10000}).map(function(i){
+  return arr.filter(function(i){return i&&(priced(byId[i.id])||(i.id==='bundle'&&typeof i.key==='string'&&i.key.startsWith('bundle|')&&i.key.slice(7).split(',').every(function(id){return priced(byId[id])})))&&typeof i.name==='string'&&isFinite(i.price)&&i.price>=0&&i.price<10000}).map(function(i){
    return{key:String(i.key||i.name),id:String(i.id||''),name:String(i.name).slice(0,120),meta:String(i.meta||'').slice(0,160),
    price:Math.round(i.price*100)/100,qty:Math.max(1,Math.min(24,parseInt(i.qty,10)||1)),
    img:Object.hasOwn(IMGW,i.img)?i.img:'velvet-story-bag.webp'};
@@ -1928,6 +1925,9 @@ var routeCleanup;
 function go(r,push){
  if(routeCleanup){routeCleanup();routeCleanup=null}
  if(r==='collection:samples'||r==='samples'||r.indexOf('product:sample-')===0)r='collection:all';
+ if(r==='product:caramel')r='collection:flavored';
+ if(r==='product:peru')r='collection:origins';
+ if(r==='product:english')r='collection:teas';
  if(r.indexOf('product:')===0&&!Object.hasOwn(byId,r.slice(8)))r='collection:all';
  if(r.indexOf('guide:')===0&&!Object.hasOwn(GUIDES,r.slice(6)))r='guide:brew-compare';
  if(r.indexOf('policy:')===0&&!Object.hasOwn(POLICIES,r.slice(7)))r='contact';
@@ -1937,7 +1937,7 @@ function go(r,push){
  else if(view==='finder'){app.innerHTML=finder();initFinder()}
  else if(view==='shelf'){app.innerHTML=shelfPage()}
  else if(view==='collection'){app.innerHTML=collectionHTML(arg||'all');initCollection(arg||'all')}
- else if(view==='product'){app.innerHTML=productHTML(arg);initProduct(arg);initStory(byId[arg])}
+ else if(view==='product'){app.innerHTML=productHTML(arg);if(priced(byId[arg])){initProduct(arg);initStory(byId[arg])}}
  else if(view==='subscriptions'){app.innerHTML=subsHTML();initSubs()}
  else if(view==='bundle'){app.innerHTML=bundleHTML();initBundle()}
  else if(view==='bulk'){app.innerHTML=bulkHTML();mailForm('#bulkForm',function(fd){return 'Wholesale inquiry — '+(fd.get('biz')||'HanuMade')})}

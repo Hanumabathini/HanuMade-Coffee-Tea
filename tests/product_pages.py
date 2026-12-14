@@ -12,6 +12,11 @@ with sync_playwright() as pw:
         count=page.evaluate("""async()=>{
           for(const p of ALL){
             go('product:'+p.id,false);
+            if(!priced(p)){
+              if(document.querySelector('#pdpAdd, #stickyAdd, #pdpPrice')||!document.querySelector('h1').textContent.includes(p.name))throw Error(p.id+' must be preview-only');
+              if(document.documentElement.scrollWidth>innerWidth)throw Error(p.id+' width');
+              continue;
+            }
             if(p.noSub){
               const links=[...document.querySelectorAll('.flightList a')];
               if(links.length!==4 || links.some((a,i)=>byId[a.dataset.go.split(':')[1]].img!==p.gal[i+1]))throw Error(p.id+' contents');
@@ -34,6 +39,8 @@ with sync_playwright() as pw:
             if(r.bottom>innerHeight||r.bottom<0||document.elementFromPoint(r.x+10,r.y+10)!==$('#stickyAdd'))throw Error(p.id+' obstructed');
             if(document.documentElement.scrollWidth>innerWidth)throw Error(p.id+' width');
           }
+          if(PRODUCTS.filter(p=>fam(p)==='coffee').length!==9||PRODUCTS.filter(p=>fam(p)==='tea').length!==5)throw Error('catalog counts');
+          if(['caramel','peru','english'].some(id=>Object.hasOwn(byId,id)))throw Error('retired SKU');
           return ALL.length;
         }""")
         print(width,count,'products OK')

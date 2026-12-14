@@ -20,7 +20,7 @@ Before selling, connect a trusted commerce service. Validate product IDs, option
 
 The optional checks in tests use Python Playwright with Microsoft Edge and a running preview on port 8174. From the project root run python tests/verify_preview.py and python tests/shopping.py. They inspect the ZIP, navigate layouts and compatibility pages, and exercise product galleries and guest shopping. They do not send messages or take payment.
 
-Run python tests/menu.py for desktop and mobile navigation, python tests/ritual.py for the flavor finder and local shelf, and python tests/product_pages.py for the 15 product layouts, quantity controls and mobile bottom bar. The shelf uses local browser storage. The four generated editorial images are illustrative.
+Run python tests/menu.py for desktop and mobile navigation, python tests/ritual.py for the flavor finder and local shelf, and python tests/product_pages.py for the product layouts, quantity controls and mobile bottom bar. The shelf uses local browser storage. The four generated editorial images are illustrative.
 
 ## Journal
 
@@ -29,3 +29,11 @@ Edit build/journal.txt and run python build/journal.py to refresh the local blog
 ## Catalog status
 
 Sample products are paused. Their previous descriptions, catalog entries and original Journal content are archived under build/paused, outside dist. Old sample product and collection routes open the full catalog. Run python tests/catalog.py to verify the 15 active products, search results and old routes. Publish only dist or the ZIP.
+
+### Approved lineup (December 13, 2026, Central time)
+
+- Coffee (9): Velvet Reserve, Noir Espresso, Ethiopia Sidama, Colombia, Cold Brew Reserve, Midnight Decaf, French Vanilla, Sunrise Surge, Bali Blue. Fresh-roasted whole bean or ground, no instant. Cold Brew Reserve uses coarse grind.
+- Tea (5): Masala Chai, Matcha Shizuoka, Hōjicha Powder, Chamomile Ginger, Earl Grey.
+- Coming soon, not counted or orderable: Indian Monsooned Malabar.
+- Removed from V2: Caramel, Andean Lot Peru and English Breakfast. Sample packs stay paused, with no unapproved substitutions. Review the previous Tea Flight and Single-Origin Flight before reactivation.
+- Sunrise Surge and Bali Blue have preview cards only: no invented price, pack weight, packaging mockup, caffeine statement or purchase controls. Confirm supplier SKUs, artwork, claims and pricing before ordering. No Shopify setup was changed.
