@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta name="p:domain_verify" content="e097997d0128956eea6f3249da95db70"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1219">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="icon" href="{{ 'hm-favicon.svg' | asset_url }}" type="image/svg+xml">
+{%- if images['hm-favicon-96.png'] -%}<link rel="icon" type="image/png" sizes="96x96" href="{{ images['hm-favicon-96.png'] | image_url }}">{%- endif -%}
+{%- if images['hm-apple-touch-icon.png'] -%}<link rel="apple-touch-icon" sizes="180x180" href="{{ images['hm-apple-touch-icon.png'] | image_url }}">{%- endif %}
+<link rel="manifest" href="{{ 'hm-manifest.webmanifest' | asset_url }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HanuMade">
+<meta name="application-name" content="HanuMade">
+<title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+{%- liquid
+  assign og_img = page_image
+  if og_img == blank
+    assign og_img = images['hm-og-card.jpg']
+  endif
+-%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:type" content="{% if request.page_type == 'product' %}product{% elsif request.page_type == 'article' %}article{% else %}website{% endif %}">
+{%- if page_description -%}<meta property="og:description" content="{{ page_description | escape }}">{%- endif -%}
+{%- if og_img != blank -%}<meta property="og:image" content="https:{{ og_img | image_url: width: 1200 }}">
+<meta property="og:image:secure_url" content="https:{{ og_img | image_url: width: 1200 }}">
+<meta name="twitter:card" content="summary_large_image">{%- endif -%}
+{%- if request.page_type == 'article' or request.page_type == 'page' -%}<meta name="robots" content="max-image-preview:large">{%- endif -%}
+{%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+{%- comment -%} SITE VERIFICATION META TAGS: paste the Pinterest claim tag on the line below, e.g. <meta name="p:domain_verify" content="..."> {%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+{{ 'hm-site.css' | asset_url | stylesheet_tag }}
+{%- if request.page_type == 'product' -%}{{ 'hm-pdp.css' | asset_url | stylesheet_tag }}{%- endif -%}
+{{ 'hm-v2.css' | asset_url | stylesheet_tag }}
+{{ 'hm-shopify.css' | asset_url | stylesheet_tag }}
+{%- if request.page_type == 'index' -%}{{ 'hm-home.css' | asset_url | stylesheet_tag }}{%- endif -%}
+{%- if request.page_type == 'index' -%}<link rel="preload" as="image" media="(min-width: 1181px)" href="{{ 'hm-hero-d-1920.webp' | asset_url }}" imagesrcset="{{ 'hm-hero-d-1280.webp' | asset_url }} 1280w, {{ 'hm-hero-d-1920.webp' | asset_url }} 1920w, {{ 'hm-hero-d-2560.webp' | asset_url }} 2560w" imagesizes="100vw" fetchpriority="high">{%- endif -%}
+{%- if request.page_type == 'product' and product.featured_media -%}{%- assign hm_p = product.featured_media -%}<link rel="preload" as="image" imagesrcset="{{ hm_p | image_url: width: 600 }} 600w, {{ hm_p | image_url: width: 900 }} 900w, {{ hm_p | image_url: width: 1200 }} 1200w, {{ hm_p | image_url: width: 1400 }} 1400w" imagesizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high">{%- endif -%}
+{%- if request.page_type == 'index' -%}<link rel="preload" as="image" media="(max-width: 1180px)" href="{{ 'hm-hero-m-960.webp' | asset_url }}" imagesrcset="{{ 'hm-hero-m-640.webp' | asset_url }} 640w, {{ 'hm-hero-m-960.webp' | asset_url }} 960w, {{ 'hm-hero-m-1400.webp' | asset_url }} 1400w" imagesizes="(max-width: 760px) 100vw, 760px" fetchpriority="high">{%- endif -%}
+
+{%- render 'hm-schema' -%}
+{{ content_for_header }}
+</head>
+{%- liquid
+  assign nav = ''
+  case request.page_type
+    when 'index'
+      assign nav = 'home'
+    when 'collection'
+      if collection.handle == 'tea'
+        assign nav = 'tea'
+      else
+        assign nav = 'coffee'
+      endif
+    when 'product'
+      if product.type == 'Tea'
+        assign nav = 'tea'
+      else
+        assign nav = 'coffee'
+      endif
+    when 'page'
+      assign nav = page.handle
+  endcase
+-%}
+<body class="hm-{{ request.page_type }}{% if request.page_type == 'product' %} pdp{% endif %}">
+<a class="skip-link" href="#hm-main" style="position:absolute;left:-9999px">Skip to content</a>
+<div class="announce"><span id="announceText">Free US Shipping on Orders <b>$45+</b> &nbsp;·&nbsp; <b>10% Off</b> Orders <b>$75+</b></span></div>
+
+<header>
+  <div class="wrap">
+    <div class="header-in">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="mobileNav">☰</button>
+      <a class="brand" href="{{ routes.root_url }}" aria-label="HanuMade Coffee and Tea, home">
+        <img class="brand-logo" src="{{ 'hm-logo-lockup-ink.svg' | asset_url }}" alt="HanuMade Coffee &amp; Tea" width="220" height="46" fetchpriority="high">
+      </a>
+      <nav class="main" aria-label="Primary">
+        <a href="/collections/coffee"{% if nav == 'coffee' %} class="current" aria-current="page"{% endif %}>Coffee</a>
+        <a href="/collections/tea"{% if nav == 'tea' %} class="current" aria-current="page"{% endif %}>Tea House</a>
+        <a href="/pages/origins"{% if nav == 'origins' %} class="current" aria-current="page"{% endif %}>Origins</a>
+        <a href="/pages/club"{% if nav == 'club' %} class="current" aria-current="page"{% endif %}>Ritual Club</a>
+        <a href="/pages/brewing"{% if nav == 'brewing' %} class="current" aria-current="page"{% endif %}>Brewing</a>
+      </nav>
+      <div class="header-tools">
+        <a class="bag-btn" id="bagOpen" href="{{ routes.cart_url }}">
+          <span class="bag-word">Bag</span> <span class="bag-count" id="bagCount">{{ cart.item_count }}</span><span class="visually-hidden"> items, open shopping bag</span>
+        </a>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="{{ routes.root_url }}">Home</a>
+      <a href="/collections/coffee">Coffee</a>
+      <a href="/collections/tea">Tea House</a>
+      <a href="/pages/origins">Origins</a>
+      <a href="/pages/club">Ritual Club</a>
+      <a href="/pages/brewing">Brewing</a>
+      <a href="/pages/the-house">The House</a>
+      <a href="/pages/faq">Questions</a>
+      <a href="/pages/shipping-returns">US Shipping &amp; Returns</a>
+      <a href="/pages/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="hm-main">
+{{ content_for_layout }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="{{ 'hm-logo-lockup-cream.svg' | asset_url }}" alt="HanuMade Coffee &amp; Tea" width="267" height="56" loading="lazy">
+        <p>A coffee house first, a tea house second: US specialty coffee and tea for American coffee lovers, roasted and blended in the USA.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Shop</h2>
+        <div class="foot-links">
+          <a href="/collections/coffee">Coffee</a>
+          <a href="/collections/tea">Tea House</a>
+          <a href="/pages/club">Ritual Club</a>
+          <a href="/pages/brewing">Brewing Ledger</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-h">The House</h2>
+        <div class="foot-links">
+          <a href="/pages/the-house">The House</a>
+          <a href="/pages/origins">Origins</a>
+          <a href="/pages/faq">Questions</a>
+          <a href="/pages/shipping-returns">US Shipping &amp; Returns</a>
+          <a href="/pages/contact">Contact</a>
+          <span class="foot-soon">Instagram · <b>@hanumade_coffee</b>, opens with the 2027 launch</span>
+        </div>
+      </div>
+      <div class="newsletter">
+        <h2 class="foot-h">The Roastery Letter</h2>
+        <p>A monthly letter of new lots and roast notes, once the house opens.</p>
+        <p class="foot-soon" style="display:block;margin-top:6px">Opens with the 2027 launch.</p>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span><b>Roasted in the USA:</b> Packed fresh for your order and shipped within the USA.</span>
+      <span>© 2027 HanuMade Coffee &amp; Tea · The 2027 Reserve Collection</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="app-dock" aria-label="App">
+  <a href="/collections/all"{% if nav == 'coffee' or nav == 'shop' %} class="current"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.2a2.8 2.8 0 0 1 0 5.6H17"/><path d="M7.5 3.5c0 1 .8 1.2.8 2.2M11.5 3.5c0 1 .8 1.2.8 2.2"/></svg>Shop</a>
+  <a href="/collections/tea"{% if nav == 'tea' %} class="current"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4.5-1.2-7-4.4-7-9.2C8.8 11.4 11 13.8 12 17c1-3.2 3.2-5.6 7-6.2 0 4.8-2.5 8-7 9.2Z"/><path d="M12 17v3"/></svg>Tea</a>
+  <a href="/pages/club"{% if nav == 'club' %} class="current"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Club</a>
+  <a href="{{ routes.search_url }}"{% if request.page_type == 'search' %} class="current"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Search</a>
+  <button type="button" id="dockBag" aria-label="Cart, open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Cart<span class="dock-count" id="dockCount"{% if cart.item_count == 0 %} style="display:none"{% endif %}>{{ cart.item_count }}</span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your Bag <span id="drawerCount" style="color:var(--gold-dim)"></span></h3>
+    <button class="close-x" id="bagClose" aria-label="Close bag">×</button>
+  </div>
+  <div class="tier-zone">
+    <p class="tier-msg" id="tierMsg"></p>
+    <div class="tier-bar"><div class="tier-fill" id="tierFill"></div></div>
+    <div class="tier-marks"><span id="mark45">$45 · Free Ship</span><span id="mark75">$75 · 10% Off</span></div>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div id="summaryRows"></div>
+    <div class="gift-box" id="giftBox">
+      <label class="gift-check"><input type="checkbox" id="giftCheck"><span>This is a gift</span></label>
+      <div class="gift-msg" id="giftMsgWrap" hidden>
+        <label class="visually-hidden" for="giftMsg">Gift message</label>
+        <textarea id="giftMsg" maxlength="250" rows="3" placeholder="Add a short message for the card (optional)"></textarea>
+        <p class="gift-hint">Added to your order note at no extra charge.</p>
+      </div>
+    </div>
+    <a class="checkout-btn" id="checkoutBtn" href="/checkout" style="display:block;text-align:center">Checkout</a>
+    <p class="drawer-note">Roasted in the USA and shipped within the USA · US addresses only</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>window.HMS={cart:"{{ routes.cart_url }}",root:"{{ routes.root_url }}",money:{{ shop.money_format | json }}};</script>
+<script src="{{ 'hm.js' | asset_url }}" defer></script>
+<script>(function(){var go=function(){var f=function(){document.documentElement.classList.add('hm-anim')};if('requestIdleCallback' in window){requestIdleCallback(f,{timeout:1500})}else{setTimeout(f,300)}};if(document.readyState==='complete'){go()}else{window.addEventListener('load',go,{once:true})}})();</script>
+</body>
+</html>
