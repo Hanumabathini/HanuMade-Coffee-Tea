@@ -1,17 +1,16 @@
 // Each tasting entry links to a contrasting cup.
 const tasting = {
+ 'sunrise-surge':['Deep & toasted','A morning blend','Preview product details are pending.','velvet'],
+ 'bali-blue':['Deep & toasted','A full-bodied single origin','Look for dark chocolate and warm spice.','colombia'],
  velvet:['Soft & sweet','Chocolate, then hazelnut','Take the first sip black. As the coffee cools, the dark chocolate softens and brown sugar comes through. Try the last few sips with a splash of milk.','noir'],
  noir:['Deep & toasted','An espresso with a long finish','Stir the crema into the shot. Look for cocoa first, then the darker sweetness of molasses. A little steamed milk brings out the caramel.','velvet'],
- caramel:['Soft & sweet','A little salt with the sweet','Smell the grounds before your first pour. The caramel scent opens into vanilla in the cup, with a hint of toasted sugar at the end.','vanilla'],
- vanilla:['Soft & sweet','Vanilla over ice','Brew a small pot and split it in two. Sip one half warm for the spice, then pour the other over ice to pick out the vanilla.','caramel'],
+ vanilla:['Soft & sweet','Vanilla over ice','Brew a small pot and split it in two. Sip one half warm for the spice, then pour the other over ice to pick out the vanilla.','velvet'],
  decaf:['Soft & sweet','One last cup','Brew this just as you would your morning coffee. The first sip suggests milk chocolate and graham cracker. Give it a minute to find the soft plum underneath.','chamomile'],
  coldbrew:['Deep & toasted','An overnight brew','Start tonight and strain in the morning. Taste a small sip before adding ice, then dilute a little at a time until cherry comes through the fudge.','colombia'],
  ethiopia:['Bright & floral','Blueberry in the bloom','Pause over the first pour and catch the jasmine aroma. Come back as the cup cools for blueberry and the citrus scent of bergamot.','earlgrey'],
- colombia:['Bright & floral','A crisp apple finish','The first sip has a caramel softness. Take a second sip after a bite of toast and look for the red apple brightness against a cocoa finish.','peru'],
- peru:['Bright & floral','Toffee with a twist','Brew a slow pour-over. Let the first sip linger for a toasted almond note, then look for orange zest at the edge of the toffee sweetness.','ethiopia'],
- chai:['Warm & spiced','The scent of cardamom','Stay close to the pan as the milk warms. Cardamom rises with the steam, followed by cinnamon and clove. Ginger leaves a little warmth after each sip.','english'],
+ colombia:['Bright & floral','A crisp apple finish','The first sip has a caramel softness. Take a second sip after a bite of toast and look for the red apple brightness against a cocoa finish.','ethiopia'],
+ chai:['Warm & spiced','The scent of cardamom','Stay close to the pan as the milk warms. Cardamom rises with the steam, followed by cinnamon and clove. Ginger leaves a little warmth after each sip.','earlgrey'],
  earlgrey:['Bright & floral','The first curl of steam','Lift the lid halfway through the steep to catch the bergamot. Try a sip plain before choosing lemon for brightness or warm milk for a softer finish.','ethiopia'],
- english:['Deep & toasted','A breakfast pot for two','Pour the first cup black and taste the malty edge. Add a dash of milk to the second to bring out honey and toasted grain.','chai'],
  chamomile:['Warm & spiced','Flowers and a little heat','Cover the cup while the flowers steep. Lift the lid slowly for lemon myrtle and chamomile, then taste the gentle warmth of ginger.','decaf'],
  matcha:['Fresh & green','A bowl of fine green foam','Sift the powder into a warm bowl and whisk with a loose wrist. Sip through the foam for a grassy first taste and a creamy finish.','hojicha'],
  hojicha:['Deep & toasted','Green tea after roasting','Whisk a little hot water into the powder before adding milk. The aroma recalls toasted nuts, with caramel and cocoa husk underneath.','matcha']
