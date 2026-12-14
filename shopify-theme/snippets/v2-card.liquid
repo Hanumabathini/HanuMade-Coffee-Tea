@@ -1,0 +1,32 @@
+{%- comment -%} v2 product card (repo v2 .card), wired to Shopify product data {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign badge = ''
+  if product.tags contains 'Bestseller'
+    assign badge = 'House Favorite'
+  endif
+  assign short = product.title | split: ' · ' | last
+  assign sub = product.metafields.custom.tasting_notes.value | default: product.metafields.custom.tasting_notes
+-%}
+<article class="card">
+  <div class="ph">
+    {%- if badge != blank -%}<span class="badge">{{ badge }}</span>{%- endif -%}
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: class: 'main', widths: '300,450,600,900', sizes: '(min-width: 1180px) 300px, (min-width: 750px) 33vw, 50vw', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+      {%- if product.images[1] -%}{{ product.images[1] | image_url: width: 900 | image_tag: class: 'alt', widths: '300,450,600,900', sizes: '(min-width: 1180px) 300px, 50vw', loading: 'lazy', alt: '' }}{%- endif -%}
+    {%- endif -%}
+    <a class="phgo" href="{{ product.url }}" aria-label="View {{ product.title | escape }}"></a>
+    <a class="quick" href="{{ product.url }}">View details</a>
+  </div>
+  <h3><a href="{{ product.url }}">{{ short }}</a></h3>
+  <div class="sub">{% if v.title != 'Default Title' %}{{ v.title }}{% endif %}{% if sub != blank %} · {{ sub }}{% endif %}</div>
+  <div class="price">{{ product.price_min | money_without_trailing_zeros }}{% if product.selling_plan_groups.size > 0 %}<span class="subp">Subscribe &amp; save available</span>{% endif %}</div>
+  {%- if product.available -%}
+  <form method="post" action="{{ routes.cart_add_url }}" class="qadd" data-v2-add>
+    <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">
+    <button class="btn buy" type="submit">Add to Cart</button>
+  </form>
+  {%- else -%}
+  <a class="btn buy" href="{{ product.url }}">View details</a>
+  {%- endif -%}
+</article>

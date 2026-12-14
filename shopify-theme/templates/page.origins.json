@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "layout": "hanumade",
+ "sections": {
+  "page-head_0": {
+   "type": "hm-page-head",
+   "settings": {
+    "crumb": "Origins",
+    "eyebrow": "Origins",
+    "title": "Where the Lots Begin",
+    "lede": "Three coffee origins, two tea countries and the blending table. Every origin below is on the shelf today: shop it directly.",
+    "pad": 0
+   }
+  },
+  "origins_1": {
+   "type": "hm-origins",
+   "settings": {}
+  }
+ },
+ "order": [
+  "page-head_0",
+  "origins_1"
+ ]
+}

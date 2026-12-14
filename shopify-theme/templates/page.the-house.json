@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "layout": "hanumade",
+ "sections": {
+  "page-head_0": {
+   "type": "hm-page-head",
+   "settings": {
+    "crumb": "The House",
+    "eyebrow": "The House",
+    "title": "A Coffee House First",
+    "lede": "How the coffee is chosen, roasted, packed and labeled before it reaches your door."
+   }
+  },
+  "story_1": {
+   "type": "hm-story",
+   "settings": {}
+  },
+  "label_2": {
+   "type": "hm-label",
+   "settings": {}
+  },
+  "process_3": {
+   "type": "hm-process",
+   "settings": {}
+  }
+ },
+ "order": [
+  "page-head_0",
+  "story_1",
+  "label_2",
+  "process_3"
+ ]
+}

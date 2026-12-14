@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "layout": "hanumade",
+ "sections": {
+  "page-head_0": {
+   "type": "hm-page-head",
+   "settings": {
+    "crumb": "Brewing",
+    "eyebrow": "The Ledger",
+    "title": "Brewing & Steeping",
+    "lede": "Exact numbers from the roastery bench: temperature, ratio and time, nothing left to guesswork.",
+    "pad": 24
+   }
+  },
+  "brewing_1": {
+   "type": "hm-brewing",
+   "settings": {}
+  }
+ },
+ "order": [
+  "page-head_0",
+  "brewing_1"
+ ]
+}

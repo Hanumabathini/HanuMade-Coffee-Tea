@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "layout": "hanumade",
+ "sections": {
+  "page-head_0": {
+   "type": "hm-page-head",
+   "settings": {
+    "crumb": "Ritual Club",
+    "eyebrow": "Ritual Club",
+    "title": "The Ritual Club",
+    "lede": "Your coffee or tea, roasted and blended in the USA, on a rhythm you set.",
+    "pad": 0
+   }
+  },
+  "club_1": {
+   "type": "hm-club",
+   "settings": {}
+  }
+ },
+ "order": [
+  "page-head_0",
+  "club_1"
+ ]
+}
