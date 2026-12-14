@@ -1,0 +1,36 @@
+{%- liquid
+  assign sort = collection.sort_by | default: collection.default_sort_by
+  assign count = collection.products_count
+-%}
+<div class="wrap">
+  <div class="collhead">
+    {%- if collection.image -%}{{ collection.image | image_url: width: 1600 | image_tag: class: 'collectionPhoto', widths: '750,1100,1600', sizes: '100vw', fetchpriority: 'high', alt: '' }}{%- else -%}<img class="collectionPhoto" src="{{ 'hm-ph-journey-roast.jpg' | asset_url }}" width="700" height="875" alt="" fetchpriority="high">{%- endif -%}
+    <p class="crumb" style="padding-top:0"><a href="/">Home</a> / {{ collection.title }}</p>
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="blurb">{{ collection.description | strip_html | truncatewords: 30 }}</div>{%- endif -%}
+  </div>
+  {%- paginate collection.products by 24 -%}
+  <div class="toolbar">
+    {%- if collection.filters.size > 0 -%}<button class="filterbtn" id="filterBtn" aria-expanded="false" aria-controls="filterPanel">Filter</button>{%- else -%}<span></span>{%- endif -%}
+    <label style="display:flex;gap:10px;align-items:center">Sort
+      <select id="sortSel" aria-label="Sort products" onchange="var u=new URL(location.href);u.searchParams.set('sort_by',this.value);location.href=u">
+        {%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+      </select></label>
+  </div>
+  <div class="filterpanel" id="filterPanel" hidden>
+    <form class="chips" id="filterChips" aria-label="Filter products">
+      {%- for filter in collection.filters -%}{%- if filter.type == 'list' -%}{%- for value in filter.values -%}{%- if value.count > 0 -%}
+        <label class="{% if value.active %}on{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %} onchange="this.form.submit()" hidden>{{ value.label }}<span class="cnt">{{ value.count }}</span></label>
+      {%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
+      <input type="hidden" name="sort_by" value="{{ sort }}">
+      {%- if collection.filters.size > 0 -%}<a class="under" href="{{ collection.url }}?sort_by={{ sort }}">Clear</a>{%- endif -%}
+    </form>
+  </div>
+  <p style="color:var(--mut);margin:-18px 0 30px" id="collCount">{{ count }} product{% if count != 1 %}s{% endif %} · Free US shipping over $45 · 10% off $75+</p>
+  <div id="collGrid"><div class="grid4">
+    {%- for product in collection.products -%}{% render 'v2-card', product: product %}{%- else -%}<p>No products here yet.</p>{%- endfor -%}
+  </div></div>
+  {%- if paginate.pages > 1 -%}<nav class="pager" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}{"name":"V2 collection","settings":[]}{% endschema %}

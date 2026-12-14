@@ -1,0 +1,59 @@
+{%- liquid
+  assign coffee = section.settings.coffee_collection | default: collections.coffee
+  assign tea = section.settings.tea_collection | default: collections.tea
+-%}
+<section class="hero" id="hero" aria-label="Featured collections" aria-roledescription="carousel">
+  <div class="hslide on" aria-hidden="false">
+    <picture><source media="(max-width: 749px)" srcset="{{ 'hm-hero-m-960.webp' | asset_url }}" width="960" height="819"><img class="panorama" src="{{ 'hm-hero-d-1920.webp' | asset_url }}" width="1920" height="960" alt="Coffee being poured at a café counter" fetchpriority="high"></picture>
+    <div class="hcopy"><span class="kick">{{ section.settings.s1_kick }}</span><h1 class="headline">{{ section.settings.s1_head }}</h1><p>{{ section.settings.s1_text }}</p><div class="row"><a class="btn" href="{{ coffee.url | default: '/collections/all' }}">Shop coffee <span aria-hidden="true">→</span></a><a class="discover" href="/collections/all">Find your cup</a></div></div>
+  </div>
+  <div class="hslide" inert aria-hidden="true">
+    <img class="panorama" src="{{ 'hm-ph-origin-japan.jpg' | asset_url }}" width="1200" height="750" alt="Matcha being whisked in a bowl" loading="lazy">
+    <div class="hcopy"><span class="kick">Loose leaf &amp; stone-ground tea</span><h2 class="headline">Time for <em>tea.</em></h2><p>{{ tea.products_count }} teas, from spiced masala chai to the delicate green of Shizuoka matcha.</p><div class="row"><a class="btn" href="{{ tea.url }}">Shop tea <span aria-hidden="true">→</span></a><a class="discover" href="/collections/all">Find your cup</a></div></div>
+  </div>
+  <div class="hslide" inert aria-hidden="true">
+    <img class="panorama" src="{{ 'hm-ph-origin-sidama.jpg' | asset_url }}" width="1200" height="750" alt="Ripe red coffee cherries on the branch" loading="lazy">
+    <div class="hcopy"><span class="kick">Ethiopia · Colombia · Peru</span><h2 class="headline">A taste of <em>place.</em></h2><p>Three single origins. Explore the fruit, the people behind the harvest and the flavors in your cup.</p><div class="row"><a class="btn" href="/collections/single-origin">Shop single origins <span aria-hidden="true">→</span></a><a class="discover" href="/collections/all">Find your cup</a></div></div>
+  </div>
+  <div class="storySwitch" role="group" aria-label="Select a collection"><button data-scene="0" aria-pressed="true"><span>01</span> Coffee</button><button data-scene="1" aria-pressed="false"><span>02</span> Tea</button><button data-scene="2" aria-pressed="false"><span>03</span> Origins</button></div>
+</section>
+<section class="block popular"><div class="wrap">
+  <p class="eyebrow center">The HanuMade collection</p><h2 class="center">House favorites</h2>
+  <div class="tabs"><button class="on" data-tab="coffee" aria-pressed="true">Coffee</button><button data-tab="tea" aria-pressed="false">Tea &amp; Matcha</button></div>
+  <div class="pslider"><button class="parrow" id="popPrev" aria-label="Previous products">‹</button><div class="ptrackwrap">
+    <div class="ptrack" id="popTrack" data-tabpane="coffee">{%- for product in coffee.products limit: 8 -%}{% render 'v2-card', product: product %}{%- endfor -%}</div>
+    <div class="ptrack" data-tabpane="tea" hidden>{%- for product in tea.products limit: 8 -%}{% render 'v2-card', product: product %}{%- endfor -%}</div>
+  </div><button class="parrow" id="popNext" aria-label="Next products">›</button></div>
+  <div class="browse"><a class="under" href="{{ coffee.url }}">All coffees</a><a class="under" href="{{ tea.url }}">All teas</a></div>
+</div></section>
+<section class="fieldGuide" aria-label="Coffee from cherry to cup">
+  <div class="fieldPhotos">
+    <img src="{{ 'hm-ph-origin-sidama.jpg' | asset_url }}" width="1200" height="750" class="selected" alt="Ripe coffee cherries on the branch" loading="lazy">
+    <img src="{{ 'hm-ph-origin-colombia.jpg' | asset_url }}" width="1200" height="750" alt="Whole roasted coffee beans" loading="lazy">
+    <img src="{{ 'hm-ph-journey-roast.jpg' | asset_url }}" width="700" height="875" alt="Freshly roasted coffee" loading="lazy">
+    <img src="{{ 'hm-ph-brew-pour.jpg' | asset_url }}" width="960" height="960" alt="Pour-over coffee being brewed" loading="lazy">
+  </div>
+  <div class="fieldText"><p class="eyebrow">From cherry to cup</p>
+    <div class="fieldControls"><button aria-pressed="true">Origin</button><button aria-pressed="false">Processing</button><button aria-pressed="false">Roasting</button><button aria-pressed="false">Brewing</button></div>
+    <div aria-live="polite">
+      <div class="fieldPart"><h2>The fruit comes first.</h2><p>A coffee bean starts as a seed inside a cherry. A region gives you a place to begin. The variety, harvest and decisions at the mill help explain what reaches the cup.</p><a class="under" href="/pages/origins">Meet the growing regions ↗</a></div>
+      <div class="fieldPart" hidden><h2>When does the fruit come off?</h2><p>A natural coffee dries inside the cherry. A washed coffee has the fruit removed before drying. Our Ethiopia Sidama is a chance to look for blueberry and jasmine in a natural coffee.</p><a class="under" href="/pages/origins">Explore processing ↗</a></div>
+      <div class="fieldPart" hidden><h2>Your order starts the roast.</h2><p>Our coffee is roasted to order in the USA. Choose Velvet Reserve for a rounder chocolate note or Noir Espresso for the darker edge of cocoa nib.</p><a class="under" href="/pages/brewing">Choose a brewing method ↗</a></div>
+      <div class="fieldPart" hidden><h2>How big is your morning cup?</h2><p>For a filter brew, start with 16 grams of water for each gram of coffee. A 20 g dose makes about 320 g of coffee.</p><a class="under" href="/pages/brewing">Open the brew guide ↗</a></div>
+    </div>
+  </div>
+</section>
+<section class="feature"><img src="{{ 'hm-ph-quiz-cups-1200.webp' | asset_url }}" width="1200" height="1500" alt="Cups of coffee and tea set out for tasting" loading="lazy"><div><p class="eyebrow">The tasting room</p><h2>What do you love in a cup?</h2><p>Follow the taste of dark chocolate, bright citrus or warm spice through our coffees and teas.</p><a class="btn" href="/collections/all">Find your cup</a></div></section>
+<section class="journalPick wrap"><div class="sec-head"><h2>From the Journal</h2><a href="{{ blogs.journal.url }}">All guides ↗</a></div>
+  <div class="reading">{%- for article in blogs.journal.articles limit: 3 -%}<a href="{{ article.url }}">{%- if article.image -%}{{ article.image | image_url: width: 800 | image_tag: widths: '400,600,800', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: article.image.alt | default: '' }}{%- endif -%}<span class="eyebrow">{{ article.tags.first | default: 'Journal' }}</span><h3>{{ article.title }}</h3></a>{%- endfor -%}</div>
+</section>
+<section class="feature reverse"><img src="{{ 'hm-ph-brew-tea.jpg' | asset_url }}" width="960" height="960" alt="Whisking a bowl of matcha" loading="lazy"><div><p class="eyebrow">From the brew guide</p><h2>A better second cup</h2><p>Try a different grind or a shorter steep. Find the recipe you love in the brew guide.</p><a class="btn" href="/pages/brewing">Explore the guide</a> <a class="under" href="{{ blogs.journal.url }}">Read the Journal</a></div></section>
+{% schema %}
+{"name":"V2 home","settings":[
+{"type":"collection","id":"coffee_collection","label":"Coffee collection"},
+{"type":"collection","id":"tea_collection","label":"Tea collection"},
+{"type":"text","id":"s1_kick","label":"Slide 1 eyebrow","default":"Roasted to order in the USA"},
+{"type":"inline_richtext","id":"s1_head","label":"Slide 1 headline","default":"Made for <em>you.</em>"},
+{"type":"text","id":"s1_text","label":"Slide 1 text","default":"Your order starts the roast. We seal each bag fresh and send it straight to your door."}
+],"presets":[{"name":"V2 home"}]}
+{% endschema %}

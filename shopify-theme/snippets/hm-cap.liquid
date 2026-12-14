@@ -1,0 +1,2 @@
+{%- comment -%} Photo caption: spaced-caps label, one calm sentence, optional link. Params: label, text, href, go. {%- endcomment -%}
+<figcaption class="hm-cap hm-rise"><span class="hm-cap-k">{{ label }}</span><span class="hm-cap-t">{{ text }}</span>{%- if href != blank -%}<a class="hm-cap-go" href="{{ href }}">{{ go | default: 'Read more' }}<i aria-hidden="true"> &rarr;</i></a>{%- endif -%}</figcaption>

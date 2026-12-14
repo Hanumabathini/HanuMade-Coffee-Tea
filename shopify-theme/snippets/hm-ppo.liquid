@@ -1,0 +1,12 @@
+{%- liquid
+  assign ppo_g = variant.weight | plus: 0
+  assign ppo_oz = 0
+  if ppo_g == 340
+    assign ppo_oz = 12.0
+  elsif ppo_g == 85
+    assign ppo_oz = 3.0
+  elsif ppo_g == 28
+    assign ppo_oz = 1.0
+  endif
+-%}
+{%- if ppo_oz > 0 and variant.price > 0 -%}<span class="ppo">{{ variant.price | divided_by: ppo_oz | money }} / oz</span>{%- endif -%}

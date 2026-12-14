@@ -1,0 +1,66 @@
+{%- comment -%}
+  Renders the product description's "Who it is for" paragraph, FAQ (as an accordion) and related-reading line.
+  The earlier blocks of the description (intro, details, brew table) are already shown by the designed PDP sections above.
+{%- endcomment -%}
+{%- liquid
+  assign d = product.description | replace: 'href="/pages/brew-guides"', 'href="/pages/brewing"' | replace: 'href="/pages/about"', 'href="/pages/the-house"'
+  assign who = ''
+  assign faq = ''
+  if d contains '<h3>Who '
+    assign who_all = d | split: '<h3>Who ' | last
+    assign who_parts = who_all | split: '</h3>'
+    assign who_title = 'Who ' | append: who_parts[0]
+    assign who_rest = who_all | remove_first: who_parts[0] | remove_first: '</h3>'
+    if who_rest contains ' FAQ</h3>'
+      assign faq_split = who_rest | split: '<h3>'
+      assign who = faq_split[0]
+      assign faq_all = who_rest | remove_first: faq_split[0] | remove_first: '<h3>'
+      assign faq_parts = faq_all | split: '</h3>'
+      assign faq_title = faq_parts[0]
+      assign faq = faq_all | remove_first: faq_parts[0] | remove_first: '</h3>'
+    else
+      assign who = who_rest
+    endif
+  endif
+-%}
+{%- if who != blank or faq != blank -%}
+<section class="pdp-sec hm-desc" aria-labelledby="pdpWho">
+  <div class="wrap hm-desc-in">
+    {%- if who != blank -%}
+    <div class="hm-desc-who">
+      <p class="pdp-kick">From the house</p>
+      <h2 id="pdpWho">{{ who_title | strip }}</h2>
+      <div class="hm-desc-copy">{{ who }}</div>
+    </div>
+    {%- endif -%}
+    {%- if faq != blank -%}
+    <div class="hm-desc-faq"{% if who == blank %} aria-labelledby="pdpWho"{% endif %}>
+      {%- if who == blank -%}<p class="pdp-kick">From the house</p>{%- endif -%}
+      <h2 {% if who == blank %}id="pdpWho" {% endif %}class="hm-desc-faq-h">{{ faq_title | strip }}</h2>
+      <div class="hm-acc">
+        {%- assign items = faq | split: '<p>' -%}
+        {%- for it in items -%}
+          {%- assign body = it | remove: '</p>' | strip -%}
+          {%- if body == blank -%}{%- continue -%}{%- endif -%}
+          {%- if body contains '<strong>' and body contains '</strong>' -%}
+            {%- assign q = body | split: '</strong>' | first | remove: '<strong>' | strip -%}
+            {%- assign a = body | split: '</strong>' | last | strip -%}
+            {%- assign ql = q | downcase -%}
+            {%- if ql contains 'related reading' -%}
+              <p class="hm-related"><span>{{ q }}</span> {{ a }}</p>
+            {%- else -%}
+              <details class="hm-acc-item">
+                <summary>{{ q }}<i aria-hidden="true"></i></summary>
+                <div class="hm-acc-a"><p>{{ a }}</p></div>
+              </details>
+            {%- endif -%}
+          {%- else -%}
+            <p class="hm-desc-note">{{ body }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}

@@ -1,0 +1,7 @@
+{%- liquid
+  assign pd = product.metafields.custom.pdp.value
+  assign acc = product.metafields.custom.accent_color.value | default: '#C5A059'
+-%}
+<a class="best-card hm-card" href="{{ product.url }}" style="--pc:{{ acc }}"><span class="bc-img">
+  {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', alt: product.featured_media.alt, widths: '350,500,700', sizes: '(max-width: 760px) 100vw, 25vw' }}{%- else -%}{%- render 'hm-pack', product: product -%}{%- endif -%}
+</span><span class="bc-body"><span class="bc-tag">{{ pd.tag }}</span><h3>{{ product.title }}</h3><span class="serif-i">{{ pd.note }}</span><span class="bc-foot"><span class="bc-price">{{ product.price | money }}{% render 'hm-ppo', variant: product.selected_or_first_available_variant %}</span><span class="bc-view">View →</span></span></span></a>

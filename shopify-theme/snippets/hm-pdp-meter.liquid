@@ -1,0 +1,49 @@
+{%- comment -%}
+  5-step meter. Coffee: roast from Light to Dark (pd.roast_word / pd.f_roast).
+  Tea: caffeine from None to High, only where the store states the level.
+{%- endcomment -%}
+{%- liquid
+  assign m_kind = ''
+  assign m_step = 0
+  assign m_word = ''
+  if product.type == 'Tea'
+    assign m_kind = 'caffeine'
+    if product.title contains 'Chamomile' or product.tags contains 'Caffeine-Free'
+      assign m_step = 1
+      assign m_word = 'None'
+    endif
+  elsif pd.roast_level > 0
+    assign m_kind = 'roast'
+    assign rw = pd.roast_word | default: '' | downcase
+    assign fr = pd.f_roast | default: '' | downcase
+    if rw contains 'medium-light' or rw contains 'medium light' or fr == 'medium-light'
+      assign m_step = 2
+    elsif rw contains 'medium-dark' or rw contains 'medium dark' or fr == 'medium-dark'
+      assign m_step = 4
+    elsif rw contains 'light' or fr == 'light'
+      assign m_step = 1
+    elsif rw contains 'dark' or fr == 'dark'
+      assign m_step = 5
+    elsif rw contains 'medium' or fr == 'medium' or fr == 'decaf'
+      assign m_step = 3
+    endif
+    assign m_word = pd.roast_word
+  endif
+-%}
+{%- if m_kind == 'roast' and m_step > 0 -%}
+<div class="hm-meter" role="img" aria-label="Roast level: {{ m_word | escape }}, {{ m_step }} of 5">
+  <span class="hm-meter-l">Roast</span>
+  <span class="hm-meter-end">Light</span>
+  <span class="hm-meter-bar">{% for i in (1..5) %}<i class="{% if i <= m_step %}on{% endif %}"></i>{% endfor %}</span>
+  <span class="hm-meter-end">Dark</span>
+  <span class="hm-meter-v">{{ m_word }}</span>
+</div>
+{%- elsif m_kind == 'caffeine' and m_step > 0 -%}
+<div class="hm-meter" role="img" aria-label="Caffeine: {{ m_word }}, {{ m_step }} of 5">
+  <span class="hm-meter-l">Caffeine</span>
+  <span class="hm-meter-end">None</span>
+  <span class="hm-meter-bar">{% for i in (1..5) %}<i class="{% if i <= m_step %}on{% endif %}"></i>{% endfor %}</span>
+  <span class="hm-meter-end">High</span>
+  <span class="hm-meter-v">{{ m_word }}</span>
+</div>
+{%- endif -%}

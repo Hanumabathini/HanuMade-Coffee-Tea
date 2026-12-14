@@ -1,0 +1,4 @@
+{%- comment -%} Tasting-note chips under the PDP title, from pd.tasting {%- endcomment -%}
+{%- if pd.tasting.size > 0 -%}
+<ul class="hm-chips" aria-label="Tasting notes">{%- for t in pd.tasting limit: 4 -%}{%- if t[0] != blank -%}<li>{{ t[0] }}</li>{%- endif -%}{%- endfor -%}</ul>
+{%- endif -%}

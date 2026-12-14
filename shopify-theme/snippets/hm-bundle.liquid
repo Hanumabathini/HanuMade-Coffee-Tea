@@ -1,0 +1,24 @@
+{%- comment -%}
+  "Choose your bundle" quantity cards: 1, 2 and 3 bags. No bundle discount exists;
+  labels reflect only the store tiers: free U.S. shipping at $45+, House Savings 10% at $75+.
+  Totals use the selected variant price (v0). Cards set the quantity.
+{%- endcomment -%}
+{%- assign bp = v0.price -%}
+<div class="hm-bundle" data-bundle data-price="{{ bp }}">
+  <p class="opt-label" id="hmBundleLabel">Choose your bundle</p>
+  <div class="hm-bundle-grid" role="radiogroup" aria-labelledby="hmBundleLabel">
+    {%- for n in (1..3) -%}
+      {%- assign sub = bp | times: n -%}
+      {%- assign save = 0 -%}
+      {%- if sub >= 7500 -%}{%- assign save = sub | times: 10 | divided_by: 100 -%}{%- endif -%}
+      {%- assign tot = sub | minus: save -%}
+      {%- assign per = tot | divided_by: n -%}
+      <button type="button" class="hm-bundle-card{% if n == 1 %} active{% endif %}" role="radio" aria-checked="{% if n == 1 %}true{% else %}false{% endif %}" data-bq="{{ n }}">
+        <span class="hb-q">{{ n }} bag{% if n > 1 %}s{% endif %}</span>
+        <span class="hb-total">{% if save > 0 %}<s>{{ sub | money }}</s> {% endif %}{{ tot | money }}</span>
+        <span class="hb-per">{{ per | money }} / bag</span>
+        <span class="hb-tier">{%- if sub >= 7500 -%}Free shipping + 10% off{%- elsif sub >= 4500 -%}Free shipping{%- else -%}&nbsp;{%- endif -%}</span>
+      </button>
+    {%- endfor -%}
+  </div>
+</div>

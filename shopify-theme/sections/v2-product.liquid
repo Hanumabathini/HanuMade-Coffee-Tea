@@ -1,0 +1,48 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign short = product.title | split: ' · ' | last
+  assign first_coll = product.collections | where: 'handle', 'house-blends' | first | default: product.collections.first
+-%}
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / {% if first_coll %}<a href="{{ first_coll.url }}">{{ first_coll.title }}</a> / {% endif %}{{ product.title }}</p>
+<div class="pdp">
+  <div>
+    <div class="galwrap">
+      {%- if product.media.size > 1 -%}<div class="thumbs">{%- for m in product.media limit: 6 -%}<button type="button" data-thumb="{{ forloop.index0 }}" {% if forloop.first %}class="on" aria-pressed="true"{% else %}aria-pressed="false"{% endif %} aria-label="View image {{ forloop.index }} of {{ product.media.size }}" data-src="{{ m.preview_image | image_url: width: 1200 }}" data-srcset="{{ m.preview_image | image_url: width: 600 }} 600w, {{ m.preview_image | image_url: width: 900 }} 900w, {{ m.preview_image | image_url: width: 1200 }} 1200w" data-alt="{{ m.alt | default: product.title | escape }}">{{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>{%- endfor -%}</div>{%- endif -%}
+      <div class="galmain" id="galMain">
+        {%- assign fm = product.featured_media -%}
+        {%- if fm -%}{{ fm.preview_image | image_url: width: 1200 | image_tag: id: 'galImg', widths: '600,900,1200', sizes: '(min-width: 990px) 45vw, 100vw', fetchpriority: 'high', alt: fm.alt | default: product.title }}{%- endif -%}
+        {%- if product.tags contains 'Bestseller' -%}<span class="badge">House Favorite</span>{%- endif -%}
+        <div class="galcap" id="galCap"><b>{{ short }} · <span id="galN">1</span> of {{ product.media.size }}</b>{{ product.metafields.custom.tasting_notes }}</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="productTop"><p class="eyebrow">{{ first_coll.title | default: product.type }}</p></div>
+    <h1>{{ short }}</h1>
+    {%- if product.metafields.custom.tasting_notes != blank -%}<p class="sensory">{{ product.metafields.custom.tasting_notes }}</p>{%- endif -%}
+    <div class="bigprice" id="pdpPrice">{{ v.price | money_without_trailing_zeros }}</div>
+    {%- form 'product', product, id: 'pdpForm', data-v2-add: '' -%}
+      <input type="hidden" name="id" id="pdpVariant" value="{{ v.id }}">
+      {%- unless product.has_only_default_variant -%}{%- for option in product.options_with_values -%}
+        <p class="optlabel">{{ option.name }}</p>
+        <div class="pills" data-option="{{ forloop.index0 }}">{%- for value in option.values -%}<button type="button" class="{% if option.selected_value == value %}on{% endif %}" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}" data-value="{{ value | escape }}">{{ value }}</button>{%- endfor -%}</div>
+      {%- endfor -%}{%- endunless -%}
+      <script type="application/json" id="pdpVariants">[{%- for x in product.variants -%}{"id":{{ x.id }},"options":{{ x.options | json }},"price":{{ x.price | money_without_trailing_zeros | json }},"available":{{ x.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]</script>
+      <div class="buyrow">
+        <span class="qty"><button type="button" id="qMinus" aria-label="Decrease quantity">−</button><input id="qVal" name="quantity" type="number" min="1" value="1" aria-label="Quantity" inputmode="numeric"><button type="button" id="qPlus" aria-label="Increase quantity">+</button></span>
+        <button class="btn buy" id="pdpAdd" type="submit" style="width:auto"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to cart · {{ v.price | money }}{% else %}Coming soon{% endif %}</button>
+      </div>
+    {%- endform -%}
+    <div class="stock"><i></i><span><b>Packed to order</b> · Orders usually leave our roasting partner within 2–4 business days. Shipping times are estimates, not delivery-date promises.</span></div>
+    <details class="cupDetails" open><summary>About this {{ product.type | downcase | default: 'item' }}</summary><div class="rte">{{ product.description }}</div></details>
+    <details class="cupDetails"><summary>Shipping &amp; returns</summary><p>$6.95 flat US shipping, free on orders of $45 or more. Tax is confirmed at checkout.</p><p>Because coffee and tea are food, we can't accept returns once an order ships. If an item arrives damaged or wrong, email <a href="mailto:hello@hanumadecoffee.com">hello@hanumadecoffee.com</a> within 14 days of delivery with your order number and a photo, and we'll make it right with a replacement or refund.</p></details>
+    <a class="guidelink" href="/pages/brewing">Preparation guide: brewing basics →</a>
+  </div>
+</div>
+<div class="stickybar" id="stickyBar"><div class="in"><div><div class="nm">{{ short }}</div><div class="pr" id="stickyPrice">{{ v.price | money }}</div></div><button class="btn buy" id="stickyAdd" type="submit" form="pdpForm"{% unless v.available %} disabled{% endunless %}>Add · {{ v.price | money }}</button></div></div>
+{%- assign recs = first_coll.products | default: collections.all.products -%}
+<section class="block"><div class="sec-head"><h2>You may also like</h2><a href="{{ first_coll.url | default: '/collections/all' }}">View all</a></div>
+<div class="grid4">{%- assign n = 0 -%}{%- for p in recs -%}{%- if p.id != product.id and n < 4 -%}{% render 'v2-card', product: p %}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}</div></section>
+</div>
+{% schema %}{"name":"V2 product","settings":[]}{% endschema %}

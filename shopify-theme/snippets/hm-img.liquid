@@ -1,0 +1,15 @@
+{%- comment -%} Renders an image from Shopify Files by filename (or an image_picker value), cropped to the slot by CSS. Guards against blank, missing or out-of-range images so a bad reference renders nothing instead of a Liquid error. {%- endcomment -%}
+{%- liquid
+  if image != blank
+    assign im = image
+  else
+    assign im = images[file]
+  endif
+  assign w = width | default: 1400
+  assign loading = loading | default: 'lazy'
+  assign ok = false
+  if im != blank and im.width > 0 and im.src != blank
+    assign ok = true
+  endif
+-%}
+{%- if ok -%}{{ im | image_url: width: w | image_tag: alt: alt, loading: loading, class: class, widths: '480,800,1200,1600', sizes: sizes }}{%- endif -%}

@@ -1,0 +1,26 @@
+{%- liquid
+  assign h = product.handle
+  assign bag = 'a sealed stock bag finished with the HanuMade label'
+  if h contains 'matcha' or h contains 'hojicha'
+    assign bag = 'a sealed stock pouch finished with the HanuMade label'
+  elsif product.type == 'Tea'
+    assign bag = 'a sealed stock tea pouch finished with the HanuMade label'
+  endif
+  assign pd = product.metafields.custom.pdp.value
+  assign wt = ''
+  for sp in pd.specs
+    if sp[0] contains 'Net Weight'
+      assign wt = sp[1] | remove: 'Net Wt '
+    endif
+  endfor
+-%}
+<details class="hm-acc-item hm-ships">
+  <summary>What ships<i aria-hidden="true"></i></summary>
+  <div class="hm-acc-a">
+    <ul class="hm-ship-list">
+      <li>{{ product.title }}{% if wt != blank %}, {{ wt }}{% endif %}, packed in {{ bag }}.</li>
+      {%- if product.type == 'Coffee' and product.variants.size > 1 -%}<li>Whole bean, or ground to the grind you choose.</li>{%- endif -%}
+      <li>Packed and shipped by our roasting partner within the USA.</li>
+    </ul>
+  </div>
+</details>

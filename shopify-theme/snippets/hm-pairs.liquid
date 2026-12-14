@@ -1,0 +1,22 @@
+{%- comment -%} "Pairs well with": 1-2 hand-picked add-ons from custom.pairs_well_with (list of product references). {%- endcomment -%}
+{%- assign pairs = product.metafields.custom.pairs_well_with.value -%}
+{%- assign pair_n = 0 -%}
+{%- capture pair_rows -%}
+  {%- for p in pairs limit: 2 -%}
+    {%- if p.id != product.id and p.available -%}
+      {%- assign pv = p.selected_or_first_available_variant -%}
+      {%- assign pair_n = pair_n | plus: 1 -%}
+      <li class="hm-pair">
+        <a class="hm-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</a>
+        <div class="hm-pair-txt"><a class="hm-pair-name" href="{{ p.url }}">{{ p.title }}</a><span class="hm-pair-price">{{ pv.price | money }}{% if p.variants.size > 1 %} · {{ pv.title }}{% endif %}</span></div>
+        <button type="button" class="hm-pair-add" data-add-id="{{ pv.id }}" aria-label="Add {{ p.title | escape }} to your bag">Add</button>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if pair_n > 0 -%}
+<div class="hm-pairs">
+  <p class="opt-label">Pairs well with</p>
+  <ul class="hm-pair-list">{{ pair_rows }}</ul>
+</div>
+{%- endif -%}

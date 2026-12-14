@@ -1,0 +1,14 @@
+{%- comment -%} House pack visual for products without photography: matte black bag, gold Arch H crest, cream label with the product's 2027 colour band. {%- endcomment -%}
+{%- liquid
+  assign acc = product.metafields.custom.accent_color.value | default: '#C5A059'
+  assign ink = product.metafields.custom.accent_ink.value | default: '#0F1219'
+  assign pd = product.metafields.custom.pdp.value
+  assign wt = pd.size | split: ' · ' | last
+-%}
+<span class="hm-pack{% if big %} hm-pack--big{% endif %}" style="--pc:{{ acc }};--pc-ink:{{ ink }}" role="img" aria-label="{{ product.title | escape }}: the matte black HanuMade bag with a {{ product.metafields.custom.accent_name.value | escape }} label band">
+  <span class="hm-bag">
+    <svg class="hm-bag-crest" viewBox="0 0 100 100" aria-hidden="true"><path fill="#C5A059" fill-rule="evenodd" d="M20 90V40A30 30 0 0 1 80 40V90ZM33 44H44V57H56V44H67V79H56V67H44V79H33Z"/></svg>
+    <span class="hm-bag-word">HANUMADE</span>
+    <span class="hm-bag-label"><span class="hm-bag-band"></span><small>Reserve Collection</small><b>{{ product.title }}</b><em>{{ pd.tag }}</em><span class="hm-bag-wt">{{ wt }}</span></span>
+  </span>
+</span>

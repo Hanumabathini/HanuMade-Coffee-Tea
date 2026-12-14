@@ -1,0 +1,18 @@
+{%- assign pd = product.metafields.custom.pdp.value -%}
+{%- assign h = product.handle -%}
+<div class="hm-pdp-faq">
+  <p class="hm-ratios-h">Questions</p>
+  <details class="hm-acc-item"><summary>When will my order ship?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Orders ship from our roasting partner within 2–4 business days, and we email tracking when your order ships. Shipping times are estimates, not delivery-date promises.</p></div></details>
+  <details class="hm-acc-item"><summary>How much is shipping?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>$6.95 flat rate within the USA, free on orders of $45 or more. We ship to United States addresses only.</p></div></details>
+  {%- if product.type == 'Coffee' and product.variants.size > 1 -%}
+  <details class="hm-acc-item"><summary>Should I choose whole bean or ground?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Whole bean keeps its aroma longest if you grind just before brewing. If you do not own a grinder, choose the grind that matches your brewer.</p></div></details>
+  {%- endif -%}
+  {%- if h contains 'matcha' -%}
+  <details class="hm-acc-item"><summary>How do I whisk matcha?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Sift 2 g of matcha into a bowl, add 60–70 ml of water at 175°F, and whisk briskly in a W motion for about 20 seconds.</p></div></details>
+  {%- elsif h contains 'cold-brew' -%}
+  <details class="hm-acc-item"><summary>How do I make cold brew?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Use a 1:8 ratio for concentrate, for example 100 g of coffee to 800 g of cold water, and steep 12–16 hours in the refrigerator. Dilute with water or milk to taste.</p></div></details>
+  {%- elsif product.type == 'Coffee' and h != 'obsidian-instant-reserve' -%}
+  <details class="hm-acc-item"><summary>What ratio should I use?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Start with 1:16 for filter or pour-over, 1:15 for French press, and 1:8 for cold brew concentrate, then adjust to taste.</p></div></details>
+  {%- endif -%}
+  <details class="hm-acc-item"><summary>What if my order arrives damaged or wrong?<i aria-hidden="true"></i></summary><div class="hm-acc-a"><p>Email <a href="mailto:hello@hanumadecoffee.com">hello@hanumadecoffee.com</a> within 30 days of delivery with your order number and a photo, and we will replace or refund it. Nothing needs to be sent back. Details are on the <a href="/pages/shipping-returns">shipping &amp; returns page</a>.</p></div></details>
+</div>

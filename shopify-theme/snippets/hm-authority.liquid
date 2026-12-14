@@ -1,0 +1,20 @@
+{%- comment -%}
+  Authority strip. Origin and process lines come only from product data (pd.origin.facts).
+  The roaster line is OFF until the owner can supply proof of the FDA food-facility registration and the California license for the roaster that packs these products.
+{%- endcomment -%}
+{%- assign show_roaster_claim = false -%}
+{%- assign auth_bits = '' -%}
+{%- if pd.origin.facts -%}
+  {%- for f in pd.origin.facts -%}
+    {%- if f[0] == 'Region' or f[0] == 'Current lot' or f[0] == 'Garden' or f[0] == 'Altitude' or f[0] == 'Process' or f[0] == 'Harvest' -%}
+      {%- capture bit -%}<span><b>{{ f[0] }}</b> {{ f[1] }}</span>{%- endcapture -%}
+      {%- assign auth_bits = auth_bits | append: bit -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if show_roaster_claim or auth_bits != blank -%}
+<div class="hm-auth">
+  {%- if show_roaster_claim -%}<p class="hm-auth-line">Roasted in small batches in Temecula, CA by an FDA-registered, California-licensed roaster</p>{%- endif -%}
+  {%- if auth_bits != blank -%}<p class="hm-auth-facts">{{ auth_bits }}</p>{%- endif -%}
+</div>
+{%- endif -%}

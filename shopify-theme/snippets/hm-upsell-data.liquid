@@ -1,0 +1,6 @@
+{%- comment -%} Candidate products for the cart drawer free-shipping suggestion. {%- endcomment -%}
+<script type="application/json" id="hmUpsellData">[
+{%- assign seen = '|' -%}{%- assign first = true -%}
+{%- for c in collections.coffee.products -%}{%- assign k = '|' | append: c.handle | append: '|' -%}{%- unless seen contains k -%}{%- assign v = c.selected_or_first_available_variant -%}{%- if c.available -%}{%- unless first -%},{%- endunless -%}{"id":{{ v.id }},"t":{{ c.title | json }},"p":{{ v.price }},"tea":false,"img":{% if c.featured_media %}{{ c.featured_media | image_url: width: 120 | json }}{% else %}""{% endif %}}{%- assign first = false -%}{%- endif -%}{%- assign seen = seen | append: c.handle | append: '|' -%}{%- endunless -%}{%- endfor -%}
+{%- for c in collections.tea.products -%}{%- assign k = '|' | append: c.handle | append: '|' -%}{%- unless seen contains k -%}{%- assign v = c.selected_or_first_available_variant -%}{%- if c.available -%}{%- unless first -%},{%- endunless -%}{"id":{{ v.id }},"t":{{ c.title | json }},"p":{{ v.price }},"tea":true,"img":{% if c.featured_media %}{{ c.featured_media | image_url: width: 120 | json }}{% else %}""{% endif %}}{%- assign first = false -%}{%- endif -%}{%- assign seen = seen | append: c.handle | append: '|' -%}{%- endunless -%}{%- endfor -%}
+]</script>

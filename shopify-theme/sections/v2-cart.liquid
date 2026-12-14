@@ -1,0 +1,22 @@
+<div class="wrap cartpage"><p class="crumb"><a href="/">Home</a> / Cart</p><h1>Your Cart</h1><div class="cartcols"><div class="dbody">{%- liquid
+  assign threshold = 4500
+  assign remaining = threshold | minus: cart.total_price
+  assign pct = cart.total_price | times: 100 | divided_by: threshold
+  if pct > 100
+    assign pct = 100
+  endif
+-%}
+{%- if remaining > 0 -%}<p style="font-size:15.5px">You are <b>{{ remaining | money }}</b> away from free US shipping</p>{%- else -%}<p style="font-size:15.5px">Your order ships free in the US.</p>{%- endif -%}
+<div class="shipbar"><i style="width:{{ pct }}%"></i></div>
+<p style="font-size:14px;color:var(--mut)">No code needed — 10% off applies automatically on orders $75+</p>
+{%- for item in cart.items -%}
+<div class="citem">{%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}<div style="flex:1"><h4><a href="{{ item.url }}">{{ item.product.title }}</a></h4>{%- unless item.product.has_only_default_variant -%}<div class="meta">{{ item.variant.title }}</div>{%- endunless -%}<div class="meta"><b style="color:var(--ink)">{{ item.final_line_price | money }}</b></div><span class="qty"><button type="button" data-line="{{ forloop.index }}" data-q="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">−</button><b>{{ item.quantity }}</b><button type="button" data-line="{{ forloop.index }}" data-q="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button></span><button type="button" class="rm" data-line="{{ forloop.index }}" data-q="0">Remove</button></div></div>
+{%- else -%}
+<div class="empty"><div class="big">✦</div><p>Your cart is empty.<br>Your next favorite cup is waiting.</p><br><a class="btn" href="/collections/all">Shop Coffee &amp; Tea</a></div>
+{%- endfor -%}</div>{%- if cart.item_count > 0 -%}<div class="dfoot">
+{%- for d in cart.cart_level_discount_applications -%}<div class="totrow"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>{%- endfor -%}
+<div class="totrow grand"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
+<p style="font-size:13.5px;color:var(--mut);margin:8px 0 14px">US shipping is $6.95, free on orders of $45 or more. Sales tax is confirmed at checkout. Orders usually leave our roasting partner within 2–4 business days.</p>
+<form action="{{ routes.cart_url }}" method="post"><button class="btn buy" type="submit" name="checkout">Checkout · {{ cart.total_price | money }}</button></form>
+<a class="btn ghost" style="width:100%;margin-top:10px" href="/collections/all">Continue shopping</a></div>{%- endif -%}</div></div>
+{% schema %}{"name":"V2 cart","settings":[]}{% endschema %}

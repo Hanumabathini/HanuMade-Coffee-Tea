@@ -1,0 +1,51 @@
+{%- liquid
+  assign card_loading = 'lazy'
+  assign card_priority = 'auto'
+  if eager
+    assign card_loading = 'eager'
+    assign card_priority = 'high'
+  endif
+-%}
+{%- liquid
+  assign pd = product.metafields.custom.pdp.value
+  assign acc = product.metafields.custom.accent_color.value | default: '#C5A059'
+  assign ink = product.metafields.custom.accent_ink.value | default: '#0F1219'
+  assign caff = 'caffeinated'
+  if pd.f_roast == 'decaf' or product.title contains 'Decaf'
+    assign caff = 'decaf'
+  elsif product.title contains 'Chamomile'
+    assign caff = 'free'
+  endif
+  assign fmts = '|'
+  for v in product.variants
+    assign fmts = fmts | append: v.title | append: '|'
+  endfor
+-%}
+<article class="card hm-card" data-card="{{ product.handle }}" data-price="{{ product.price }}" data-origin="{{ pd.f_origin }}" data-roast="{{ pd.f_roast }}" data-caff="{{ caff }}" data-formats="{{ fmts | escape }}" style="--pc:{{ acc }};--pc-ink:{{ ink }}">
+  <a class="card-photo" href="{{ product.url }}" tabindex="-1">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: card_loading, fetchpriority: card_priority, alt: product.featured_media.alt, widths: '450,700,900', sizes: '(max-width: 760px) calc(100vw - 38px), (max-width: 1180px) 46vw, 30vw' }}
+      {%- if product.media.size > 1 -%}{%- assign hm_h2 = product.media[1] -%}<picture><source media="(hover: hover)" srcset="{{ hm_h2 | image_url: width: 450 }} 450w, {{ hm_h2 | image_url: width: 700 }} 700w, {{ hm_h2 | image_url: width: 900 }} 900w" sizes="(max-width: 760px) calc(100vw - 38px), (max-width: 1180px) 46vw, 30vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="lazy" class="card-hover-img" width="{{ hm_h2.width | default: 900 }}" height="{{ hm_h2.height | default: 1125 }}"></picture>{%- endif -%}
+    {%- else -%}
+      {%- render 'hm-pack', product: product -%}
+    {%- endif -%}
+  </a>
+  <div class="card-body">
+    <p class="card-tag">{{ pd.tag | default: product.type }}</p>
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <p class="card-note">{{ pd.note }}</p>
+    <div class="card-meta">
+      <p class="card-size">{{ pd.size }}</p>
+      {%- if pd.roast_level > 0 -%}<p class="card-roast"><span class="rm" aria-hidden="true">{% for i in (1..3) %}<i{% if i <= pd.roast_level %} class="on"{% endif %}></i>{% endfor %}</span><span>{{ pd.roast_word }} roast</span></p>{%- endif -%}
+    </div>
+    <div class="card-price"><span class="now">{{ product.price | money }}</span><span class="per">One-time</span></div>
+    {%- capture ppo_html -%}{% render 'hm-ppo', variant: product.selected_or_first_available_variant %}{%- endcapture -%}{%- if ppo_html != blank -%}<p class="card-ppo">{{ ppo_html }}</p>{%- endif -%}
+    <form method="post" action="{{ routes.cart_add_url }}" data-hm-add>
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <p class="opt-label">Format</p>
+      <div class="seg">{% for v in product.variants %}<button type="button" data-variant="{{ v.id }}"{% if forloop.first %} class="active"{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+      <div class="card-actions"><button class="add-btn" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to Bag{% else %}Sold Out{% endif %}</button><a class="view-btn" href="{{ product.url }}">View</a></div>
+    </form>
+  </div>
+</article>

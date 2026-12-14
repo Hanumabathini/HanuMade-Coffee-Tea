@@ -1,0 +1,16 @@
+{%- comment -%} Standard house ratios, shown under each product's own brew specification. {%- endcomment -%}
+{%- assign h = product.handle -%}
+<div class="hm-ratios">
+  <p class="hm-ratios-h">House ratios</p>
+  {%- if h contains 'matcha' -%}
+  <ul><li><b>Matcha</b><span>2 g to 60–70 ml water at 175°F</span></li><li><b>Matcha latte</b><span>2 g whisked, then warm milk</span></li></ul>
+  {%- elsif h contains 'hojicha' -%}
+  <ul><li><b>Hōjicha</b><span>About 2 g per 8 oz at 175–195°F</span></li><li><b>Matcha</b><span>2 g to 60–70 ml water at 175°F</span></li></ul>
+  {%- elsif product.type == 'Tea' -%}
+  <ul><li><b>Loose leaf</b><span>See the steeping numbers above</span></li><li><b>Matcha</b><span>2 g to 60–70 ml water at 175°F</span></li></ul>
+  {%- elsif h == 'obsidian-instant-reserve' -%}
+  <ul><li><b>Instant</b><span>1 heaping tsp per 8 oz, to taste</span></li></ul>
+  {%- else -%}
+  <ul><li><b>Filter / pour-over</b><span>1:16</span></li><li><b>French press</b><span>1:15</span></li><li><b>Cold brew</b><span>1:8 concentrate</span></li></ul>
+  {%- endif -%}
+</div>

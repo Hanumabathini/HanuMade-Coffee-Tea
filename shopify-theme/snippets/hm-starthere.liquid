@@ -1,0 +1,22 @@
+{%- assign sh_handles = 'no-01-velvet-reserve|sovereign-lot-ethiopia-sidama|no-02-noir-espresso' | split: '|' -%}
+{%- assign sh_labels = 'Everyday|Bright & fruity|Bold' | split: '|' -%}
+{%- assign sh_why = 'Our medium-roast house blend: dark chocolate, toasted hazelnut and a velvety crema.|A natural-process single origin from Sidama, Ethiopia, with caramel, cherry and orange notes.|Our dark roast for espresso and milk drinks: bittersweet cocoa and caramelized sugar.' | split: '|' -%}
+<div class="starthere" aria-labelledby="shTitle">
+  <p class="eyebrow" id="shTitle">Start here</p>
+  <div class="sh-row">
+    {%- for h in sh_handles -%}
+      {%- assign sp = all_products[h] -%}
+      {%- if sp != blank -%}
+      <a class="sh-item" href="{{ sp.url }}">
+        <span class="sh-img">{%- if sp.featured_media -%}{{ sp.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120,240', sizes: '84px' }}{%- endif -%}</span>
+        <span class="sh-copy">
+          <span class="sh-tag">{{ sh_labels[forloop.index0] }}</span>
+          <span class="sh-name">{{ sp.title }}</span>
+          <span class="sh-why">{{ sh_why[forloop.index0] }}</span>
+          <span class="sh-price">{{ sp.price | money }}{% render 'hm-ppo', variant: sp.selected_or_first_available_variant %}</span>
+        </span>
+      </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
