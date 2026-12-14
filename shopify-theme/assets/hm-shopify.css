@@ -1,0 +1,60 @@
+/* HanuMade on Shopify: additions to the GitHub site CSS (hm-site.css + hm-pdp.css are the site's own files) */
+/* House pack visual: matte black bag, gold Arch H crest, cream label with the product's 2027 colour band */
+.hm-pack{container-type:size;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:inherit;background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--pc) 70%,#F5F0E6) 0%,var(--pc) 70%);position:relative}
+.hm-bag{container-type:inline-size;position:relative;width:min(44cqw,55cqh,230px);aspect-ratio:3/4.25;background:linear-gradient(155deg,#2a2d35 0%,#14171f 45%,#07090d 100%);border-radius:5% 5% 7% 7%/3.5% 3.5% 5% 5%;box-shadow:0 22px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;padding:13% 9% 9%}
+.hm-bag::before{content:"";position:absolute;left:8%;right:8%;top:5.5%;height:1.5%;border-top:1px solid rgba(197,160,89,.35);border-bottom:1px solid rgba(255,255,255,.05)}
+.hm-bag-crest{width:24%;height:auto;display:block}
+.hm-bag-word{font-family:var(--display);color:#C5A059;font-size:7.2cqw;letter-spacing:.22em;margin:5% 0 0;font-weight:600}
+.hm-bag-label{margin-top:auto;width:100%;background:#EAE4D7;color:#0F1219;text-align:center;padding:0 7% 8%;display:flex;flex-direction:column;align-items:center;gap:2.5cqw;overflow:hidden}
+.hm-bag-band{display:block;width:calc(100% + 16%);height:9cqw;background:var(--pc);margin:0 -8% 2cqw}
+.hm-bag-label small{font-size:4.2cqw;letter-spacing:.28em;text-transform:uppercase;color:#8A6A2B;font-weight:600}
+.hm-bag-label b{font-family:var(--display);font-size:7.4cqw;line-height:1.2;letter-spacing:.04em;font-weight:600}
+.hm-bag-label em{font-style:normal;font-size:4.4cqw;letter-spacing:.12em;text-transform:uppercase;color:#4c463a;line-height:1.3}
+.hm-bag-wt{font-size:4.4cqw;letter-spacing:.1em;color:#4c463a;border-top:1px solid rgba(15,18,25,.18);padding-top:2cqw;width:100%}
+.card-photo .hm-pack,.bc-img .hm-pack{transition:transform .6s ease}
+.card:hover .card-photo .hm-pack,.best-card:hover .bc-img .hm-pack{transform:scale(1.03)}
+.bc-img{display:block}
+.pd-main .hm-pack{aspect-ratio:4/5;height:auto}
+.hm-pack--big .hm-bag{width:min(52cqw,60cqh,300px)}
+.brew-tile.hm-tile-pack .hm-pack{position:absolute;inset:0}
+.brew-tile.hm-tile-pack .hm-pack{align-items:flex-start;padding-top:5%}
+.brew-tile.hm-tile-pack .hm-bag{width:min(30cqw,36cqh)}
+.origin-band .ob-img .hm-pack{position:absolute;inset:0}
+.hm-origin-pack{aspect-ratio:4/5;border:1px solid var(--line)}
+.hm-band-pack{background:none}
+/* per-product colour chip */
+.hm-chip{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#6b6352;margin-top:8px;font-weight:600}
+.hm-chip i{width:14px;height:14px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold)}
+.hm-chip--pdp{margin:22px 0 0}
+.hm-card{border-top:0}
+.best-card.hm-card{border-top:0}
+/* tasting circle without photography */
+.hm-circle{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 55%,#fff) 0%,var(--pc) 75%)}
+.hm-circle span{font-family:var(--display);color:var(--pc-ink);font-size:clamp(14px,2vw,20px);letter-spacing:.1em;text-transform:uppercase;padding:0 12%;text-align:center;line-height:1.25}
+/* label card band in the product colour */
+.hm-label-card{border-top:10px solid var(--pc)}
+/* forms inside cards behave like the site's div wrappers */
+.card form[data-hm-add]{display:flex;flex-direction:column;flex:1}
+.bag-btn{display:inline-flex;align-items:center}
+button[disabled].add-btn,button[disabled].pd-add{opacity:.5;cursor:not-allowed}
+/* rich text pages */
+.hm-rte{max-width:760px;font-size:16px;line-height:1.75;color:#3d382d}
+.hm-rte h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:.07em;margin:36px 0 12px}
+.hm-rte h3{font-size:16px;letter-spacing:.08em;margin:26px 0 8px}
+.hm-rte p{margin:0 0 14px}.hm-rte ul,.hm-rte ol{margin:0 0 18px 20px}.hm-rte a{color:var(--gold-dim);text-decoration:underline;text-underline-offset:3px}
+/* contact */
+.hm-contact{grid-template-columns:1fr 1fr}
+.hm-contact>div:last-child{padding:36px}
+.hm-form label{margin-top:6px}
+.hm-form-ok{background:var(--cream);border-left:3px solid var(--gold);padding:14px 16px;font-family:var(--serif);font-size:18px}
+/* cart page */
+.hm-cart-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.hm-cart-sum{border:1px solid var(--line);padding:28px;background:var(--cream)}
+.hm-ci-swatch{display:block;background:var(--pc)}
+.checkout-btn{text-decoration:none}
+@media (max-width:860px){.hm-cart-grid,.hm-contact{grid-template-columns:1fr}.hm-contact>div:last-child{padding:28px 24px}}
+/* Shopify pagination */
+.pagination{display:inline-flex;gap:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+
+.pd-specs b{white-space:nowrap;overflow-wrap:normal;flex:none}
+.pd-specs span{min-width:0}

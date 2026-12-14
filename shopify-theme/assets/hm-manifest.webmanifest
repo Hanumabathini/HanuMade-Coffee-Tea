@@ -1,0 +1,15 @@
+{
+  "name": "HanuMade Coffee & Tea",
+  "short_name": "HanuMade",
+  "description": "Specialty coffee and tea, shipped within the USA.",
+  "start_url": "/?utm_source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F1219",
+  "theme_color": "#0F1219",
+  "icons": [
+    {"src": "https://cdn.shopify.com/s/files/1/0859/9620/8237/files/hm-icon-192.png?v=1796944418", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "https://cdn.shopify.com/s/files/1/0859/9620/8237/files/hm-icon-512.png?v=1796944418", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "https://cdn.shopify.com/s/files/1/0859/9620/8237/files/hm-icon-maskable-512.png?v=1796944418", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
